@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "site.starclub21.twa",
+        "sha256_cert_fingerprints": ["28:6F:75:5C:55:A9:FD:1A:3E:34:CE:B3:BA:C6:A3:E5:09:2A:34:51:8E:0B:35:6C:06:1C:20:FC:D8:2A:23:DA"]
+      }
+    }]

@@ -1,12 +1,12 @@
-# GitHub Code Canvas
+# Project Revival
 
-Blank starter. I will add my code from GitHub.
+/skill:migrate-external-project Source: code archive. Migrate the attached project into Lovable.
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/8c1d9a46-d289-41a1-94df-013538870d99).
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0362c2de-bc4f-4f2c-821a-1bee1fc4c687).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
