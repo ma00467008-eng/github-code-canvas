@@ -18,9 +18,9 @@ export type TopUpCoupon = {
 };
 
 const T = {
-  bg: "#1A1918", card: "#222121", card2: "#2B2A28", pill: "#454037", border: "rgba(240,150,14,0.18)",
-  text: "#F5F3F0", text2: "#BDB9B3", text3: "#A8A5A1",
-  gradient: "linear-gradient(90deg, #F0960E 0%, #F5B73B 100%)",
+  bg: "#EBF2FB", card: "#FFFFFF", card2: "#F6F6F6", pill: "#E1E1E1", border: "rgba(67,109,244,0.18)",
+  text: "#04060A", text2: "#BEC6D4", text3: "#70798B",
+  gradient: "linear-gradient(90deg, #436DF4 0%, #4183F8 100%)",
 };
 
 const TABS: { key: CouponTab; label: string }[] = [
@@ -63,11 +63,11 @@ export function TopUpCouponsPage({ onBack, coupons, stateOf, onUse }: {
       <div className="relative w-full max-w-md h-full flex flex-col" style={{ backgroundColor: T.bg, color: T.text }}>
         {/* Header */}
         <div className="h-12 flex items-center justify-center border-b flex-shrink-0 relative"
-          style={{ background: "linear-gradient(90deg, #222121 0%, #222121 50%, #222121 100%)", borderColor: T.border }}>
-          <button onClick={onBack} className="absolute left-2 w-9 h-9 flex items-center justify-center text-[#F5F3F0]" aria-label="Back">
+          style={{ background: "linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 50%, #FFFFFF 100%)", borderColor: T.border }}>
+          <button onClick={onBack} className="absolute left-2 w-9 h-9 flex items-center justify-center text-[#04060A]" aria-label="Back">
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <h2 className="text-[15px] font-black text-[#F5F3F0]">My Top-up Coupons</h2>
+          <h2 className="text-[15px] font-black text-[#04060A]">My Top-up Coupons</h2>
         </div>
 
         {/* Tabs */}
@@ -93,15 +93,15 @@ export function TopUpCouponsPage({ onBack, coupons, stateOf, onUse }: {
             return (
               <div key={c.id} className={`flex rounded-2xl overflow-hidden border ${dim ? "opacity-60" : ""}`} style={{ borderColor: T.border }}>
                 <div className="w-28 flex-shrink-0 flex flex-col items-center justify-center py-4 relative"
-                  style={{ background: dim ? T.pill : "linear-gradient(135deg,#FFC94A,#F08C00)" }}>
-                  <span className="text-[30px] leading-none font-black text-[#F5F3F0]">{pct}<span className="text-[16px]">%</span></span>
-                  <span className="text-[11px] font-bold text-[#F5F3F0]/90 mt-1">Gift</span>
+                  style={{ background: dim ? T.pill : "linear-gradient(135deg,#FFC94A,#436DF4)" }}>
+                  <span className="text-[30px] leading-none font-black text-[#04060A]">{pct}<span className="text-[16px]">%</span></span>
+                  <span className="text-[11px] font-bold text-[#04060A]/90 mt-1">Gift</span>
                   <span className="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full" style={{ backgroundColor: T.bg }} />
                 </div>
                 <div className="flex-1 p-3 flex flex-col justify-between" style={{ backgroundColor: T.card }}>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[13px] font-black text-[#F5F3F0]">Top-up coupon</span>
+                      <span className="text-[13px] font-black text-[#04060A]">Top-up coupon</span>
                       {c.firstOnly && (
                         <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ background: T.gradient, color: "#FFFFFF" }}>First deposit</span>
                       )}
@@ -112,7 +112,7 @@ export function TopUpCouponsPage({ onBack, coupons, stateOf, onUse }: {
                     <button onClick={() => copy(c.code)} className="text-[11px] mt-1 flex items-center gap-1" style={{ color: T.text2 }}>
                       Code: <span className="font-bold" style={{ color: T.text }}>{c.code}</span>
                       <Copy className="w-3 h-3" />
-                      {copied === c.code && <span className="text-[#F08C1A]">Copied</span>}
+                      {copied === c.code && <span className="text-[#436DF4]">Copied</span>}
                     </button>
                     <div className="text-[11px] mt-1" style={{ color: T.text3 }}>
                       {c.usedAt ? `Used: ${c.usedAt}` : c.expires ? `Valid until: ${c.expires}` : "No expiry"}
@@ -121,7 +121,7 @@ export function TopUpCouponsPage({ onBack, coupons, stateOf, onUse }: {
                   {tab === "unused" ? (
                     <button onClick={() => onUse(c)} className="self-end mt-2 px-5 h-8 rounded-full text-[12px] font-black text-[#FFFFFF]" style={{ background: T.gradient }}>Use</button>
                   ) : (
-                    <span className="self-end mt-2 px-3 h-7 rounded-full text-[11px] font-bold border border-[#454037] flex items-center" style={{ color: T.text2 }}>
+                    <span className="self-end mt-2 px-3 h-7 rounded-full text-[11px] font-bold border border-[#E1E1E1] flex items-center" style={{ color: T.text2 }}>
                       {tab === "used" ? "Used" : "Expired"}
                     </span>
                   )}

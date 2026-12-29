@@ -65,10 +65,10 @@ function currentPeriod(mode: Mode) {
 
 // ---------- colors (same palette as K3 / Win Go) ----------
 const C = {
-  bg: "#1A1918", card: "#222121", card2: "#3B3833", card3: "#3B3833",
-  border: "#454037", text: "#F5F3F0", text2: "#A8A5A1", text3: "#7E7B77",
+  bg: "#EBF2FB", card: "#FFFFFF", card2: "#DCDEE0", card3: "#DCDEE0",
+  border: "#E1E1E1", text: "#04060A", text2: "#70798B", text3: "#9095A3",
   green: "#18B660", red: "#FB5B5B", violet: "#C86EFF", big: "#FEAA57", small: "#6EA8F4",
-  cyan: "#F0960E", lime: "#F5B73B", gold: "#FEAA57",
+  cyan: "#436DF4", lime: "#4183F8", gold: "#FEAA57",
 };
 const GRAD = GOLD;
 
@@ -393,7 +393,7 @@ export default function FiveDGame({
 
   const pickBtn = (on: boolean, bg: string) => ({ background: bg, opacity: on ? 1 : 0.5, boxShadow: on ? "0 0 0 2px #fff inset" : "none" });
   const Tick = () => (
-    <span className="absolute bottom-0 right-0 w-4 h-4 rounded-tl-md flex items-center justify-center" style={{ background: "#222121" }}>
+    <span className="absolute bottom-0 right-0 w-4 h-4 rounded-tl-md flex items-center justify-center" style={{ background: "#FFFFFF" }}>
       <Check className="w-3 h-3" style={{ color: "#fff" }} />
     </span>
   );
@@ -517,7 +517,7 @@ export default function FiveDGame({
         <div className="mx-[13px] mt-[14px] grid grid-cols-3 gap-[9px]">
           {([["history", "Game history"], ["chart", "Chart"], ["mine", "My history"]] as const).map(([k, l]) => (
             <button key={k} onClick={() => setTab(k)} className="h-[36px] rounded-[8px] text-[14px] font-medium"
-              style={tab === k ? { background: GRAD, color: "#fff" } : { backgroundColor: C.card, color: "#A8A5A1" }}>{l}</button>
+              style={tab === k ? { background: GRAD, color: "#fff" } : { backgroundColor: C.card, color: "#70798B" }}>{l}</button>
           ))}
         </div>
 
@@ -678,7 +678,7 @@ export default function FiveDGame({
                 <span className="ml-1 px-2 py-0.5 rounded bg-black/20 text-xs font-bold">{sumOf(popup.digits)}</span>
               </div>
             </div>
-            <div className="rounded-2xl bg-[#222121] py-4 px-3 text-center" style={{ color: popup.won ? "#F36F21" : "#4B5D82" }}>
+            <div className="rounded-2xl bg-[#FFFFFF] py-4 px-3 text-center" style={{ color: popup.won ? "#F36F21" : "#4B5D82" }}>
               <div className="text-sm font-bold">{popup.won ? "Bonus" : "Lose"}</div>
               {popup.won ? <div className="text-3xl font-black mt-0.5">Rs {money(popup.total)}</div> : <div className="text-xl font-bold mt-0.5 opacity-80">Better luck next time</div>}
               <div className="text-[11px] mt-2 text-gray-500">Period: 5D {popup.label} {popup.period}</div>

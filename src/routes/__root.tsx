@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Star Club - Best Online Gaming in Pakistan, Free bonus games Pakistan",
       },
       { name: "author", content: "Star Club" },
-      { name: "theme-color", content: "#1A1918" },
+      { name: "theme-color", content: "#EBF2FB" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "Star Club" },

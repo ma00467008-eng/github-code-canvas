@@ -181,7 +181,7 @@ const PROMO_BANNERS: {
     title: "First Deposit Bonus",
     subtitle: "Get extra on your first deposit",
     img: "https://ossimg.pakvipacting.com/Pakvip/banner/Banner_20260823172133g2ho.png",
-    gradient: "linear-gradient(135deg,#F0960E,#FFFFFF)",
+    gradient: "linear-gradient(135deg,#436DF4,#FFFFFF)",
     action: "deposit",
   },
   {
@@ -200,7 +200,7 @@ const PROMO_BANNERS: {
     title: "Win Go",
     subtitle: "New round every 30 seconds",
     img: "https://ossimg.pakvipacting.com/Pakvip/banner/Banner_20260823173234k1c5.png",
-    gradient: "linear-gradient(135deg,#F5B73B,#FFFFFF)",
+    gradient: "linear-gradient(135deg,#4183F8,#FFFFFF)",
     action: "game",
     gameId: "wingo-30s",
   },
@@ -210,7 +210,7 @@ const PROMO_BANNERS: {
     title: "Chicken Road",
     subtitle: "Cross the road, grow your multiplier",
     img: "https://ossimg.pakvipacting.com/Pakvip/banner/Banner_20260823173234k1c5.png",
-    gradient: "linear-gradient(135deg,#FFB300,#FFFFFF)",
+    gradient: "linear-gradient(135deg,#436DF4,#FFFFFF)",
     action: "game",
     gameId: "chicken-road-original",
   },
@@ -242,27 +242,27 @@ export const Route = createFileRoute("/$")({
 
 // Authentic pakvip21.com Theme Colors
 const THEME = {
-  bgL1: "#1A1918",
-  bgL2: "#222121",
-  bgL3: "#2B2A28",
-  bgPill: "#3B3833",
-  border: "#454037",
-  cyan: "#F0960E",
-  lime: "#F5B73B",
-  gradient: "linear-gradient(90deg, #F5B73B 0%, #F0960E 100%)",
-  textL1: "#F5F3F0",
-  textL2: "#A8A5A1",
+  bgL1: "#EBF2FB",
+  bgL2: "#FFFFFF",
+  bgL3: "#F6F6F6",
+  bgPill: "#DCDEE0",
+  border: "#E1E1E1",
+  cyan: "#436DF4",
+  lime: "#4183F8",
+  gradient: "linear-gradient(90deg, #4183F8 0%, #436DF4 100%)",
+  textL1: "#04060A",
+  textL2: "#70798B",
 };
 // White theme used by the deposit, withdraw, history and customer care screens
 const LIGHT = {
-  bgL1: "#F2F3F5",
+  bgL1: "#EBF2FB",
   bgL2: "#FFFFFF",
-  bgL3: "#F7F3EE",
-  bgPill: "#EDE3D8",
-  border: "#EADFD3",
-  cyan: "#B1835A",
-  lime: "#D9AD82",
-  gradient: "linear-gradient(90deg, #D9AD82 0%, #B1835A 100%)",
+  bgL3: "#F6F6F6",
+  bgPill: "#E1E1E1",
+  border: "#E1E1E1",
+  cyan: "#436DF4",
+  lime: "#4183F8",
+  gradient: "linear-gradient(90deg, #4183F8 0%, #436DF4 100%)",
   textL1: "#1E2637",
   textL2: "#768096",
 };
@@ -410,8 +410,8 @@ const PAY_STEPS: Record<DepositMethodId, string[]> = {
 
 const DEPOSIT_RULES = [
   { title: "Exact amount only", text: "Send exactly the order amount. A different amount cannot be matched and will not be credited.", color: "#FF5C5C" },
-  { title: "10 minute limit", text: "Each QR / account is valid for 10 minutes. If time runs out, create a new deposit order.", color: "#FFB300" },
-  { title: "One order, one payment", text: "Do not save the QR or pay the same order twice. Every order has a unique order number.", color: "#A0703F" },
+  { title: "10 minute limit", text: "Each QR / account is valid for 10 minutes. If time runs out, create a new deposit order.", color: "#436DF4" },
+  { title: "One order, one payment", text: "Do not save the QR or pay the same order twice. Every order has a unique order number.", color: "#434FEE" },
   { title: "Don't cancel after paying", text: "Never cancel an order after sending money. Submit your TID instead.", color: "#A06BFF" },
   { title: "Processing time", text: "Orders are normally confirmed within 5 minutes and can take up to 2 hours.", color: "#3FA2FF" },
   { title: "Need help?", text: "Contact customer service with your order number if your deposit is not credited.", color: "#2BD06D" },
@@ -441,7 +441,7 @@ async function fetchUsdtPkrRate(): Promise<number | null> {
 
 const USDT_RULES = [
   { title: "Correct network only", text: "TRC20 orders must be sent on TRON, BEP20 orders on BNB Smart Chain. Wrong network means the funds are lost.", color: "#FF5C5C" },
-  { title: "10 - 50,000 USDT", text: "Minimum deposit is 10 USDT and maximum is 50,000 USDT per order.", color: "#FFB300" },
+  { title: "10 - 50,000 USDT", text: "Minimum deposit is 10 USDT and maximum is 50,000 USDT per order.", color: "#436DF4" },
   { title: "Live exchange rate", text: "The Rs amount is calculated from the live USDT rate at the time you create the order.", color: "#26A17B" },
   { title: "Exact amount", text: "Send exactly the USDT amount of the order. Network fees are paid separately by you.", color: "#A06BFF" },
   { title: "Confirmation time", text: "Credited after blockchain confirmations, usually 1 - 10 minutes.", color: "#3FA2FF" },
@@ -498,7 +498,7 @@ function BrandBanner({ id, title, sub, withdraw }: { id: DepositMethodId; title:
   const b = BRAND[id];
   return (
     <div className="relative overflow-hidden rounded-2xl p-4 text-[#1E2637] shadow-[0_10px_30px_rgba(0,0,0,0.35)]" style={{ background: b.grad }}>
-      <div className="pointer-events-none absolute -top-12 -right-10 w-40 h-40 rounded-full bg-[#EDE3D8]" />
+      <div className="pointer-events-none absolute -top-12 -right-10 w-40 h-40 rounded-full bg-[#E1E1E1]" />
       <div className="pointer-events-none absolute -bottom-14 -left-8 w-36 h-36 rounded-full bg-black/10" />
       <div className="relative flex items-center gap-3">
         <div className="h-14 px-2.5 rounded-xl bg-white flex items-center justify-center shadow-md flex-shrink-0" style={{ minWidth: 56 }}>
@@ -525,7 +525,7 @@ function BlackSpinner(_p: { id?: DepositMethodId; text?: string }) {
       <style>{"@keyframes bkSpin{to{transform:rotate(360deg)}}"}</style>
       <span
         className="w-11 h-11 rounded-full"
-        style={{ border: "4px solid rgba(177,131,90,0.18)", borderTopColor: "#B1835A", animation: "bkSpin .8s linear infinite" }}
+        style={{ border: "4px solid rgba(67,109,244,0.18)", borderTopColor: "#436DF4", animation: "bkSpin .8s linear infinite" }}
         aria-label="Loading"
       />
     </div>
@@ -564,7 +564,7 @@ function DepositLoader({ id, title, stages, duration }: { id: DepositMethodId; t
       <p key={stageIdx} className="mt-1.5 text-[12.5px] font-semibold dp-fade" style={{ color: b.main === "#ED1C24" ? "#FF8A8F" : b.main }}>{stages[stageIdx]}</p>
 
       <div className="mt-5 w-full max-w-[280px]">
-        <div className="relative h-3 rounded-full bg-[#F7F3EE] overflow-hidden">
+        <div className="relative h-3 rounded-full bg-[#F6F6F6] overflow-hidden">
           <div
             className="h-full rounded-full transition-[width] duration-150 ease-linear relative overflow-hidden"
             style={{
@@ -593,9 +593,9 @@ function DepositLoader({ id, title, stages, duration }: { id: DepositMethodId; t
             {i < stageIdx ? (
               <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: "#2BD06D" }} />
             ) : i === stageIdx ? (
-              <span className="w-4 h-4 rounded-full border-2 border-[#EADFD3] flex-shrink-0" style={{ borderTopColor: b.main, animation: "dpSpin .8s linear infinite" }} />
+              <span className="w-4 h-4 rounded-full border-2 border-[#E1E1E1] flex-shrink-0" style={{ borderTopColor: b.main, animation: "dpSpin .8s linear infinite" }} />
             ) : (
-              <span className="w-4 h-4 rounded-full border-2 border-[#EADFD3] flex-shrink-0" />
+              <span className="w-4 h-4 rounded-full border-2 border-[#E1E1E1] flex-shrink-0" />
             )}
             <span className="text-[12px] text-[#1E2637]/90">{s}</span>
           </div>
@@ -695,8 +695,8 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
   const srvMe = useServerMe();
   const isFirstDeposit = (srvMe?.deposit_count ?? 0) === 0;
   const firstBonus = (a: number) => (isFirstDeposit ? firstDepositBonusFor(a, bonusCfg) : 0);
-  const C = { bg: "#F2F3F5", card: "#FFFFFF", card2: "#F7F3EE", border: "rgba(177,131,90,0.18)", grad: "linear-gradient(90deg, #B1835A 0%, #D9AD82 100%)" };
-  const AMOUNT_COLORS = ["#21D9CC", "#3FA2FF", "#A06BFF", "#FF6FB5", "#FFB300", "#FF7A45", "#2BD06D", "#F2554F", "#FFD54A"];
+  const C = { bg: "#EBF2FB", card: "#FFFFFF", card2: "#F6F6F6", border: "rgba(67,109,244,0.18)", grad: "linear-gradient(90deg, #436DF4 0%, #4183F8 100%)" };
+  const AMOUNT_COLORS = ["#21D9CC", "#3FA2FF", "#A06BFF", "#FF6FB5", "#436DF4", "#FF7A45", "#2BD06D", "#F2554F", "#FFD54A"];
   const [method, setMethod] = useState<DepositMethodId>("easypaisa");
   const [amount, setAmount] = useState<number>(500);
   const [custom, setCustom] = useState("500");
@@ -872,7 +872,7 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
     }, wait);
   };
 
-  const statusColor = (s: DepositOrder["status"]) => (s === "Completed" ? "#17B15E" : s === "Rejected" ? "#F2554F" : "#FFB300");
+  const statusColor = (s: DepositOrder["status"]) => (s === "Completed" ? "#17B15E" : s === "Rejected" ? "#F2554F" : "#436DF4");
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
   const timePct = (secondsLeft / 600) * 100;
@@ -923,8 +923,8 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
       <style>{DEPOSIT_CSS}</style>
       <div
         ref={scrollRef}
-        className="relative w-full max-w-md h-full overflow-y-auto overflow-x-hidden flex flex-col md:border-x md:border-[#EADFD3]"
-        style={{ background: "radial-gradient(120% 50% at 50% 0%, #FFFFFF 0%, #F2F3F5 55%)" }}
+        className="relative w-full max-w-md h-full overflow-y-auto overflow-x-hidden flex flex-col md:border-x md:border-[#E1E1E1]"
+        style={{ background: "radial-gradient(120% 50% at 50% 0%, #FFFFFF 0%, #EBF2FB 55%)" }}
       >
         {step === "form" && (
           <PvPage style={{ minHeight: "100%" }}>
@@ -1355,12 +1355,12 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
               </p>
               <div className="mt-5 w-full p-4 rounded-2xl border text-left space-y-2 text-[12px]" style={{ backgroundColor: C.card, borderColor: C.border }}>
                 <div className="flex justify-between items-center"><span className="text-[#768096]">Method</span><span className="flex items-center gap-1.5 text-[#1E2637] font-bold"><MethodLogo id={method} size={18} />{b.name}</span></div>
-                <div className="flex justify-between"><span className="text-[#768096]">Amount</span><span className="font-black text-[#FFB300]">Rs {money(amount)}</span></div>
+                <div className="flex justify-between"><span className="text-[#768096]">Amount</span><span className="font-black text-[#436DF4]">Rs {money(amount)}</span></div>
                 <div className="flex justify-between"><span className="text-[#768096]">Bonus</span><span className="font-black text-[#FF6B6B]">+Rs {money(amount * DEPOSIT_BONUS + firstBonus(amount))}</span></div>
-                <div className="flex justify-between"><span className="text-[#768096]">Status</span><span className="font-black text-[#FFB300]">Processing</span></div>
+                <div className="flex justify-between"><span className="text-[#768096]">Status</span><span className="font-black text-[#436DF4]">Processing</span></div>
                 <div className="flex justify-between"><span className="text-[#768096]">Order</span><span className="font-mono text-[#1E2637] text-[11px]">{orderNo}</span></div>
               </div>
-              <button onClick={() => setStep("form")} className="mt-6 w-full py-3.5 rounded-full text-[15px] font-black text-[#FFFFFF] shadow-[0_8px_22px_rgba(177,131,90,0.35)]" style={{ background: C.grad }}>
+              <button onClick={() => setStep("form")} className="mt-6 w-full py-3.5 rounded-full text-[15px] font-black text-[#FFFFFF] shadow-[0_8px_22px_rgba(67,109,244,0.35)]" style={{ background: C.grad }}>
                 Back to deposit
               </button>
             </div>
@@ -1414,7 +1414,7 @@ const WITHDRAW_METHODS: { id: WithdrawMethodId; label: string; logo: DepositMeth
 const BIND_REGISTRY_KEY = "winzo_bind_registry"; // { "easypaisa:03001234567": "<uid>" }
 
 function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }: { balance: number; uid: string; onClose: () => void; onWithdraw: (amount: number, method: WithdrawMethodId) => void; onSubmitted?: () => void; toast: (m: string) => void }) {
-  const C = { card: "#222121", card2: "#2B2A28", border: "#454037", grad: "linear-gradient(90deg, #B1835A 0%, #D9AD82 100%)" };
+  const C = { card: "#FFFFFF", card2: "#F6F6F6", border: "#E1E1E1", grad: "linear-gradient(90deg, #436DF4 0%, #4183F8 100%)" };
   const srvMe = useServerMe();
 
   const [screen, setScreen] = useState<"main" | "bind" | "loading" | "done">("main");
@@ -1478,7 +1478,7 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
   const usedToday = orders.filter((o) => o.time.startsWith(today)).length;
   const remainingToday = Math.max(0, WITHDRAW_DAILY_LIMIT - usedToday);
   const mask = (acc: string) => (acc.length > 7 ? `${acc.slice(0, 4)}****${acc.slice(-3)}` : acc);
-  const statusColor = (s: WithdrawOrder["status"]) => (s === "Completed" ? "#17B15E" : s === "Rejected" ? "#F2554F" : "#FFB300");
+  const statusColor = (s: WithdrawOrder["status"]) => (s === "Completed" ? "#17B15E" : s === "Rejected" ? "#F2554F" : "#436DF4");
   const accentText = b.main === "#ED1C24" ? "#FF6B70" : b.main;
 
   const pickMethod = (id: WithdrawMethodId) => {
@@ -1550,16 +1550,16 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
   const TopBar = ({ title, onBack, brand }: { title: string; onBack: () => void; brand?: boolean }) => (
     <div
       className="sticky top-0 z-10 h-12 flex items-center justify-center border-b flex-shrink-0"
-      style={brand ? { background: b.grad, borderColor: "rgba(255,255,255,0.15)" } : { background: "#222121", borderColor: C.border }}
+      style={brand ? { background: b.grad, borderColor: "rgba(255,255,255,0.15)" } : { background: "#FFFFFF", borderColor: C.border }}
     >
-      <button onClick={onBack} className="absolute left-2 w-9 h-9 flex items-center justify-center text-[#F5F3F0]" aria-label="Back">
+      <button onClick={onBack} className="absolute left-2 w-9 h-9 flex items-center justify-center text-[#04060A]" aria-label="Back">
         <ChevronRight className="w-5 h-5 rotate-180" />
       </button>
-      <h2 className="text-[15px] font-black text-[#F5F3F0] flex items-center gap-2">
+      <h2 className="text-[15px] font-black text-[#04060A] flex items-center gap-2">
         {brand && <MethodLogo id={pm.logo} size={22} />}
         {title}
       </h2>
-      <button onClick={() => toast("Customer service is online 24/7")} className="absolute right-2 w-9 h-9 flex items-center justify-center text-[#F5F3F0]/90" aria-label="Help">
+      <button onClick={() => toast("Customer service is online 24/7")} className="absolute right-2 w-9 h-9 flex items-center justify-center text-[#04060A]/90" aria-label="Help">
         <Headphones className="w-[18px] h-[18px]" />
       </button>
     </div>
@@ -1570,14 +1570,14 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
       <span className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: `${color}22` }}>
         <Icon className="w-4 h-4" style={{ color }} />
       </span>
-      <h3 className="text-[13.5px] font-black text-[#F5F3F0]">{title}</h3>
+      <h3 className="text-[13.5px] font-black text-[#04060A]">{title}</h3>
     </div>
   );
 
   const rules = [
     { text: <>Need to bet <b className="text-[#FF6B6B]">Rs 0.00</b> to be able to withdraw</>, color: "#FF6B6B" },
-    { text: <>Withdrawal time <b className="text-[#FFB300]">00:00 - 23:59</b></>, color: "#FFB300" },
-    { text: <>Remaining withdrawals today <b className="text-[#A0703F]">{remainingToday}</b></>, color: "#A0703F" },
+    { text: <>Withdrawal time <b className="text-[#436DF4]">00:00 - 23:59</b></>, color: "#436DF4" },
+    { text: <>Remaining withdrawals today <b className="text-[#434FEE]">{remainingToday}</b></>, color: "#434FEE" },
     { text: <>Withdrawal amount range <b className="text-[#2BD06D]">Rs {money(WITHDRAW_MIN)} - Rs {money(WITHDRAW_MAX)}</b></>, color: "#2BD06D" },
     { text: <>After a successful request, funds usually arrive within <b className="text-[#3FA2FF]">5 minutes to 2 hours</b></>, color: "#3FA2FF" },
     { text: <>Please confirm your beneficiary account details before withdrawing. If the details are wrong, the company is not responsible for the loss</>, color: "#A06BFF" },
@@ -1589,8 +1589,8 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
       <style>{DEPOSIT_CSS}</style>
       <div
         ref={scrollRef}
-        className="relative w-full max-w-md h-full overflow-y-auto overflow-x-hidden flex flex-col md:border-x md:border-[#2B2A28]"
-        style={{ background: "#1A1918" }}
+        className="relative w-full max-w-md h-full overflow-y-auto overflow-x-hidden flex flex-col md:border-x md:border-[#F6F6F6]"
+        style={{ background: "#EBF2FB" }}
       >
         {screen === "main" && (() => {
           const amtOk = amount >= WITHDRAW_MIN && amount <= WITHDRAW_MAX && amount <= balance;
@@ -1719,24 +1719,24 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
 
               <div className="p-4 rounded-2xl border space-y-3.5" style={{ backgroundColor: C.card, borderColor: C.border }}>
                 <div>
-                  <label className="text-[12px] font-bold text-[#F5F3F0]">Bank name</label>
-                  <div className="mt-1.5 flex items-center gap-2 h-12 px-3 rounded-xl border-2 bg-[#2B2A28]" style={{ borderColor: `${b.main}40` }}>
+                  <label className="text-[12px] font-bold text-[#04060A]">Bank name</label>
+                  <div className="mt-1.5 flex items-center gap-2 h-12 px-3 rounded-xl border-2 bg-[#F6F6F6]" style={{ borderColor: `${b.main}40` }}>
                     <MethodLogo id={pm.logo} size={24} />
-                    <span className="flex-1 text-[15px] font-bold text-[#F5F3F0]">{pm.label}</span>
+                    <span className="flex-1 text-[15px] font-bold text-[#04060A]">{pm.label}</span>
                     <Lock className="w-4 h-4 text-[#7D8597]" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-[12px] font-bold text-[#F5F3F0] flex items-center gap-1.5">Full name {lockedName && <span className="text-[10px] font-semibold text-[#FFB300] flex items-center gap-0.5"><Lock className="w-3 h-3" /> Locked</span>}</label>
-                  <div className={`mt-1.5 flex items-center gap-2 h-12 px-3 rounded-xl border-2 ${lockedName ? "bg-[#2B2A28]" : "bg-[#2B2A28]"}`} style={{ borderColor: `${b.main}55` }}>
+                  <label className="text-[12px] font-bold text-[#04060A] flex items-center gap-1.5">Full name {lockedName && <span className="text-[10px] font-semibold text-[#436DF4] flex items-center gap-0.5"><Lock className="w-3 h-3" /> Locked</span>}</label>
+                  <div className={`mt-1.5 flex items-center gap-2 h-12 px-3 rounded-xl border-2 ${lockedName ? "bg-[#F6F6F6]" : "bg-[#F6F6F6]"}`} style={{ borderColor: `${b.main}55` }}>
                     <User className="w-4 h-4 text-[#768096]" />
                     <input
                       value={lockedName || bindName}
                       disabled={!!lockedName}
                       onChange={(e) => { setBindName(e.target.value.replace(/[^a-zA-Z\s]/g, "").slice(0, 40)); setBindError(""); }}
                       placeholder="Please enter your full name"
-                      className="dp-input flex-1 min-w-0 bg-transparent outline-none text-[#F5F3F0] placeholder:text-[#A0A7B6] disabled:text-[#768096]"
+                      className="dp-input flex-1 min-w-0 bg-transparent outline-none text-[#04060A] placeholder:text-[#A0A7B6] disabled:text-[#768096]"
                     />
                   </div>
                   <p className="mt-1 text-[10.5px] text-[#768096]">
@@ -1745,15 +1745,15 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
                 </div>
 
                 <div>
-                  <label className="text-[12px] font-bold text-[#F5F3F0]">{pm.label} account number</label>
-                  <div className="mt-1.5 flex items-center gap-2 h-12 px-3 rounded-xl border-2 bg-[#2B2A28]" style={{ borderColor: `${b.main}55` }}>
+                  <label className="text-[12px] font-bold text-[#04060A]">{pm.label} account number</label>
+                  <div className="mt-1.5 flex items-center gap-2 h-12 px-3 rounded-xl border-2 bg-[#F6F6F6]" style={{ borderColor: `${b.main}55` }}>
                     <Smartphone className="w-4 h-4 text-[#768096]" />
                     <input
                       inputMode="numeric"
                       value={bindAccount}
                       onChange={(e) => { setBindAccount(e.target.value.replace(/\D/g, "").slice(0, 11)); setBindError(""); }}
                       placeholder="03XXXXXXXXX"
-                      className="dp-input flex-1 min-w-0 bg-transparent outline-none text-[#F5F3F0] placeholder:text-[#A0A7B6]"
+                      className="dp-input flex-1 min-w-0 bg-transparent outline-none text-[#04060A] placeholder:text-[#A0A7B6]"
                     />
                   </div>
                 </div>
@@ -1773,7 +1773,7 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
                 <SectionTitle icon={ShieldCheck} title="Binding rules" color="#21D9CC" />
                 {[
                   { t: "One payment account can only be bound to one game account.", c: "#FF6B6B" },
-                  { t: "Your full name is locked after your first binding and is used for all methods.", c: "#FFB300" },
+                  { t: "Your full name is locked after your first binding and is used for all methods.", c: "#436DF4" },
                   { t: "You can bind a different account number for each method.", c: "#2BD06D" },
                   { t: "To change a bound account, contact customer service.", c: "#3FA2FF" },
                 ].map((r) => (
@@ -1793,19 +1793,19 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
               <div className="relative w-28 h-28 flex items-center justify-center">
                 <span className="absolute inset-0 rounded-full bg-[#2BD06D]/25" style={{ animation: "dpRipple 1.8s ease-out infinite" }} />
                 <div className="relative w-24 h-24 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(43,208,109,0.45)]" style={{ background: "linear-gradient(135deg, #2BD06D, #0E9F4F)", animation: "dpPop .6s ease both" }}>
-                  <Check className="w-12 h-12 text-[#F5F3F0]" strokeWidth={3} />
+                  <Check className="w-12 h-12 text-[#04060A]" strokeWidth={3} />
                 </div>
               </div>
-              <h3 className="mt-6 text-[19px] font-black text-[#F5F3F0]">Withdrawal submitted</h3>
+              <h3 className="mt-6 text-[19px] font-black text-[#04060A]">Withdrawal submitted</h3>
               <p className="mt-2 text-[12.5px] text-[#768096] leading-relaxed">Your withdrawal is being processed. It usually takes 5 minutes to 2 hours.</p>
               <div className="mt-5 w-full p-4 rounded-2xl border text-left space-y-2 text-[12px]" style={{ backgroundColor: C.card, borderColor: C.border }}>
-                <div className="flex justify-between items-center"><span className="text-[#768096]">Method</span><span className="flex items-center gap-1.5 text-[#F5F3F0] font-bold"><MethodLogo id={pm.logo} size={18} />{pm.label}</span></div>
-                <div className="flex justify-between"><span className="text-[#768096]">Account</span><span className="text-[#F5F3F0] font-mono">{mask(lastOrder.account)}</span></div>
-                <div className="flex justify-between"><span className="text-[#768096]">Amount</span><span className="font-black text-[#FFB300]">Rs {money(lastOrder.amount)}</span></div>
-                <div className="flex justify-between"><span className="text-[#768096]">Status</span><span className="font-black text-[#FFB300]">Processing</span></div>
-                <div className="flex justify-between"><span className="text-[#768096]">Order</span><span className="font-mono text-[#F5F3F0] text-[11px]">{lastOrder.orderNo}</span></div>
+                <div className="flex justify-between items-center"><span className="text-[#768096]">Method</span><span className="flex items-center gap-1.5 text-[#04060A] font-bold"><MethodLogo id={pm.logo} size={18} />{pm.label}</span></div>
+                <div className="flex justify-between"><span className="text-[#768096]">Account</span><span className="text-[#04060A] font-mono">{mask(lastOrder.account)}</span></div>
+                <div className="flex justify-between"><span className="text-[#768096]">Amount</span><span className="font-black text-[#436DF4]">Rs {money(lastOrder.amount)}</span></div>
+                <div className="flex justify-between"><span className="text-[#768096]">Status</span><span className="font-black text-[#436DF4]">Processing</span></div>
+                <div className="flex justify-between"><span className="text-[#768096]">Order</span><span className="font-mono text-[#04060A] text-[11px]">{lastOrder.orderNo}</span></div>
               </div>
-              <button onClick={() => setScreen("main")} className="mt-6 w-full py-3.5 rounded-full text-[15px] font-black text-[#FFFFFF] shadow-[0_8px_22px_rgba(177,131,90,0.35)]" style={{ background: C.grad }}>
+              <button onClick={() => setScreen("main")} className="mt-6 w-full py-3.5 rounded-full text-[15px] font-black text-[#FFFFFF] shadow-[0_8px_22px_rgba(67,109,244,0.35)]" style={{ background: C.grad }}>
                 Back to withdraw
               </button>
             </div>
@@ -1830,7 +1830,7 @@ function NavIcon({ kind, active }: { kind: "earn" | "promo" | "wallet" | "accoun
     <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#F0960E" /><stop offset="1" stopColor="#F5B73B" />
+          <stop offset="0" stopColor="#436DF4" /><stop offset="1" stopColor="#4183F8" />
         </linearGradient>
         <mask id={mid} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" />
@@ -1863,16 +1863,16 @@ function NavIcon({ kind, active }: { kind: "earn" | "promo" | "wallet" | "accoun
 function NavHomeIcon({ active = true }: { active?: boolean }) {
   return (
     <svg viewBox="0 0 32 24" className="w-[31px] h-[23px]" aria-hidden="true">
-      <path d="M9.2 4.2h13.6c3.6 0 6.2 2.6 6.9 6.3l1 5.6c.5 2.9-1.6 5.2-4.2 5.2-1.7 0-3-.9-3.9-2.3l-1.3-2H10.7l-1.3 2c-.9 1.4-2.2 2.3-3.9 2.3-2.6 0-4.7-2.3-4.2-5.2l1-5.6c.7-3.7 3.3-6.3 6.9-6.3z" fill={active ? "#432d06" : "#F0960E"} />
-      <path d="M9.4 8.6v5.2M6.8 11.2H12" stroke={active ? "#FFE7A3" : "#2B2A28"} strokeWidth="1.9" strokeLinecap="round" />
-      {[[21.6, 9.4], [24.6, 12.3], [18.7, 12.3], [21.6, 15.2]].map(([cx, cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="1.45" fill={active ? "#FFE7A3" : "#2B2A28"} />)}
+      <path d="M9.2 4.2h13.6c3.6 0 6.2 2.6 6.9 6.3l1 5.6c.5 2.9-1.6 5.2-4.2 5.2-1.7 0-3-.9-3.9-2.3l-1.3-2H10.7l-1.3 2c-.9 1.4-2.2 2.3-3.9 2.3-2.6 0-4.7-2.3-4.2-5.2l1-5.6c.7-3.7 3.3-6.3 6.9-6.3z" fill={active ? "#FFFFFF" : "#436DF4"} />
+      <path d="M9.4 8.6v5.2M6.8 11.2H12" stroke={active ? "#FFE7A3" : "#F6F6F6"} strokeWidth="1.9" strokeLinecap="round" />
+      {[[21.6, 9.4], [24.6, 12.3], [18.7, 12.3], [21.6, 15.2]].map(([cx, cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="1.45" fill={active ? "#FFE7A3" : "#F6F6F6"} />)}
     </svg>
   );
 }
 
 function PageLoader() {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#1A1918]/90 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#EBF2FB]/90 backdrop-blur-sm">
       <style>{`
         @keyframes wzSpin { to { transform: rotate(360deg); } }
         @keyframes wzBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
@@ -1880,19 +1880,19 @@ function PageLoader() {
       `}</style>
       <div className="flex flex-col items-center">
         <div className="relative w-20 h-20">
-          <div className="absolute inset-0 rounded-full" style={{ background: "conic-gradient(from 0deg, #F0960E, #F5B73B, #FFDE30, transparent 75%)", animation: "wzSpin 0.9s linear infinite" }} />
-          <div className="absolute inset-[4px] rounded-full bg-[#1A1918] flex items-center justify-center">
+          <div className="absolute inset-0 rounded-full" style={{ background: "conic-gradient(from 0deg, #436DF4, #4183F8, #FFDE30, transparent 75%)", animation: "wzSpin 0.9s linear infinite" }} />
+          <div className="absolute inset-[4px] rounded-full bg-[#EBF2FB] flex items-center justify-center">
             <img src="/logo-92flash.png" alt="Star Club" className="w-11 h-11 object-contain" />
           </div>
         </div>
-        <div className="mt-4 flex items-center gap-1 text-[13px] font-black text-[#F5F3F0] tracking-wide">
+        <div className="mt-4 flex items-center gap-1 text-[13px] font-black text-[#04060A] tracking-wide">
           Loading
           {[0, 1, 2].map((i) => (
             <span key={i} style={{ animation: `wzDot 1.2s ${i * 0.2}s infinite` }}>.</span>
           ))}
         </div>
-        <div className="mt-3 w-36 h-1 rounded-full bg-[#2B2A28] overflow-hidden">
-          <div className="h-full w-1/2 rounded-full" style={{ background: "linear-gradient(90deg, #F0960E, #F5B73B)", animation: "wzBar 1s ease-in-out infinite" }} />
+        <div className="mt-3 w-36 h-1 rounded-full bg-[#F6F6F6] overflow-hidden">
+          <div className="h-full w-1/2 rounded-full" style={{ background: "linear-gradient(90deg, #436DF4, #4183F8)", animation: "wzBar 1s ease-in-out infinite" }} />
         </div>
       </div>
     </div>
@@ -1920,7 +1920,7 @@ function AccountReveal({ account, name, className, style }: { account: string; n
 // HISTORY PAGE (PakVIP style: method tabs + status + date filter) //
 // ============================================================== //
 function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit" | "withdraw"; uid: string; onClose: () => void; toast: (m: string) => void; onVoucher?: (o: DepositOrder) => void }) {
-  const C = { card: "#222121", card2: "#2B2A28", border: "#454037" };
+  const C = { card: "#FFFFFF", card2: "#F6F6F6", border: "#E1E1E1" };
   const isDeposit = type === "deposit";
   type Tab = "easypaisa" | "jazzcash" | "usdt";
   type StatusFilter = "All" | "Processing" | "Completed" | "Rejected";
@@ -1967,7 +1967,7 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
   const todayStr = (() => { const d = new Date(); return ymd(d.getFullYear(), d.getMonth(), d.getDate()); })();
   const money = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const mask = (acc: string) => (acc.length > 7 ? `${acc.slice(0, 4)}****${acc.slice(-3)}` : acc);
-  const statusColor = (s: string) => (s === "Completed" ? "#17B15E" : s === "Rejected" ? "#F2554F" : "#FFB300");
+  const statusColor = (s: string) => (s === "Completed" ? "#17B15E" : s === "Rejected" ? "#F2554F" : "#436DF4");
   const copy = (v: string) => { navigator.clipboard?.writeText(v); toast("Order number copied"); };
   const depTab = (m: DepositMethodId): Tab => (m === "trc20" || m === "bep20" ? "usdt" : m);
 
@@ -1996,13 +1996,13 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
   return (
     <div className="fixed inset-0 z-50 flex justify-center bg-black/85">
       <style>{DEPOSIT_CSS}</style>
-      <div className="relative w-full max-w-md h-full flex flex-col bg-[#1A1918]">
+      <div className="relative w-full max-w-md h-full flex flex-col bg-[#EBF2FB]">
         {/* Top bar */}
-        <div className="h-12 flex items-center justify-center border-b flex-shrink-0" style={{ background: "#222121", borderColor: C.border }}>
-          <button onClick={onClose} className="absolute left-2 w-9 h-9 flex items-center justify-center text-[#F5F3F0]" aria-label="Back">
+        <div className="h-12 flex items-center justify-center border-b flex-shrink-0" style={{ background: "#FFFFFF", borderColor: C.border }}>
+          <button onClick={onClose} className="absolute left-2 w-9 h-9 flex items-center justify-center text-[#04060A]" aria-label="Back">
             <ChevronRight className="w-5 h-5 rotate-180" />
           </button>
-          <h2 className="text-[15px] font-black text-[#F5F3F0]">{isDeposit ? "Deposit history" : "Withdrawal history"}</h2>
+          <h2 className="text-[15px] font-black text-[#04060A]">{isDeposit ? "Deposit history" : "Withdrawal history"}</h2>
         </div>
 
         {/* Method tabs with logos */}
@@ -2018,7 +2018,7 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
                 style={active ? { background: br.grad, borderColor: "transparent", boxShadow: `0 6px 16px ${br.main}55` } : { backgroundColor: C.card, borderColor: C.border }}
               >
                 <span className="rounded-lg bg-white p-[2px] flex items-center justify-center"><MethodLogo id={t.logo} size={22} /></span>
-                <span className={`text-[13px] font-black ${active ? "text-[#1E2637]" : "text-[#A8A5A1]"}`}>{t.label}</span>
+                <span className={`text-[13px] font-black ${active ? "text-[#1E2637]" : "text-[#70798B]"}`}>{t.label}</span>
               </button>
             );
           })}
@@ -2027,15 +2027,15 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
         {/* Filters: status + date */}
         <div className="px-3 pt-3 grid grid-cols-2 gap-2 flex-shrink-0">
           <button onClick={openStatus} className="h-11 px-3.5 rounded-xl border flex items-center justify-between" style={{ backgroundColor: C.card, borderColor: C.border }}>
-            <span className="text-[13px] font-semibold text-[#F5F3F0]">{status}</span>
-            <ChevronDown className="w-4 h-4 text-[#A8A5A1]" />
+            <span className="text-[13px] font-semibold text-[#04060A]">{status}</span>
+            <ChevronDown className="w-4 h-4 text-[#70798B]" />
           </button>
           <button onClick={openDate} className="h-11 px-3.5 rounded-xl border flex items-center justify-between" style={{ backgroundColor: C.card, borderColor: C.border }}>
-            <span className={`text-[13px] font-semibold ${date ? "text-[#F5F3F0]" : "text-[#A8A5A1]"}`}>{date || "Choose a date"}</span>
+            <span className={`text-[13px] font-semibold ${date ? "text-[#04060A]" : "text-[#70798B]"}`}>{date || "Choose a date"}</span>
             {date ? (
-              <X onClick={(e) => { e.stopPropagation(); busyLoad(() => setDate(null)); }} className="w-4 h-4 text-[#A8A5A1]" />
+              <X onClick={(e) => { e.stopPropagation(); busyLoad(() => setDate(null)); }} className="w-4 h-4 text-[#70798B]" />
             ) : (
-              <Calendar className="w-4 h-4 text-[#A8A5A1]" />
+              <Calendar className="w-4 h-4 text-[#70798B]" />
             )}
           </button>
         </div>
@@ -2107,11 +2107,11 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
           <div className="absolute inset-0 z-20 flex flex-col justify-end bg-black/60" onClick={() => setSheet(null)}>
             <div className="rounded-t-3xl border-t pb-5" style={{ backgroundColor: C.card, borderColor: C.border }} onClick={(e) => e.stopPropagation()}>
               <div className="h-12 px-4 flex items-center justify-between border-b border-white/[0.06]">
-                <button onClick={() => setSheet(null)} className="text-[14px] font-semibold text-[#A8A5A1]">Cancel</button>
-                <span className="text-[14px] font-black text-[#F5F3F0]">{sheet === "status" ? "Select status" : "Choose a date"}</span>
+                <button onClick={() => setSheet(null)} className="text-[14px] font-semibold text-[#70798B]">Cancel</button>
+                <span className="text-[14px] font-black text-[#04060A]">{sheet === "status" ? "Select status" : "Choose a date"}</span>
                 <button
                   onClick={() => { const isStatus = sheet === "status"; setSheet(null); busyLoad(() => { if (isStatus) setStatus(tempStatus); else setDate(tempDate); }); }}
-                  className="text-[14px] font-black text-[#F0960E]"
+                  className="text-[14px] font-black text-[#436DF4]"
                 >
                   Confirm
                 </button>
@@ -2123,25 +2123,25 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
                     <button key={s} onClick={() => setTempStatus(s)} className="w-full h-12 px-5 flex items-center justify-between">
                       <span className="flex items-center gap-2.5">
                         {s !== "All" && <span className="w-2 h-2 rounded-full" style={{ background: statusColor(s) }} />}
-                        <span className={`text-[14px] ${tempStatus === s ? "font-black text-[#F5F3F0]" : "font-medium text-[#A8A5A1]"}`}>{s}</span>
+                        <span className={`text-[14px] ${tempStatus === s ? "font-black text-[#04060A]" : "font-medium text-[#70798B]"}`}>{s}</span>
                       </span>
-                      {tempStatus === s && <Check className="w-4 h-4 text-[#F0960E]" strokeWidth={3} />}
+                      {tempStatus === s && <Check className="w-4 h-4 text-[#436DF4]" strokeWidth={3} />}
                     </button>
                   ))}
                 </div>
               ) : (
                 <div className="px-4 pt-3">
                   <div className="flex items-center justify-between mb-3">
-                    <button onClick={() => shiftMonth(-1)} className="w-9 h-9 rounded-full bg-[#2B2A28] flex items-center justify-center text-[#F5F3F0]" aria-label="Previous month">
+                    <button onClick={() => shiftMonth(-1)} className="w-9 h-9 rounded-full bg-[#F6F6F6] flex items-center justify-center text-[#04060A]" aria-label="Previous month">
                       <ChevronRight className="w-4 h-4 rotate-180" />
                     </button>
-                    <span className="text-[15px] font-black text-[#F5F3F0]">{MONTHS[viewMonth.m]} {viewMonth.y}</span>
-                    <button onClick={() => shiftMonth(1)} className="w-9 h-9 rounded-full bg-[#2B2A28] flex items-center justify-center text-[#F5F3F0]" aria-label="Next month">
+                    <span className="text-[15px] font-black text-[#04060A]">{MONTHS[viewMonth.m]} {viewMonth.y}</span>
+                    <button onClick={() => shiftMonth(1)} className="w-9 h-9 rounded-full bg-[#F6F6F6] flex items-center justify-center text-[#04060A]" aria-label="Next month">
                       <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="grid grid-cols-7 text-center mb-1">
-                    {WEEK.map((w) => <span key={w} className="text-[11px] font-bold text-[#A8A5A1] py-1">{w}</span>)}
+                    {WEEK.map((w) => <span key={w} className="text-[11px] font-bold text-[#70798B] py-1">{w}</span>)}
                   </div>
                   <div className="grid grid-cols-7 gap-y-1 text-center">
                     {cells.map((d, i) => {
@@ -2153,17 +2153,17 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
                       return (
                         <button key={i} onClick={() => setTempDate(ds)} className="relative mx-auto w-10 h-10 rounded-full flex items-center justify-center">
                           <span
-                            className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-bold ${sel ? "text-[#FFFFFF]" : isToday ? "text-[#F0960E] border border-[#F0960E]/60" : "text-[#F5F3F0]"}`}
+                            className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-bold ${sel ? "text-[#FFFFFF]" : isToday ? "text-[#436DF4] border border-[#436DF4]/60" : "text-[#04060A]"}`}
                             style={sel ? { background: LIGHT.gradient } : undefined}
                           >
                             {d}
                           </span>
-                          {has && !sel && <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#FFB300]" />}
+                          {has && !sel && <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#436DF4]" />}
                         </button>
                       );
                     })}
                   </div>
-                  <button onClick={() => setTempDate(null)} className="mt-3 w-full h-10 rounded-xl border text-[13px] font-semibold text-[#A8A5A1]" style={{ borderColor: C.border }}>
+                  <button onClick={() => setTempDate(null)} className="mt-3 w-full h-10 rounded-xl border text-[13px] font-semibold text-[#70798B]" style={{ borderColor: C.border }}>
                     Show all dates
                   </button>
                 </div>
@@ -2288,10 +2288,10 @@ function SlideCaptcha({ onSuccess, onClose }: { onSuccess: () => void; onClose: 
         </div>
 
         {/* slider track, directly under the picture */}
-        <div className="relative h-[40px] bg-[#2B2A28] select-none touch-none" style={{ width: PUZZLE_W, animation: state === "fail" ? "wzShake .35s" : undefined }}>
-          <div className="absolute inset-y-0 left-0" style={{ width: x + 20, background: state === "fail" ? "rgba(210,56,56,0.18)" : "rgba(240,150,14,0.18)", transition: dragging ? "none" : "width .25s" }} />
+        <div className="relative h-[40px] bg-[#F6F6F6] select-none touch-none" style={{ width: PUZZLE_W, animation: state === "fail" ? "wzShake .35s" : undefined }}>
+          <div className="absolute inset-y-0 left-0" style={{ width: x + 20, background: state === "fail" ? "rgba(210,56,56,0.18)" : "rgba(67,109,244,0.18)", transition: dragging ? "none" : "width .25s" }} />
           {x === 0 && state === "idle" && (
-            <span className="absolute inset-0 flex items-center justify-center pl-10 text-[12px] text-[#A8A5A1]">Hold and slide</span>
+            <span className="absolute inset-0 flex items-center justify-center pl-10 text-[12px] text-[#70798B]">Hold and slide</span>
           )}
           <div
             onPointerDown={onDown}
@@ -2301,7 +2301,7 @@ function SlideCaptcha({ onSuccess, onClose }: { onSuccess: () => void; onClose: 
             className="absolute top-0 h-[40px] w-[44px] flex items-center justify-center cursor-grab active:cursor-grabbing"
             style={{ left: x, background: state === "fail" ? "#D23838" : state === "ok" ? "#17B15E" : "#fff", transition: dragging ? "none" : "left .25s" }}
           >
-            {state === "ok" ? <Check className="w-5 h-5 text-white" strokeWidth={3} /> : state === "fail" ? <X className="w-5 h-5 text-white" /> : <ChevronsRight className="w-5 h-5 text-[#F5F3F0]" strokeWidth={2} />}
+            {state === "ok" ? <Check className="w-5 h-5 text-white" strokeWidth={3} /> : state === "fail" ? <X className="w-5 h-5 text-white" /> : <ChevronsRight className="w-5 h-5 text-[#04060A]" strokeWidth={2} />}
           </div>
         </div>
       </div>
@@ -2314,20 +2314,20 @@ const COCO_FONT = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetic
 // Gold "filled" label icons like 92coco's login form
 function CocoIcon({ kind }: { kind: "phone" | "lock" | "invite" }) {
   if (kind === "phone") return (
-    <svg viewBox="0 0 24 24" className="w-[23px] h-[23px]" aria-hidden><rect x="5" y="2" width="14" height="20" rx="3" fill="#F5B73B" /><rect x="5" y="12" width="14" height="10" rx="3" fill="#F0960E" /><rect x="10" y="16" width="4" height="1.6" rx=".8" fill="#fff" /></svg>
+    <svg viewBox="0 0 24 24" className="w-[23px] h-[23px]" aria-hidden><rect x="5" y="2" width="14" height="20" rx="3" fill="#4183F8" /><rect x="5" y="12" width="14" height="10" rx="3" fill="#436DF4" /><rect x="10" y="16" width="4" height="1.6" rx=".8" fill="#fff" /></svg>
   );
   if (kind === "lock") return (
-    <svg viewBox="0 0 24 24" className="w-[23px] h-[23px]" aria-hidden><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" stroke="#F0960E" strokeWidth="2.2" fill="none" /><rect x="4" y="9.5" width="16" height="12.5" rx="3" fill="#F0960E" /><circle cx="12" cy="15.5" r="2" fill="#fff" /></svg>
+    <svg viewBox="0 0 24 24" className="w-[23px] h-[23px]" aria-hidden><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" stroke="#436DF4" strokeWidth="2.2" fill="none" /><rect x="4" y="9.5" width="16" height="12.5" rx="3" fill="#436DF4" /><circle cx="12" cy="15.5" r="2" fill="#fff" /></svg>
   );
   return (
-    <svg viewBox="0 0 24 24" className="w-[23px] h-[23px]" aria-hidden><rect x="5" y="2.5" width="14" height="12" rx="2" fill="#F5B73B" /><path d="M8 6.5h8M8 9.5h8" stroke="#fff" strokeWidth="1.4" /><path d="M3 11l9 5 9-5v8.5A2.5 2.5 0 0 1 18.5 22h-13A2.5 2.5 0 0 1 3 19.5z" fill="#F0960E" /></svg>
+    <svg viewBox="0 0 24 24" className="w-[23px] h-[23px]" aria-hidden><rect x="5" y="2.5" width="14" height="12" rx="2" fill="#4183F8" /><path d="M8 6.5h8M8 9.5h8" stroke="#fff" strokeWidth="1.4" /><path d="M3 11l9 5 9-5v8.5A2.5 2.5 0 0 1 18.5 22h-13A2.5 2.5 0 0 1 3 19.5z" fill="#436DF4" /></svg>
   );
 }
 
 function AuthField({ icon, label, children, hint }: { icon: React.ReactNode; label: string; children: React.ReactNode; hint?: React.ReactNode }) {
   return (
     <div>
-      <div className="flex items-center gap-[9px] mb-[13px] text-[15px] text-[#F5F3F0] leading-none">
+      <div className="flex items-center gap-[9px] mb-[13px] text-[15px] text-[#04060A] leading-none">
         {icon}
         {label}
       </div>
@@ -2337,18 +2337,18 @@ function AuthField({ icon, label, children, hint }: { icon: React.ReactNode; lab
   );
 }
 
-const COCO_INPUT = "h-[47px] rounded-[10.7px] bg-[#222121] outline-none text-[14px] text-[#F5F3F0] placeholder:text-[#b7bccb] px-[15px]";
+const COCO_INPUT = "h-[47px] rounded-[10.7px] bg-[#FFFFFF] outline-none text-[14px] text-[#04060A] placeholder:text-[#b7bccb] px-[15px]";
 
 function PasswordInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   const [show, setShow] = useState(false);
   return (
-    <div className="flex items-center h-[47px] rounded-[10.7px] bg-[#222121] pl-[15px] pr-3">
+    <div className="flex items-center h-[47px] rounded-[10.7px] bg-[#FFFFFF] pl-[15px] pr-3">
       <input
         type={show ? "text" : "password"}
         value={value}
         onChange={(e) => onChange(e.target.value.slice(0, 16))}
         placeholder={placeholder}
-        className="flex-1 min-w-0 bg-transparent outline-none text-[14px] text-[#F5F3F0] placeholder:text-[#b7bccb]"
+        className="flex-1 min-w-0 bg-transparent outline-none text-[14px] text-[#04060A] placeholder:text-[#b7bccb]"
       />
       <button type="button" onClick={() => setShow((s) => !s)} className="text-[#b7bccb] p-1" aria-label={show ? "Hide password" : "Show password"}>
         {show ? <Eye className="w-[21px] h-[21px]" strokeWidth={1.7} /> : <EyeOff className="w-[21px] h-[21px]" strokeWidth={1.7} />}
@@ -2360,9 +2360,9 @@ function PasswordInput({ value, onChange, placeholder }: { value: string; onChan
 function PhoneInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <div className="flex items-center gap-[7px]">
-      <div className="h-[47px] w-[99px] shrink-0 rounded-[10.7px] bg-[#222121] flex items-center justify-between pl-[18px] pr-[14px] text-[15px] text-[#A8A5A1]">
+      <div className="h-[47px] w-[99px] shrink-0 rounded-[10.7px] bg-[#FFFFFF] flex items-center justify-between pl-[18px] pr-[14px] text-[15px] text-[#70798B]">
         +92
-        <ChevronDown className="w-[17px] h-[17px] text-[#A8A5A1]" strokeWidth={2} />
+        <ChevronDown className="w-[17px] h-[17px] text-[#70798B]" strokeWidth={2} />
       </div>
       <input
         type="tel"
@@ -2384,9 +2384,9 @@ function GuestLoginSheet({ open, onLogin, onClose }: { open: boolean; onLogin: (
   if (!open) return null;
   const Leaf = ({ flip }: { flip?: boolean }) => (
     <svg viewBox="0 0 16 28" className="w-3.5 h-6" style={flip ? { transform: "scaleX(-1)" } : undefined}>
-      <defs><linearGradient id="glg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F5B73B" /><stop offset="1" stopColor="#F0960E" /></linearGradient></defs>
+      <defs><linearGradient id="glg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4183F8" /><stop offset="1" stopColor="#436DF4" /></linearGradient></defs>
       <path d="M8 2c4 3 5 8 1 11-3 2-3 5 1 7" stroke="url(#glg)" strokeWidth="4" fill="none" strokeLinecap="round" />
-      <circle cx="10" cy="25" r="2.6" fill="#F0960E" />
+      <circle cx="10" cy="25" r="2.6" fill="#436DF4" />
     </svg>
   );
   return (
@@ -2394,19 +2394,19 @@ function GuestLoginSheet({ open, onLogin, onClose }: { open: boolean; onLogin: (
       <div className="absolute inset-0 bg-black/60 animate-in fade-in duration-200" onClick={onClose} />
       <div className="relative mt-auto w-full max-w-md animate-in slide-in-from-bottom duration-300">
         <img src={GUEST_GIFT_IMG} alt="" draggable={false} className="absolute left-1/2 -translate-x-1/2 -top-[92px] w-[170px] h-[170px] object-contain pointer-events-none select-none drop-shadow-[0_8px_18px_rgba(255,60,90,0.35)]" />
-        <div className="rounded-t-[26px] pt-[96px] pb-7 px-6 text-center" style={{ background: "linear-gradient(180deg,#222121 0%,#222121 26%,#1A1918 52%)" }}>
+        <div className="rounded-t-[26px] pt-[96px] pb-7 px-6 text-center" style={{ background: "linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 26%,#EBF2FB 52%)" }}>
           <div className="flex items-center justify-center gap-2.5">
             <Leaf />
-            <h2 className="text-[21px] font-black text-[#F5F3F0] tracking-wide">Event Rewards</h2>
+            <h2 className="text-[21px] font-black text-[#04060A] tracking-wide">Event Rewards</h2>
             <Leaf flip />
           </div>
-          <p className="mt-5 text-[14px] leading-[1.6] text-[#F5F3F0]/90">
-            Log in to join <span className="text-[#F08C1A] font-bold">Event Rewards</span> and unlock all <b className="font-black">8</b> exclusive rewards
+          <p className="mt-5 text-[14px] leading-[1.6] text-[#04060A]/90">
+            Log in to join <span className="text-[#436DF4] font-bold">Event Rewards</span> and unlock all <b className="font-black">8</b> exclusive rewards
           </p>
-          <button onClick={onLogin} className="mt-9 w-full max-w-[320px] h-[46px] rounded-full font-black text-[16px] text-[#FFFFFF] active:scale-95 transition" style={{ background: "linear-gradient(90deg,#F0960E 0%,#F5B73B 100%)" }}>
+          <button onClick={onLogin} className="mt-9 w-full max-w-[320px] h-[46px] rounded-full font-black text-[16px] text-[#FFFFFF] active:scale-95 transition" style={{ background: "linear-gradient(90deg,#436DF4 0%,#4183F8 100%)" }}>
             Log in now to participate
           </button>
-          <button onClick={onClose} className="mt-5 block mx-auto text-[14px] text-[#F5F3F0]/85 active:opacity-70">
+          <button onClick={onClose} className="mt-5 block mx-auto text-[14px] text-[#04060A]/85 active:opacity-70">
             Not logging in now, continue browsing
           </button>
         </div>
@@ -2489,13 +2489,13 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
   const ready = /^3\d{9}$/.test(phone) && password.length >= 6 && (isLogin || (confirm.length >= 6 && agree));
 
   return (
-    <div className="min-h-screen w-full bg-[#2B2A28]">
-      <div className="relative mx-auto w-full max-w-[400px] min-h-screen text-[#F5F3F0] antialiased" style={{ backgroundColor: "#1A1918", fontFamily: COCO_FONT }}>
+    <div className="min-h-screen w-full bg-[#F6F6F6]">
+      <div className="relative mx-auto w-full max-w-[400px] min-h-screen text-[#04060A] antialiased" style={{ backgroundColor: "#EBF2FB", fontFamily: COCO_FONT }}>
         {loading && <PageLoader />}
         {showCaptcha && <SlideCaptcha onSuccess={finish} onClose={() => setShowCaptcha(false)} />}
 
         {/* Gold header: back, logo, then the page title */}
-        <div className="relative text-white" style={{ background: "linear-gradient(90deg,#F5B73B 0%,#F0960E 100%)" }}>
+        <div className="relative text-white" style={{ background: "linear-gradient(90deg,#4183F8 0%,#436DF4 100%)" }}>
           <div className="relative h-[49px] flex items-center justify-center">
             {onBack && (
               <button onClick={onBack} className="absolute left-[14px] top-1/2 -translate-y-1/2 p-1" aria-label="Back">
@@ -2504,7 +2504,7 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
             )}
             <div className="flex items-center gap-1.5">
               <img src="/logo-92flash.png" alt="" className="h-[30px] w-[30px] object-contain drop-shadow" />
-              <span className="text-[21px] font-extrabold italic tracking-wide" style={{ color: "#fff6dc", textShadow: "0 1px 0 #F5B73B, 0 2px 4px rgba(90,50,10,.45)" }}>Star Club</span>
+              <span className="text-[21px] font-extrabold italic tracking-wide" style={{ color: "#fff6dc", textShadow: "0 1px 0 #4183F8, 0 2px 4px rgba(90,50,10,.45)" }}>Star Club</span>
             </div>
           </div>
           <div className="px-[21px] pt-[18px] pb-[40px]">
@@ -2517,9 +2517,9 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
 
         {/* Tab */}
         <div className="px-[21px]">
-          <div className="flex flex-col items-center pt-[10px] pb-[9px] border-b-[2px] border-[#F0960E]">
+          <div className="flex flex-col items-center pt-[10px] pb-[9px] border-b-[2px] border-[#436DF4]">
             <CocoIcon kind="phone" />
-            <span className="mt-[9px] text-[15px] font-bold text-[#F0960E]">{isLogin ? "Phone Number" : "Register your phone"}</span>
+            <span className="mt-[9px] text-[15px] font-bold text-[#436DF4]">{isLogin ? "Phone Number" : "Register your phone"}</span>
           </div>
         </div>
 
@@ -2528,7 +2528,7 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
             <AuthField
               icon={<CocoIcon kind="phone" />}
               label="Phone number"
-              hint={!isLogin ? <p className="mt-[8px] -mb-[12px] text-[11.7px] leading-[1.35] text-[#F0960E]">The phone number cannot start with 0 when registering!<br />Example: 3001234567</p> : undefined}
+              hint={!isLogin ? <p className="mt-[8px] -mb-[12px] text-[11.7px] leading-[1.35] text-[#436DF4]">The phone number cannot start with 0 when registering!<br />Example: 3001234567</p> : undefined}
             >
               <PhoneInput value={phone} onChange={setPhone} />
             </AuthField>
@@ -2557,19 +2557,19 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
           {/* Remember / agree */}
           {isLogin ? (
             <div className="mt-[24px] flex items-center justify-between">
-              <button type="button" onClick={() => setRemember((r) => !r)} className="flex items-center gap-[10px] text-[12.5px] text-[#A8A5A1]">
-                <span className={`w-[20px] h-[20px] rounded-full flex items-center justify-center ${remember ? "bg-[#F0960E]" : "border border-[#c4c8d3]"}`}>
+              <button type="button" onClick={() => setRemember((r) => !r)} className="flex items-center gap-[10px] text-[12.5px] text-[#70798B]">
+                <span className={`w-[20px] h-[20px] rounded-full flex items-center justify-center ${remember ? "bg-[#436DF4]" : "border border-[#c4c8d3]"}`}>
                   {remember && <Check className="w-3 h-3 text-white" strokeWidth={4} />}
                 </span>
                 Remember password
               </button>
-              <button type="button" onClick={() => setError("Please contact customer service to reset your password")} className="text-[13px] text-[#F0960E]">
+              <button type="button" onClick={() => setError("Please contact customer service to reset your password")} className="text-[13px] text-[#436DF4]">
                 Forgot password?
               </button>
             </div>
           ) : (
-            <button type="button" onClick={() => setAgree((a) => !a)} className="mt-[26px] flex items-center gap-[10px] text-[12.5px] text-[#A8A5A1]">
-              <span className={`w-[20px] h-[20px] rounded-full flex items-center justify-center ${agree ? "bg-[#F0960E]" : "border border-[#c4c8d3]"}`}>
+            <button type="button" onClick={() => setAgree((a) => !a)} className="mt-[26px] flex items-center gap-[10px] text-[12.5px] text-[#70798B]">
+              <span className={`w-[20px] h-[20px] rounded-full flex items-center justify-center ${agree ? "bg-[#436DF4]" : "border border-[#c4c8d3]"}`}>
                 {agree && <Check className="w-3 h-3 text-white" strokeWidth={4} />}
               </span>
               I have read and agree <span className="text-[#e8564d]">【Privacy Agreement】</span>
@@ -2584,15 +2584,15 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
             <button
               onClick={submit}
               className="w-[77%] h-[43px] rounded-full text-[19px] font-bold tracking-[0.2em] active:opacity-80 transition-opacity"
-              style={ready ? { background: "linear-gradient(90deg,#F5B73B,#F0960E)", color: "#fff" } : { background: "#ccd0de", color: "#A8A5A1" }}
+              style={ready ? { background: "linear-gradient(90deg,#4183F8,#436DF4)", color: "#fff" } : { background: "#ccd0de", color: "#70798B" }}
             >
               {isLogin ? "Log in" : "Register"}
             </button>
             <button
               onClick={() => switchMode(isLogin ? "register" : "login")}
-              className="w-[77%] h-[43px] rounded-full border border-[#F0960E] text-[#F0960E] active:opacity-80 transition"
+              className="w-[77%] h-[43px] rounded-full border border-[#436DF4] text-[#436DF4] active:opacity-80 transition"
             >
-              {isLogin ? <span className="text-[19px] font-bold tracking-[0.2em]">Register</span> : <><span className="text-[13px] tracking-[0.2em] text-[#A8A5A1]">I have an account</span> <span className="ml-2 text-[17px] font-bold tracking-[0.15em]">Login</span></>}
+              {isLogin ? <span className="text-[19px] font-bold tracking-[0.2em]">Register</span> : <><span className="text-[13px] tracking-[0.2em] text-[#70798B]">I have an account</span> <span className="ml-2 text-[17px] font-bold tracking-[0.15em]">Login</span></>}
             </button>
           </div>
         </div>
@@ -2601,11 +2601,11 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
         <button
           type="button"
           onClick={() => setError("Customer service: available 24/7 inside the app after login")}
-          className="fixed z-20 bottom-[120px] w-[60px] h-[60px] rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(240,150,14,.35)]"
-          style={{ right: "max(14px, calc(50vw - 186px))", background: "radial-gradient(circle at 35% 30%,#FFE7A3,#F5B73B 55%,#F0960E)" }}
+          className="fixed z-20 bottom-[120px] w-[60px] h-[60px] rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(67,109,244,.35)]"
+          style={{ right: "max(14px, calc(50vw - 186px))", background: "radial-gradient(circle at 35% 30%,#FFE7A3,#4183F8 55%,#436DF4)" }}
           aria-label="Customer service"
         >
-          <span className="w-[42px] h-[42px] rounded-full bg-white/95 flex items-center justify-center"><Headphones className="w-6 h-6 text-[#F0960E]" strokeWidth={2.2} /></span>
+          <span className="w-[42px] h-[42px] rounded-full bg-white/95 flex items-center justify-center"><Headphones className="w-6 h-6 text-[#436DF4]" strokeWidth={2.2} /></span>
         </button>
       </div>
     </div>
@@ -2699,7 +2699,7 @@ function ensureSeeded() {
 // ============================================================== //
 // ACCOUNT PAGES: shared UI                                        //
 // ============================================================== //
-const AC = { card: "#222121", card2: "#2B2A28", border: "rgba(240,150,14,0.18)" };
+const AC = { card: "#FFFFFF", card2: "#F6F6F6", border: "rgba(67,109,244,0.18)" };
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const p2 = (n: number) => String(n).padStart(2, "0");
 const ymdOf = (d: Date) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
@@ -2722,12 +2722,12 @@ function SubPage({ title, onClose, busy, children }: { title: string; onClose: (
   }, []);
   return (
     <div className="fixed inset-0 z-50 flex justify-center bg-black/85">
-      <div className="relative w-full max-w-md h-full flex flex-col bg-[#1A1918] text-[#F5F3F0]">
-        <div className="h-12 flex items-center justify-center border-b flex-shrink-0" style={{ background: "linear-gradient(90deg, #222121 0%, #222121 50%, #222121 100%)", borderColor: AC.border }}>
-          <button onClick={onClose} className="absolute left-2 w-9 h-9 flex items-center justify-center text-[#F5F3F0]" aria-label="Back">
+      <div className="relative w-full max-w-md h-full flex flex-col bg-[#EBF2FB] text-[#04060A]">
+        <div className="h-12 flex items-center justify-center border-b flex-shrink-0" style={{ background: "linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 50%, #FFFFFF 100%)", borderColor: AC.border }}>
+          <button onClick={onClose} className="absolute left-2 w-9 h-9 flex items-center justify-center text-[#04060A]" aria-label="Back">
             <ChevronRight className="w-5 h-5 rotate-180" />
           </button>
-          <h2 className="text-[15px] font-black text-[#F5F3F0]">{title}</h2>
+          <h2 className="text-[15px] font-black text-[#04060A]">{title}</h2>
         </div>
         {children}
         {busy && <PageLoader />}
@@ -2740,7 +2740,7 @@ function EmptyState({ text = "No data" }: { text?: string }) {
   return (
     <div className="py-14 rounded-2xl border text-center" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
       <Receipt className="w-10 h-10 mx-auto text-[#A06BFF]/50" />
-      <div className="mt-2 text-[12px] text-[#A8A5A1]">{text}</div>
+      <div className="mt-2 text-[12px] text-[#70798B]">{text}</div>
     </div>
   );
 }
@@ -2750,9 +2750,9 @@ function SheetFrame({ title, onCancel, onConfirm, children }: { title: string; o
     <div className="absolute inset-0 z-20 flex flex-col justify-end bg-black/60" onClick={onCancel}>
       <div className="rounded-t-3xl border-t pb-5 max-h-[75%] flex flex-col" style={{ backgroundColor: AC.card, borderColor: AC.border }} onClick={(e) => e.stopPropagation()}>
         <div className="h-12 px-4 flex items-center justify-between border-b border-white/[0.06] flex-shrink-0">
-          <button onClick={onCancel} className="text-[14px] font-semibold text-[#A8A5A1]">Cancel</button>
-          <span className="text-[14px] font-black text-[#F5F3F0]">{title}</span>
-          <button onClick={onConfirm} className="text-[14px] font-black text-[#F08C1A]">Confirm</button>
+          <button onClick={onCancel} className="text-[14px] font-semibold text-[#70798B]">Cancel</button>
+          <span className="text-[14px] font-black text-[#04060A]">{title}</span>
+          <button onClick={onConfirm} className="text-[14px] font-black text-[#436DF4]">Confirm</button>
         </div>
         <div className="overflow-y-auto">{children}</div>
       </div>
@@ -2767,8 +2767,8 @@ function OptionSheet({ title, options, value, onConfirm, onCancel }: { title: st
       <div className="py-2">
         {options.map((o) => (
           <button key={o} onClick={() => setTemp(o)} className="w-full h-12 px-5 flex items-center justify-between">
-            <span className={`text-[14px] ${temp === o ? "font-black text-[#F5F3F0]" : "font-medium text-[#A8A5A1]"}`}>{o}</span>
-            {temp === o && <Check className="w-4 h-4 text-[#F08C1A]" strokeWidth={3} />}
+            <span className={`text-[14px] ${temp === o ? "font-black text-[#04060A]" : "font-medium text-[#70798B]"}`}>{o}</span>
+            {temp === o && <Check className="w-4 h-4 text-[#436DF4]" strokeWidth={3} />}
           </button>
         ))}
       </div>
@@ -2789,12 +2789,12 @@ function DateSheet({ value, onConfirm, onCancel, hasData }: { value: string | nu
     <SheetFrame title="Choose a date" onCancel={onCancel} onConfirm={() => onConfirm(temp)}>
       <div className="px-4 pt-3">
         <div className="flex items-center justify-between mb-3">
-          <button onClick={() => shift(-1)} className="w-9 h-9 rounded-full bg-[#2B2A28] flex items-center justify-center text-[#F5F3F0]" aria-label="Previous month"><ChevronRight className="w-4 h-4 rotate-180" /></button>
-          <span className="text-[15px] font-black text-[#F5F3F0]">{MONTH_NAMES[vm.m]} {vm.y}</span>
-          <button onClick={() => shift(1)} className="w-9 h-9 rounded-full bg-[#2B2A28] flex items-center justify-center text-[#F5F3F0]" aria-label="Next month"><ChevronRight className="w-4 h-4" /></button>
+          <button onClick={() => shift(-1)} className="w-9 h-9 rounded-full bg-[#F6F6F6] flex items-center justify-center text-[#04060A]" aria-label="Previous month"><ChevronRight className="w-4 h-4 rotate-180" /></button>
+          <span className="text-[15px] font-black text-[#04060A]">{MONTH_NAMES[vm.m]} {vm.y}</span>
+          <button onClick={() => shift(1)} className="w-9 h-9 rounded-full bg-[#F6F6F6] flex items-center justify-center text-[#04060A]" aria-label="Next month"><ChevronRight className="w-4 h-4" /></button>
         </div>
         <div className="grid grid-cols-7 text-center mb-1">
-          {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((w) => <span key={w} className="text-[11px] font-bold text-[#A8A5A1] py-1">{w}</span>)}
+          {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((w) => <span key={w} className="text-[11px] font-bold text-[#70798B] py-1">{w}</span>)}
         </div>
         <div className="grid grid-cols-7 gap-y-1 text-center">
           {cells.map((d, i) => {
@@ -2803,13 +2803,13 @@ function DateSheet({ value, onConfirm, onCancel, hasData }: { value: string | nu
             const sel = temp === ds;
             return (
               <button key={i} onClick={() => setTemp(ds)} className="relative mx-auto w-10 h-10 rounded-full flex items-center justify-center">
-                <span className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-bold ${sel ? "text-[#FFFFFF]" : ds === today ? "text-[#F08C1A] border border-[#F0960E]/60" : "text-[#F5F3F0]"}`} style={sel ? { background: THEME.gradient } : undefined}>{d}</span>
-                {hasData?.(ds) && !sel && <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#FFB300]" />}
+                <span className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-bold ${sel ? "text-[#FFFFFF]" : ds === today ? "text-[#436DF4] border border-[#436DF4]/60" : "text-[#04060A]"}`} style={sel ? { background: THEME.gradient } : undefined}>{d}</span>
+                {hasData?.(ds) && !sel && <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#436DF4]" />}
               </button>
             );
           })}
         </div>
-        <button onClick={() => setTemp(null)} className="mt-3 w-full h-10 rounded-xl border text-[13px] font-semibold text-[#A8A5A1]" style={{ borderColor: AC.border }}>Show all dates</button>
+        <button onClick={() => setTemp(null)} className="mt-3 w-full h-10 rounded-xl border text-[13px] font-semibold text-[#70798B]" style={{ borderColor: AC.border }}>Show all dates</button>
       </div>
     </SheetFrame>
   );
@@ -2819,12 +2819,12 @@ function FilterBar({ left, onLeft, date, onDate, onClearDate }: { left: string; 
   return (
     <div className="px-3 pt-3 grid grid-cols-2 gap-2 flex-shrink-0">
       <button onClick={onLeft} className="h-11 px-3.5 rounded-xl border flex items-center justify-between gap-2 min-w-0" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
-        <span className="text-[13px] font-semibold text-[#F5F3F0] truncate">{left}</span>
-        <ChevronDown className="w-4 h-4 text-[#A8A5A1] flex-shrink-0" />
+        <span className="text-[13px] font-semibold text-[#04060A] truncate">{left}</span>
+        <ChevronDown className="w-4 h-4 text-[#70798B] flex-shrink-0" />
       </button>
       <button onClick={onDate} className="h-11 px-3.5 rounded-xl border flex items-center justify-between" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
-        <span className={`text-[13px] font-semibold ${date ? "text-[#F5F3F0]" : "text-[#A8A5A1]"}`}>{date || "Choose a date"}</span>
-        {date ? <X onClick={(e) => { e.stopPropagation(); onClearDate(); }} className="w-4 h-4 text-[#A8A5A1]" /> : <Calendar className="w-4 h-4 text-[#A8A5A1]" />}
+        <span className={`text-[13px] font-semibold ${date ? "text-[#04060A]" : "text-[#70798B]"}`}>{date || "Choose a date"}</span>
+        {date ? <X onClick={(e) => { e.stopPropagation(); onClearDate(); }} className="w-4 h-4 text-[#70798B]" /> : <Calendar className="w-4 h-4 text-[#70798B]" />}
       </button>
     </div>
   );
@@ -2835,7 +2835,7 @@ function RecordCard({ color, label, right, children }: { color: string; label: s
     <div className="relative overflow-hidden p-3.5 pl-4 rounded-2xl border" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
       <span className="absolute left-0 top-0 bottom-0 w-1" style={{ background: color }} />
       <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.06]">
-        <span className="px-3 py-1 rounded-lg text-[12px] font-bold text-[#F5F3F0]" style={{ background: color }}>{label}</span>
+        <span className="px-3 py-1 rounded-lg text-[12px] font-bold text-[#04060A]" style={{ background: color }}>{label}</span>
         {right}
       </div>
       <div className="pt-2.5 space-y-2 text-[12px]">{children}</div>
@@ -2843,7 +2843,7 @@ function RecordCard({ color, label, right, children }: { color: string; label: s
   );
 }
 const Row = ({ k, v }: { k: string; v: React.ReactNode }) => (
-  <div className="flex justify-between items-center gap-3"><span className="text-[#A8A5A1]">{k}</span><span className="text-[#F5F3F0] text-right">{v}</span></div>
+  <div className="flex justify-between items-center gap-3"><span className="text-[#70798B]">{k}</span><span className="text-[#04060A] text-right">{v}</span></div>
 );
 
 // ============================================================== //
@@ -2851,7 +2851,7 @@ const Row = ({ k, v }: { k: string; v: React.ReactNode }) => (
 // ============================================================== //
 const TX_TYPES = ["All", "Deposit", "Withdraw", "Bet", "Win", "Gift", "Coupon bonus", "Turntable bonus"];
 const txColor = (t: string) =>
-  t === "Deposit" ? "linear-gradient(90deg,#17B15E,#0E8F49)" : t === "Withdraw" ? "linear-gradient(90deg,#3FA9F5,#2771E0)" : t === "Bet" ? "linear-gradient(90deg,#F2554F,#C62828)" : t === "Win" ? "linear-gradient(90deg,#FFC94A,#F08C00)" : "linear-gradient(90deg,#AB47BC,#7B1FA2)";
+  t === "Deposit" ? "linear-gradient(90deg,#17B15E,#0E8F49)" : t === "Withdraw" ? "linear-gradient(90deg,#3FA9F5,#2771E0)" : t === "Bet" ? "linear-gradient(90deg,#F2554F,#C62828)" : t === "Win" ? "linear-gradient(90deg,#FFC94A,#436DF4)" : "linear-gradient(90deg,#AB47BC,#7B1FA2)";
 
 function TransactionsPage({ uid, onClose }: { uid: string; onClose: () => void }) {
   const [busy, load] = useBusyLoader();
@@ -2895,7 +2895,7 @@ function CategoryTabs({ value, onChange }: { value: string; onChange: (id: strin
         const active = value === c.id;
         return (
           <button key={c.id} onClick={() => onChange(c.id)} className="flex-shrink-0 w-[72px] h-[72px] rounded-xl flex flex-col items-center justify-center gap-1 border transition active:scale-95"
-            style={active ? { background: THEME.gradient, borderColor: "transparent", boxShadow: "0 6px 16px rgba(240,150,14,0.35)" } : { backgroundColor: AC.card, borderColor: AC.border }}>
+            style={active ? { background: THEME.gradient, borderColor: "transparent", boxShadow: "0 6px 16px rgba(67,109,244,0.35)" } : { backgroundColor: AC.card, borderColor: AC.border }}>
             <img src={c.img} alt="" className="w-9 h-9 object-contain" />
             <span className={`text-[11px] font-black ${active ? "text-[#FFFFFF]" : "text-[#D6D2CC]"}`}>{c.label}</span>
           </button>
@@ -2916,7 +2916,7 @@ function BetHistoryPage({ onClose }: { onClose: () => void }) {
 
   const gameNames = ["All", ...Array.from(new Set([...(ALL_GAME_LISTS[cat] || []).map((g) => g.title), ...bets.filter((b) => b.category === cat).map((b) => b.game)]))];
   const list = bets.filter((b) => b.category === cat && (game === "All" || b.game === game) && (!date || b.time.startsWith(date)));
-  const sColor = (s: string) => (s === "Won" ? "#17B15E" : s === "Lost" ? "#F2554F" : "#FFB300");
+  const sColor = (s: string) => (s === "Won" ? "#17B15E" : s === "Lost" ? "#F2554F" : "#436DF4");
 
   return (
     <SubPage title="Bet history" onClose={onClose} busy={busy}>
@@ -2924,9 +2924,9 @@ function BetHistoryPage({ onClose }: { onClose: () => void }) {
       <FilterBar left={game} onLeft={() => setSheet("game")} date={date} onDate={() => setSheet("date")} onClearDate={() => load(() => setDate(null))} />
       <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2.5">
         {list.length === 0 ? <EmptyState /> : list.map((b) => (
-          <RecordCard key={b.id} color="linear-gradient(90deg,#F0960E,#F0960E)" label={b.game}
+          <RecordCard key={b.id} color="linear-gradient(90deg,#436DF4,#436DF4)" label={b.game}
             right={<span className="px-2.5 py-1 rounded-full text-[12px] font-bold" style={{ color: sColor(b.status), background: `${sColor(b.status)}1F` }}>{b.status === "Won" ? "Succeed" : b.status === "Lost" ? "Failed" : "Pending"}</span>}>
-            <Row k="Bet amount" v={<span className="font-black text-[#FFB300]">Rs {fmtMoney(b.amount)}</span>} />
+            <Row k="Bet amount" v={<span className="font-black text-[#436DF4]">Rs {fmtMoney(b.amount)}</span>} />
             <Row k="Winning amount" v={<span className={b.win > 0 ? "font-black text-[#17B15E]" : ""}>Rs {fmtMoney(b.win)}</span>} />
             <Row k="Time" v={b.time} />
             <Row k="Order number" v={<span className="font-mono text-[11px]">{b.id}</span>} />
@@ -2972,9 +2972,9 @@ function GameStatsPage({ onClose }: { onClose: () => void }) {
         ))}
       </div>
       <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
-        <div className="rounded-2xl p-5 text-center border" style={{ background: "linear-gradient(135deg, rgba(240,150,14,0.18), rgba(245,183,59,0.12))", borderColor: AC.border }}>
+        <div className="rounded-2xl p-5 text-center border" style={{ background: "linear-gradient(135deg, rgba(67,109,244,0.18), rgba(65,131,248,0.12))", borderColor: AC.border }}>
           <div className="text-[26px] font-black text-[#FFDE30]">Rs {fmtMoney(total)}</div>
-          <div className="mt-1 text-[12px] text-[#A8A5A1]">Total bet</div>
+          <div className="mt-1 text-[12px] text-[#70798B]">Total bet</div>
         </div>
         {STAT_CATEGORIES.map((c) => {
           const cb = filtered.filter((b) => b.category === c.id);
@@ -2984,12 +2984,12 @@ function GameStatsPage({ onClose }: { onClose: () => void }) {
             <div key={c.id} className="rounded-2xl border p-3.5" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
               <div className="flex items-center gap-2 pb-2.5 border-b border-white/[0.06]">
                 <img src={c.img} alt="" className="w-7 h-7 object-contain" />
-                <span className="text-[14px] font-black text-[#F5F3F0]">{c.label}</span>
+                <span className="text-[14px] font-black text-[#04060A]">{c.label}</span>
               </div>
               <div className="pt-2.5 space-y-2 text-[12px]">
-                <div className="flex justify-between"><span className="flex items-center gap-2 text-[#A8A5A1]"><span className="w-1.5 h-1.5 rounded-full bg-[#F0960E]" />Total bet</span><span className="text-[#F5F3F0] font-bold">Rs {fmtMoney(tb)}</span></div>
-                <div className="flex justify-between"><span className="flex items-center gap-2 text-[#A8A5A1]"><span className="w-1.5 h-1.5 rounded-full bg-[#F0960E]" />Number of bets</span><span className="text-[#F5F3F0] font-bold">{cb.length}</span></div>
-                <div className="flex justify-between"><span className="flex items-center gap-2 text-[#A8A5A1]"><span className="w-1.5 h-1.5 rounded-full bg-[#F0960E]" />Winning amount</span><span className="text-[#FFB300] font-bold">Rs {fmtMoney(win)}</span></div>
+                <div className="flex justify-between"><span className="flex items-center gap-2 text-[#70798B]"><span className="w-1.5 h-1.5 rounded-full bg-[#436DF4]" />Total bet</span><span className="text-[#04060A] font-bold">Rs {fmtMoney(tb)}</span></div>
+                <div className="flex justify-between"><span className="flex items-center gap-2 text-[#70798B]"><span className="w-1.5 h-1.5 rounded-full bg-[#436DF4]" />Number of bets</span><span className="text-[#04060A] font-bold">{cb.length}</span></div>
+                <div className="flex justify-between"><span className="flex items-center gap-2 text-[#70798B]"><span className="w-1.5 h-1.5 rounded-full bg-[#436DF4]" />Winning amount</span><span className="text-[#436DF4] font-bold">Rs {fmtMoney(win)}</span></div>
               </div>
             </div>
           );
@@ -3437,19 +3437,19 @@ function DocView({ doc, showTitle = true }: { doc: DocContent; showTitle?: boole
       <p key={i} className="text-[12.5px] text-[#D6D2CC] leading-relaxed">{b}</p>
     ) : (
       <div key={i} className="flex items-start gap-2 text-[12.5px] text-[#D6D2CC] leading-relaxed">
-        {b.check ? <Check className="w-3.5 h-3.5 mt-[3px] text-[#F08C1A] flex-shrink-0" strokeWidth={3} /> : <span className="w-1.5 h-1.5 mt-[7px] rounded-full bg-[#F0960E] flex-shrink-0" />}
+        {b.check ? <Check className="w-3.5 h-3.5 mt-[3px] text-[#436DF4] flex-shrink-0" strokeWidth={3} /> : <span className="w-1.5 h-1.5 mt-[7px] rounded-full bg-[#436DF4] flex-shrink-0" />}
         <span>{b.li}</span>
       </div>
     );
   return (
     <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
       <div className="p-4 rounded-2xl border space-y-2" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
-        {showTitle && <h1 className="text-[16px] font-black text-[#F5F3F0] leading-snug">{doc.title}</h1>}
+        {showTitle && <h1 className="text-[16px] font-black text-[#04060A] leading-snug">{doc.title}</h1>}
         {doc.intro.map(renderBlock)}
       </div>
       {doc.sections.map((s) => (
         <div key={s.h} className="p-4 rounded-2xl border space-y-2" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
-          <h2 className="flex items-center gap-2 text-[14px] font-black text-[#F5F3F0]">
+          <h2 className="flex items-center gap-2 text-[14px] font-black text-[#04060A]">
             <span className="w-1 h-4 rounded-full flex-shrink-0" style={{ background: THEME.gradient }} />
             {s.h}
           </h2>
@@ -3473,30 +3473,30 @@ function AboutPage({ onClose }: { onClose: () => void }) {
   const [busy, load] = useBusyLoader();
   const [detail, setDetail] = useState<"conf" | "risk" | null>(null);
   const items = [
-    { key: "conf" as const, label: "Confidentiality Agreement", icon: ShieldCheck, color: "#F08C1A" },
-    { key: "risk" as const, label: "Risk Disclosure Agreement", icon: FileText, color: "#FFB300" },
+    { key: "conf" as const, label: "Confidentiality Agreement", icon: ShieldCheck, color: "#436DF4" },
+    { key: "risk" as const, label: "Risk Disclosure Agreement", icon: FileText, color: "#436DF4" },
   ];
   return (
     <SubPage title="About us" onClose={onClose} busy={busy}>
       <div className="flex-1 overflow-y-auto px-3 py-3">
-        <div className="p-5 rounded-2xl border text-center" style={{ background: "linear-gradient(135deg, #222121 0%, #222121 100%)", borderColor: AC.border }}>
+        <div className="p-5 rounded-2xl border text-center" style={{ background: "linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 100%)", borderColor: AC.border }}>
           <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center" style={{ background: THEME.gradient }}>
             <Gamepad2 className="w-7 h-7 text-[#FFFFFF]" strokeWidth={2.4} />
           </div>
-          <h3 className="mt-2.5 text-[16px] font-black text-[#F5F3F0]">Star Club</h3>
-          <p className="mt-1 text-[11.5px] text-[#A8A5A1]">Pakistan's gaming platform. Play responsibly.</p>
+          <h3 className="mt-2.5 text-[16px] font-black text-[#04060A]">Star Club</h3>
+          <p className="mt-1 text-[11.5px] text-[#70798B]">Pakistan's gaming platform. Play responsibly.</p>
         </div>
         <div className="mt-3 rounded-2xl border overflow-hidden" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
           {items.map((it, i) => (
             <button key={it.key} onClick={() => load(() => setDetail(it.key))}
-              className={`w-full px-3.5 py-4 flex items-center justify-between hover:bg-[#2B2A28] active:bg-[#2B2A28] transition ${i > 0 ? "border-t border-white/[0.05]" : ""}`}>
+              className={`w-full px-3.5 py-4 flex items-center justify-between hover:bg-[#F6F6F6] active:bg-[#F6F6F6] transition ${i > 0 ? "border-t border-white/[0.05]" : ""}`}>
               <span className="flex items-center gap-3">
                 <span className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${it.color}1F` }}>
                   <it.icon className="w-4 h-4" style={{ color: it.color }} strokeWidth={2.2} />
                 </span>
-                <span className="text-[13px] font-semibold text-[#F5F3F0]">{it.label}</span>
+                <span className="text-[13px] font-semibold text-[#04060A]">{it.label}</span>
               </span>
-              <ChevronRight className="w-4 h-4 text-[#A8A5A1]" />
+              <ChevronRight className="w-4 h-4 text-[#70798B]" />
             </button>
           ))}
         </div>
@@ -3535,22 +3535,22 @@ function NotificationsPage({ onClose }: { onClose: () => void }) {
       </div>
       <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2.5">
         {tab === "notification" && msgs.length > 0 && unread > 0 && (
-          <button onClick={() => markRead()} className="ml-auto block text-[12px] font-semibold text-[#F08C1A]">Mark all as read</button>
+          <button onClick={() => markRead()} className="ml-auto block text-[12px] font-semibold text-[#436DF4]">Mark all as read</button>
         )}
         {tab === "notification" ? (
           msgs.length === 0 ? <EmptyState /> : msgs.map((m) => (
             <div key={m.id} onClick={() => markRead(m.id)} className="p-3.5 rounded-2xl border" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
               <div className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2 min-w-0">
-                  <span className="relative w-8 h-8 rounded-full bg-[#F0960E]/15 flex items-center justify-center flex-shrink-0">
-                    <Bell className="w-4 h-4 text-[#F08C1A]" />
+                  <span className="relative w-8 h-8 rounded-full bg-[#436DF4]/15 flex items-center justify-center flex-shrink-0">
+                    <Bell className="w-4 h-4 text-[#436DF4]" />
                     {!m.read && <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-[#F2554F]" />}
                   </span>
-                  <span className="text-[13px] font-black text-[#F5F3F0] truncate">{m.title}</span>
+                  <span className="text-[13px] font-black text-[#04060A] truncate">{m.title}</span>
                 </span>
-                <button onClick={(e) => { e.stopPropagation(); remove(m.id); }} aria-label="Delete" className="text-[#A8A5A1] hover:text-[#F2554F]"><X className="w-4 h-4" /></button>
+                <button onClick={(e) => { e.stopPropagation(); remove(m.id); }} aria-label="Delete" className="text-[#70798B] hover:text-[#F2554F]"><X className="w-4 h-4" /></button>
               </div>
-              <div className="mt-1.5 text-[11px] text-[#A8A5A1]">{m.time}</div>
+              <div className="mt-1.5 text-[11px] text-[#70798B]">{m.time}</div>
               <p className="mt-1.5 text-[12px] text-[#D6D2CC] leading-relaxed">{m.content}</p>
             </div>
           ))
@@ -3558,10 +3558,10 @@ function NotificationsPage({ onClose }: { onClose: () => void }) {
           SITE_INFO.map((m) => (
             <div key={m.title} className="p-3.5 rounded-2xl border" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-full bg-[#FFB300]/15 flex items-center justify-center flex-shrink-0"><Volume2 className="w-4 h-4 text-[#FFB300]" /></span>
-                <span className="text-[13px] font-black text-[#F5F3F0]">{m.title}</span>
+                <span className="w-8 h-8 rounded-full bg-[#436DF4]/15 flex items-center justify-center flex-shrink-0"><Volume2 className="w-4 h-4 text-[#436DF4]" /></span>
+                <span className="text-[13px] font-black text-[#04060A]">{m.title}</span>
               </div>
-              <div className="mt-1.5 text-[11px] text-[#A8A5A1]">{m.time}</div>
+              <div className="mt-1.5 text-[11px] text-[#70798B]">{m.time}</div>
               <p className="mt-1.5 text-[12px] text-[#D6D2CC] leading-relaxed">{m.content}</p>
             </div>
           ))
@@ -3604,27 +3604,27 @@ function GiftPage({ onClose, onCredit, toast }: { onClose: () => void; onCredit:
     <SubPage title="Gift" onClose={onClose} busy={busy}>
       <div className="flex-1 overflow-y-auto pb-6">
         <div className="relative h-44 overflow-hidden" style={{ background: "linear-gradient(135deg,#F2554F 0%,#AB47BC 55%,#3F51B5 100%)" }}>
-          <div className="absolute -right-6 -bottom-6 w-44 h-44 rounded-full bg-[#2B2A28]" />
-          <div className="absolute right-6 top-8 w-24 h-24 rounded-3xl bg-gradient-to-br from-[#FFE57F] to-[#FFB300] flex items-center justify-center shadow-2xl rotate-6">
+          <div className="absolute -right-6 -bottom-6 w-44 h-44 rounded-full bg-[#F6F6F6]" />
+          <div className="absolute right-6 top-8 w-24 h-24 rounded-3xl bg-gradient-to-br from-[#FFE57F] to-[#436DF4] flex items-center justify-center shadow-2xl rotate-6">
             <Gift className="w-14 h-14 text-[#8A1C1C]" strokeWidth={2.2} />
           </div>
           <div className="relative p-5 pt-10">
-            <div className="text-[22px] font-black text-[#F5F3F0]">Hi</div>
-            <div className="text-[15px] font-bold text-[#F5F3F0]/90">We have a gift for you</div>
+            <div className="text-[22px] font-black text-[#04060A]">Hi</div>
+            <div className="text-[15px] font-bold text-[#04060A]/90">We have a gift for you</div>
           </div>
         </div>
         <div className="mx-3 -mt-6 relative rounded-2xl border p-4 space-y-3" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
           <div className="text-[13px] text-[#D6D2CC]">Please enter the gift code below</div>
           <input value={code} onChange={(e) => setCode(e.target.value.slice(0, 24))} placeholder="Please enter gift code"
-            className="w-full h-12 px-4 rounded-full bg-[#2B2A28] border border-[#454037] focus:border-[#F0960E]/60 outline-none text-[14px] text-[#F5F3F0] placeholder:text-[#A8A5A1] placeholder:normal-case uppercase" />
+            className="w-full h-12 px-4 rounded-full bg-[#F6F6F6] border border-[#E1E1E1] focus:border-[#436DF4]/60 outline-none text-[14px] text-[#04060A] placeholder:text-[#70798B] placeholder:normal-case uppercase" />
           <button onClick={receive} className="w-full h-12 rounded-full text-[15px] font-black text-[#FFFFFF] active:scale-[0.98] transition" style={{ background: THEME.gradient }}>Receive</button>
         </div>
         <div className="mx-3 mt-3 rounded-2xl border p-4" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
-          <div className="flex items-center gap-2 text-[14px] font-black text-[#F5F3F0] pb-2.5 border-b border-white/[0.06]"><History className="w-4 h-4 text-[#F08C1A]" />History</div>
-          {claims.length === 0 ? <div className="py-8 text-center text-[12px] text-[#A8A5A1]">No data</div> : claims.map((c) => (
+          <div className="flex items-center gap-2 text-[14px] font-black text-[#04060A] pb-2.5 border-b border-white/[0.06]"><History className="w-4 h-4 text-[#436DF4]" />History</div>
+          {claims.length === 0 ? <div className="py-8 text-center text-[12px] text-[#70798B]">No data</div> : claims.map((c) => (
             <div key={c.code} className="py-2.5 border-b border-white/[0.04] last:border-0 text-[12px] space-y-1">
-              <div className="flex justify-between"><span className="text-[#17B15E] font-bold">Successfully received</span><span className="text-[#A8A5A1]">{c.time}</span></div>
-              <div className="flex justify-between"><span className="text-[#A8A5A1] font-mono">{c.code}</span><span className="text-[#FFB300] font-black">+Rs {fmtMoney(c.amount)}</span></div>
+              <div className="flex justify-between"><span className="text-[#17B15E] font-bold">Successfully received</span><span className="text-[#70798B]">{c.time}</span></div>
+              <div className="flex justify-between"><span className="text-[#70798B] font-mono">{c.code}</span><span className="text-[#436DF4] font-black">+Rs {fmtMoney(c.amount)}</span></div>
             </div>
           ))}
         </div>
@@ -3922,7 +3922,7 @@ export function WinzoApp() {
 
   // Toast / Copy notification
   // Account profile (random nickname, UID, avatar, last login)
-  const AVATARS = PV_AVATARS.map((img) => ({ bg: "#2B2A28", emoji: "", img }));
+  const AVATARS = PV_AVATARS.map((img) => ({ bg: "#F6F6F6", emoji: "", img }));
   const [profile, setProfile] = useState<{ nickname: string; uid: string; avatar: number; lastLogin: string }>({
     nickname: "",
     uid: "",
@@ -4378,14 +4378,14 @@ export function WinzoApp() {
       <div>
         <div className="flex items-center gap-1.5">
           <span className="w-1 h-3.5 rounded-full" style={{ background: THEME.gradient }} />
-          <h3 className="text-sm font-black text-[#F5F3F0] uppercase tracking-wide">{title}</h3>
+          <h3 className="text-sm font-black text-[#04060A] uppercase tracking-wide">{title}</h3>
         </div>
-        <p className="text-[10px] text-[#A8A5A1] mt-0.5">{subtitle}</p>
+        <p className="text-[10px] text-[#70798B] mt-0.5">{subtitle}</p>
       </div>
       {moreCount && (
         <button
           onClick={onMore}
-          className="flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold text-[#F08C1A] border border-[#F0960E]/30 bg-[#F0960E]/10 hover:bg-[#F0960E]/20 transition"
+          className="flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold text-[#436DF4] border border-[#436DF4]/30 bg-[#436DF4]/10 hover:bg-[#436DF4]/20 transition"
         >
           <span>More {moreCount}</span>
           <ChevronRight className="w-3 h-3" />
@@ -4401,7 +4401,7 @@ export function WinzoApp() {
       className="group cursor-pointer rounded-xl overflow-hidden border transition-all duration-200 hover:scale-[1.03] active:scale-95 flex flex-col justify-between"
       style={{ backgroundColor: THEME.bgL2, borderColor: THEME.border }}
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#1A1918]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#EBF2FB]">
         <img
           src={game.img}
           alt={game.title}
@@ -4430,14 +4430,14 @@ export function WinzoApp() {
           </div>
         </div>
       </div>
-      <div className="p-1.5 space-y-1 bg-[#222121]">
-        <div className="text-[11px] font-bold text-[#F5F3F0] truncate">{game.title}</div>
+      <div className="p-1.5 space-y-1 bg-[#FFFFFF]">
+        <div className="text-[11px] font-bold text-[#04060A] truncate">{game.title}</div>
         <div className="space-y-0.5">
-          <div className="flex items-center justify-between text-[9px] font-semibold text-[#BDB9B3]">
+          <div className="flex items-center justify-between text-[9px] font-semibold text-[#BEC6D4]">
             <span>RTP</span>
-            <span className="font-mono font-extrabold text-[#F5B73B]">{game.rtp}</span>
+            <span className="font-mono font-extrabold text-[#4183F8]">{game.rtp}</span>
           </div>
-          <div className="w-full h-1 bg-[#454037] rounded-full overflow-hidden">
+          <div className="w-full h-1 bg-[#E1E1E1] rounded-full overflow-hidden">
             <div
               className="h-full rounded-full"
               style={{
@@ -4482,9 +4482,9 @@ export function WinzoApp() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#1A1918]">
+    <div className="min-h-screen w-full bg-[#EBF2FB]">
     <div
-      className="relative mx-auto w-full max-w-md min-h-screen text-[#F5F3F0] font-sans select-none pb-24 antialiased md:border-x md:border-[#454037] md:shadow-[0_0_60px_rgba(0,0,0,0.6)]"
+      className="relative mx-auto w-full max-w-md min-h-screen text-[#04060A] font-sans select-none pb-24 antialiased md:border-x md:border-[#E1E1E1] md:shadow-[0_0_60px_rgba(0,0,0,0.6)]"
       style={{ backgroundColor: THEME.bgL1 }}
       dir="ltr"
     >
@@ -4499,11 +4499,11 @@ export function WinzoApp() {
             >
               <X className="w-4 h-4" />
             </button>
-            <img src={loginPopups[popupIdx].imageUrl} alt={loginPopups[popupIdx].title} className="w-full rounded-2xl shadow-2xl border border-[#454037]" />
+            <img src={loginPopups[popupIdx].imageUrl} alt={loginPopups[popupIdx].title} className="w-full rounded-2xl shadow-2xl border border-[#E1E1E1]" />
             {loginPopups.length > 1 && (
               <div className="mt-3 flex justify-center gap-1.5">
                 {loginPopups.map((p, i) => (
-                  <span key={p.id} className={`h-1.5 rounded-full ${i === popupIdx ? "w-4 bg-[#F0960E]" : "w-1.5 bg-white/30"}`} />
+                  <span key={p.id} className={`h-1.5 rounded-full ${i === popupIdx ? "w-4 bg-[#436DF4]" : "w-1.5 bg-white/30"}`} />
                 ))}
               </div>
             )}
@@ -4529,7 +4529,7 @@ export function WinzoApp() {
       >
         {/* Left: Star Club logo */}
         <div className="flex items-center min-w-0">
-          <img src="/logo-92flash.png" alt="Star Club" className="h-[40px] w-[40px] flex-shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(240,150,14,0.35)]" />
+          <img src="/logo-92flash.png" alt="Star Club" className="h-[40px] w-[40px] flex-shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(67,109,244,0.35)]" />
           <span
             className="ml-1.5 text-[20px] font-black italic tracking-wide whitespace-nowrap"
             style={{ background: "linear-gradient(180deg, #FFF3B0 0%, #F7C948 45%, #D9931A 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", filter: "drop-shadow(0 1px 2px rgba(0,0,0,.45))" }}
@@ -4542,25 +4542,25 @@ export function WinzoApp() {
         <div className="flex items-center gap-2 flex-shrink-0">
           <button
             onClick={() => setAccountPage("notify")}
-            className="relative w-9 h-9 rounded-full flex items-center justify-center text-[#F0960E] border border-white/[0.06] bg-[#2B2A28] active:scale-95 transition"
+            className="relative w-9 h-9 rounded-full flex items-center justify-center text-[#436DF4] border border-white/[0.06] bg-[#F6F6F6] active:scale-95 transition"
             aria-label="Notifications"
           >
             <Bell className="w-4 h-4" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F2554F] ring-2 ring-[#454037]" />
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F2554F] ring-2 ring-[#E1E1E1]" />
           </button>
           {user ? (
           <div
             className="h-9 px-3.5 flex items-center rounded-full border"
-            style={{ backgroundColor: THEME.bgL3, borderColor: "rgba(240,150,14,0.35)" }}
+            style={{ backgroundColor: THEME.bgL3, borderColor: "rgba(67,109,244,0.35)" }}
           >
-            <span className="text-[13px] font-black text-[#F5F3F0] tabular-nums whitespace-nowrap">
+            <span className="text-[13px] font-black text-[#04060A] tabular-nums whitespace-nowrap">
               Rs {(user?.balance ?? 0).toLocaleString()}
             </span>
           </div>
           ) : (
             <div className="flex items-center gap-1.5">
-              <button onClick={() => askLogin("login")} className="h-8 px-3 rounded-full text-[12px] font-bold border border-[#F0960E] text-[#F08C1A] active:scale-95 transition">Log in</button>
-              <button onClick={() => askLogin("register")} className="h-8 px-3 rounded-full text-[12px] font-bold text-[#FFFFFF] active:scale-95 transition" style={{ background: "linear-gradient(90deg,#F0960E 0%,#F5B73B 100%)" }}>Register</button>
+              <button onClick={() => askLogin("login")} className="h-8 px-3 rounded-full text-[12px] font-bold border border-[#436DF4] text-[#436DF4] active:scale-95 transition">Log in</button>
+              <button onClick={() => askLogin("register")} className="h-8 px-3 rounded-full text-[12px] font-bold text-[#FFFFFF] active:scale-95 transition" style={{ background: "linear-gradient(90deg,#436DF4 0%,#4183F8 100%)" }}>Register</button>
             </div>
           )}
         </div>
@@ -4581,7 +4581,7 @@ export function WinzoApp() {
             <section className="relative -mx-1 rounded-2xl overflow-hidden border shadow-lg" style={{ borderColor: THEME.border }}>
               {/* Fixed-size frame: the page never moves. Any picture size fits fully inside,
                   and empty space is filled with a blurred copy of the same picture. */}
-              <div className="relative aspect-[657/310] w-full bg-[#1A1918] overflow-hidden">
+              <div className="relative aspect-[657/310] w-full bg-[#EBF2FB] overflow-hidden">
                 <div className="flex h-full transition-transform duration-500 ease-out" style={{ transform: `translateX(-${(activeBanner % homeSlides.length) * 100}%)` }}>
                   {homeSlides.map((sl) => (
                     <div key={sl.id} className="relative w-full h-full flex-shrink-0 overflow-hidden">
@@ -4597,7 +4597,7 @@ export function WinzoApp() {
                     <button
                       key={sl.id}
                       onClick={() => setActiveBanner(i)}
-                      className={`h-1 rounded-full transition-all ${activeBanner % homeSlides.length === i ? "w-4 bg-[#F0960E]" : "w-1 bg-[#3B3833]"}`}
+                      className={`h-1 rounded-full transition-all ${activeBanner % homeSlides.length === i ? "w-4 bg-[#436DF4]" : "w-1 bg-[#DCDEE0]"}`}
                     />
                   ))}
                 </div>
@@ -4618,9 +4618,9 @@ export function WinzoApp() {
                   (e.target as HTMLElement).style.display = "none";
                 }}
               />
-              <Volume2 className="w-4 h-4 text-[#F08C1A] flex-shrink-0 [img:not([style*='display: none'])~&]:hidden" />
+              <Volume2 className="w-4 h-4 text-[#436DF4] flex-shrink-0 [img:not([style*='display: none'])~&]:hidden" />
               <div className="flex-1 overflow-hidden whitespace-nowrap">
-                <div className="inline-block animate-[marquee_20s_linear_infinite] text-[#A8A5A1] text-[11px]">
+                <div className="inline-block animate-[marquee_20s_linear_infinite] text-[#70798B] text-[11px]">
                   Welcome to Star Club Official Platform! Instant JazzCash & EasyPaisa deposits & withdrawals active 24/7 with zero fee. Download the Star Club app to claim Rs 500 bonus!
                 </div>
               </div>
@@ -4647,8 +4647,8 @@ export function WinzoApp() {
                     }}
                     className={`flex-shrink-0 flex flex-col items-center justify-center p-1.5 rounded-xl transition border min-w-[62px] ${
                       isSelected
-                        ? "border-[#F0960E] bg-[#F0960E]/15 shadow-[0_0_10px_rgba(240,150,14,0.3)]"
-                        : "border-transparent bg-[#222121] hover:border-[#454037] active:scale-95"
+                        ? "border-[#436DF4] bg-[#436DF4]/15 shadow-[0_0_10px_rgba(67,109,244,0.3)]"
+                        : "border-transparent bg-[#FFFFFF] hover:border-[#E1E1E1] active:scale-95"
                     }`}
                   >
                     <div className="w-11 h-11 rounded-lg flex items-center justify-center overflow-hidden mb-1">
@@ -4661,7 +4661,7 @@ export function WinzoApp() {
                     </div>
                     <span
                       className={`text-[10px] font-bold truncate max-w-[64px] ${
-                        isSelected ? "text-[#F08C1A]" : "text-[#A8A5A1]"
+                        isSelected ? "text-[#436DF4]" : "text-[#70798B]"
                       }`}
                     >
                       {cat.label}
@@ -4739,8 +4739,8 @@ export function WinzoApp() {
                     onClick={() => setSlotVendor(prov)}
                     className={`flex-shrink-0 text-[9px] font-mono font-bold px-2 py-0.5 rounded-md border transition ${
                       slotVendor === prov
-                        ? "bg-[#F0960E] text-[#FFFFFF] border-transparent font-black"
-                        : "bg-[#2B2A28] text-[#A8A5A1] border-[#454037] hover:text-[#F5F3F0]"
+                        ? "bg-[#436DF4] text-[#FFFFFF] border-transparent font-black"
+                        : "bg-[#F6F6F6] text-[#70798B] border-[#E1E1E1] hover:text-[#04060A]"
                     }`}
                   >
                     {prov}
@@ -4795,30 +4795,30 @@ export function WinzoApp() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2 h-2 rounded-full bg-[#17B15E] animate-ping" />
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#F5F3F0]">
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[#04060A]">
                     Winning information
                   </h3>
                 </div>
-                <span className="text-[10px] text-[#F08C1A] font-mono font-bold">● Live Broadcast</span>
+                <span className="text-[10px] text-[#436DF4] font-mono font-bold">● Live Broadcast</span>
               </div>
               <div className="space-y-1.5">
                 {LIVE_WINNERS.map((w, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between p-2 rounded-xl text-xs border transition hover:border-[#F0960E]/30"
+                    className="flex items-center justify-between p-2 rounded-xl text-xs border transition hover:border-[#436DF4]/30"
                     style={{ backgroundColor: THEME.bgL3, borderColor: THEME.border }}
                   >
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black bg-gradient-to-br from-[#2B2A28] to-[#1A1918] border border-[#454037] text-[#F08C1A]">
+                      <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black bg-gradient-to-br from-[#F6F6F6] to-[#EBF2FB] border border-[#E1E1E1] text-[#436DF4]">
                         {idx + 1}
                       </div>
                       <div>
-                        <div className="font-mono text-[11px] text-[#F5F3F0] font-semibold">{w.user}</div>
-                        <div className="text-[9px] text-[#A8A5A1]">{w.game} • {w.time}</div>
+                        <div className="font-mono text-[11px] text-[#04060A] font-semibold">{w.user}</div>
+                        <div className="text-[9px] text-[#70798B]">{w.game} • {w.time}</div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-bold text-[#F0960E] font-mono">{w.amount}</div>
+                      <div className="font-bold text-[#436DF4] font-mono">{w.amount}</div>
                       <span className="text-[8px] font-semibold text-[#0F8A4C]">Paid to JazzCash/EP</span>
                     </div>
                   </div>
@@ -4833,68 +4833,68 @@ export function WinzoApp() {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <Trophy className="w-4 h-4 text-[#F0960E]" />
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#F5F3F0]">
+                  <Trophy className="w-4 h-4 text-[#436DF4]" />
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[#04060A]">
                     Today's Earnings Ranking
                   </h3>
                 </div>
-                <span className="text-[10px] text-[#F08C1A] font-mono font-bold">Daily Profit</span>
+                <span className="text-[10px] text-[#436DF4] font-mono font-bold">Daily Profit</span>
               </div>
 
               {/* 3D Authentic Top 3 Podium */}
               <div className="grid grid-cols-3 gap-2 text-center pt-3 items-end">
                 {/* Rank 2 (Left, Silver) */}
-                <div className="p-2.5 rounded-xl border flex flex-col justify-end bg-[#222121]" style={{ borderColor: THEME.border }}>
+                <div className="p-2.5 rounded-xl border flex flex-col justify-end bg-[#FFFFFF]" style={{ borderColor: THEME.border }}>
                   <div className="relative mx-auto mb-1">
-                    <div className="w-9 h-9 rounded-full bg-[#9EA2A8]/20 border-2 border-[#D8CBBE] text-[#A8A5A1] flex items-center justify-center font-black text-sm">
+                    <div className="w-9 h-9 rounded-full bg-[#9EA2A8]/20 border-2 border-[#E1E1E1] text-[#70798B] flex items-center justify-center font-black text-sm">
                       2
                     </div>
                   </div>
-                  <span className="text-[10px] text-[#F5F3F0] font-bold truncate">92321***410</span>
-                  <span className="text-[9px] text-[#A8A5A1]">Silver VIP</span>
-                  <span className="text-xs font-black text-[#F0960E] font-mono mt-1">Rs 1,740,200</span>
+                  <span className="text-[10px] text-[#04060A] font-bold truncate">92321***410</span>
+                  <span className="text-[9px] text-[#70798B]">Silver VIP</span>
+                  <span className="text-xs font-black text-[#436DF4] font-mono mt-1">Rs 1,740,200</span>
                 </div>
 
                 {/* Rank 1 (Center, Elevated, Gold) */}
-                <div className="p-3.5 rounded-xl border-2 border-[#F5B73B] flex flex-col justify-end bg-[#222121] shadow-[0_0_20px_rgba(245,183,59,0.35)] relative -top-2">
-                  <Crown className="w-5 h-5 text-[#F0960E] mx-auto mb-0.5 animate-bounce" />
+                <div className="p-3.5 rounded-xl border-2 border-[#4183F8] flex flex-col justify-end bg-[#FFFFFF] shadow-[0_0_20px_rgba(65,131,248,0.35)] relative -top-2">
+                  <Crown className="w-5 h-5 text-[#436DF4] mx-auto mb-0.5 animate-bounce" />
                   <div className="relative mx-auto mb-1">
-                    <div className="w-10 h-10 rounded-full bg-[#F5B73B] text-[#FFFFFF] flex items-center justify-center font-black text-base shadow-lg">
+                    <div className="w-10 h-10 rounded-full bg-[#4183F8] text-[#FFFFFF] flex items-center justify-center font-black text-base shadow-lg">
                       1
                     </div>
                   </div>
-                  <span className="text-[11px] text-[#F5F3F0] font-black truncate">92300***892</span>
-                  <span className="text-[9px] text-[#F0960E] font-bold">Crown Champion</span>
-                  <span className="text-sm font-black text-[#F08C1A] font-mono mt-1">Rs 2,890,500</span>
+                  <span className="text-[11px] text-[#04060A] font-black truncate">92300***892</span>
+                  <span className="text-[9px] text-[#436DF4] font-bold">Crown Champion</span>
+                  <span className="text-sm font-black text-[#436DF4] font-mono mt-1">Rs 2,890,500</span>
                 </div>
 
                 {/* Rank 3 (Right, Bronze) */}
-                <div className="p-2.5 rounded-xl border flex flex-col justify-end bg-[#222121]" style={{ borderColor: THEME.border }}>
+                <div className="p-2.5 rounded-xl border flex flex-col justify-end bg-[#FFFFFF]" style={{ borderColor: THEME.border }}>
                   <div className="relative mx-auto mb-1">
-                    <div className="w-9 h-9 rounded-full bg-[#DD9138]/20 border-2 border-[#DD9138] text-[#DD9138] flex items-center justify-center font-black text-sm">
+                    <div className="w-9 h-9 rounded-full bg-[#436DF4]/20 border-2 border-[#436DF4] text-[#436DF4] flex items-center justify-center font-black text-sm">
                       3
                     </div>
                   </div>
-                  <span className="text-[10px] text-[#F5F3F0] font-bold truncate">92345***653</span>
-                  <span className="text-[9px] text-[#A8A5A1]">Bronze VIP</span>
-                  <span className="text-xs font-black text-[#F0960E] font-mono mt-1">Rs 960,000</span>
+                  <span className="text-[10px] text-[#04060A] font-bold truncate">92345***653</span>
+                  <span className="text-[9px] text-[#70798B]">Bronze VIP</span>
+                  <span className="text-xs font-black text-[#436DF4] font-mono mt-1">Rs 960,000</span>
                 </div>
               </div>
 
               {/* Ranks 4 to 7 Leaderboard List */}
-              <div className="space-y-1 pt-1 border-t border-[#454037]">
+              <div className="space-y-1 pt-1 border-t border-[#E1E1E1]">
                 {[
                   { rank: 4, user: "92314***901", profit: "Rs 680,400" },
                   { rank: 5, user: "92333***219", profit: "Rs 520,000" },
                   { rank: 6, user: "92308***544", profit: "Rs 445,100" },
                   { rank: 7, user: "92318***872", profit: "Rs 389,000" },
                 ].map((item) => (
-                  <div key={item.rank} className="flex items-center justify-between p-2 rounded-lg bg-[#2B2A28] text-xs">
+                  <div key={item.rank} className="flex items-center justify-between p-2 rounded-lg bg-[#F6F6F6] text-xs">
                     <div className="flex items-center gap-2">
-                      <span className="w-4 text-center font-mono font-bold text-[#A8A5A1]">{item.rank}</span>
-                      <span className="text-[#F5F3F0] font-mono text-[11px]">{item.user}</span>
+                      <span className="w-4 text-center font-mono font-bold text-[#70798B]">{item.rank}</span>
+                      <span className="text-[#04060A] font-mono text-[11px]">{item.user}</span>
                     </div>
-                    <span className="font-mono font-bold text-[#F08C1A] text-xs">{item.profit}</span>
+                    <span className="font-mono font-bold text-[#436DF4] text-xs">{item.profit}</span>
                   </div>
                 ))}
               </div>
@@ -4906,37 +4906,37 @@ export function WinzoApp() {
               style={{ backgroundColor: THEME.bgL2, borderColor: THEME.border }}
             >
               <div className="flex items-center justify-between">
-                <h3 className="font-black text-[#F5F3F0] uppercase tracking-wider text-[11px]">
+                <h3 className="font-black text-[#04060A] uppercase tracking-wider text-[11px]">
                   Star Club Official Platform Tools
                 </h3>
                 <span className="text-[9px] text-[#FFDE30]">starclub</span>
               </div>
-              <div className="grid grid-cols-4 gap-2 text-center text-[#A8A5A1]">
-                <div onClick={() => triggerToast("Language: English (Pakistan)")} className="p-2 rounded-xl bg-[#2B2A28] cursor-pointer hover:text-[#F5F3F0] transition">
-                  <Globe className="w-4 h-4 mx-auto mb-1 text-[#F08C1A]" />
+              <div className="grid grid-cols-4 gap-2 text-center text-[#70798B]">
+                <div onClick={() => triggerToast("Language: English (Pakistan)")} className="p-2 rounded-xl bg-[#F6F6F6] cursor-pointer hover:text-[#04060A] transition">
+                  <Globe className="w-4 h-4 mx-auto mb-1 text-[#436DF4]" />
                   <span className="text-[10px] font-bold">Language</span>
                 </div>
-                <div onClick={() => setShowNoticeModal(true)} className="p-2 rounded-xl bg-[#2B2A28] cursor-pointer hover:text-[#F5F3F0] transition">
-                  <Bell className="w-4 h-4 mx-auto mb-1 text-[#F0960E]" />
+                <div onClick={() => setShowNoticeModal(true)} className="p-2 rounded-xl bg-[#F6F6F6] cursor-pointer hover:text-[#04060A] transition">
+                  <Bell className="w-4 h-4 mx-auto mb-1 text-[#436DF4]" />
                   <span className="text-[10px] font-bold">Notice</span>
                 </div>
-                <div onClick={() => setShowSupportModal(true)} className="p-2 rounded-xl bg-[#2B2A28] cursor-pointer hover:text-[#F5F3F0] transition">
+                <div onClick={() => setShowSupportModal(true)} className="p-2 rounded-xl bg-[#F6F6F6] cursor-pointer hover:text-[#04060A] transition">
                   <Headphones className="w-4 h-4 mx-auto mb-1 text-[#17B15E]" />
                   <span className="text-[10px] font-bold">24/7 CS</span>
                 </div>
-                <div onClick={() => alert("Star Club v3.8.2 Official Pakistani Gaming Platform")} className="p-2 rounded-xl bg-[#2B2A28] cursor-pointer hover:text-[#F5F3F0] transition">
-                  <HelpCircle className="w-4 h-4 mx-auto mb-1 text-[#A8A5A1]" />
+                <div onClick={() => alert("Star Club v3.8.2 Official Pakistani Gaming Platform")} className="p-2 rounded-xl bg-[#F6F6F6] cursor-pointer hover:text-[#04060A] transition">
+                  <HelpCircle className="w-4 h-4 mx-auto mb-1 text-[#70798B]" />
                   <span className="text-[10px] font-bold">About</span>
                 </div>
               </div>
 
               {/* Responsible Gaming & License Notice */}
-              <div className="p-3 rounded-xl bg-[#1A1918]/60 border border-[#454037] space-y-1">
+              <div className="p-3 rounded-xl bg-[#EBF2FB]/60 border border-[#E1E1E1] space-y-1">
                 <div className="flex items-center gap-1.5 text-[#17B15E]">
                   <ShieldCheck className="w-4 h-4" />
                   <span className="font-bold text-[10px]">Certified Fair Play & 100% Guaranteed Payouts</span>
                 </div>
-                <p className="text-[9px] text-[#A8A5A1] leading-tight">
+                <p className="text-[9px] text-[#70798B] leading-tight">
                   Star Club is officially licensed. Fast deposits and withdrawals via JazzCash, EasyPaisa, and Bank Transfer with 0% processing fee. 18+ Only.
                 </p>
               </div>
@@ -4987,18 +4987,18 @@ export function WinzoApp() {
           const liveFixed = agentLive ? fixLv(agentLive, agentLive.day || pkDayOf(0)) : agentLive;
           const rs = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
           const subStatsFor = (x: SW.AgentSide) => [
-            { label: "Number of register", value: String(x.register), color: "#F5F3F0" },
+            { label: "Number of register", value: String(x.register), color: "#04060A" },
             { label: "Deposit number", value: String(x.depositors), color: "#17B15E" },
-            { label: "Deposit amount", value: rs(x.deposit), color: "#FFB300" },
-            { label: "Number of people making first deposit", value: String(x.first), color: "#F5F3F0" },
+            { label: "Deposit amount", value: rs(x.deposit), color: "#436DF4" },
+            { label: "Number of people making first deposit", value: String(x.first), color: "#04060A" },
           ];
           const menu: { key: string; label: string; icon: typeof Gift; color: string; action: () => void; expandable?: boolean }[] = [
             { key: "partner", label: "Partner rewards", icon: Gift, color: "#F2554F", action: () => setPartnerOpen(true) },
-            { key: "code", label: "Copy invitation code", icon: Copy, color: "#F08C1A", action: () => copy(inviteCode, "Invitation code copied!") },
+            { key: "code", label: "Copy invitation code", icon: Copy, color: "#436DF4", action: () => copy(inviteCode, "Invitation code copied!") },
             { key: "subdata", label: "Subordinate data", icon: Users, color: "#3FA9F5", action: () => triggerToast("No subordinate data yet") },
-            { key: "commission", label: "Commission detail", icon: Receipt, color: "#FFB300", action: () => setEarnOpen(earnOpen === "commission" ? null : "commission"), expandable: true },
-            { key: "rules", label: "Invitation rules", icon: FileText, color: "#F0960E", action: () => setEarnOpen(earnOpen === "rules" ? null : "rules"), expandable: true },
-            { key: "agent", label: "Agent line customer service", icon: Headphones, color: "#F08C1A", action: () => setShowSupportModal(true) },
+            { key: "commission", label: "Commission detail", icon: Receipt, color: "#436DF4", action: () => setEarnOpen(earnOpen === "commission" ? null : "commission"), expandable: true },
+            { key: "rules", label: "Invitation rules", icon: FileText, color: "#436DF4", action: () => setEarnOpen(earnOpen === "rules" ? null : "rules"), expandable: true },
+            { key: "agent", label: "Agent line customer service", icon: Headphones, color: "#436DF4", action: () => setShowSupportModal(true) },
             { key: "rebate", label: "Rebate ratio", icon: Percent, color: "#B17CFF", action: () => setEarnOpen(earnOpen === "rebate" ? null : "rebate"), expandable: true },
           ];
           return (
@@ -5046,31 +5046,31 @@ export function WinzoApp() {
               <div className="fixed inset-0 z-[80] bg-black/70 flex items-end justify-center" onClick={() => setSalaryOpen(false)}>
                 <div className="w-full max-w-md rounded-t-3xl p-5 space-y-3" style={{ backgroundColor: THEME.bgL2 }} onClick={(e) => e.stopPropagation()}>
                   <div className="flex items-center justify-between">
-                    <h3 className="text-[15px] font-black text-[#F5F3F0]">Withdraw agent reward</h3>
-                    <button onClick={() => setSalaryOpen(false)} className="text-[#A8A5A1] text-sm">Close</button>
+                    <h3 className="text-[15px] font-black text-[#04060A]">Withdraw agent reward</h3>
+                    <button onClick={() => setSalaryOpen(false)} className="text-[#70798B] text-sm">Close</button>
                   </div>
-                  <div className="text-[12px] text-[#A8A5A1]">Agent reward balance <b className="text-[#FFB300]">Rs {rs(Math.max(ag?.salary_balance ?? 0, extraBal.salary))}</b></div>
+                  <div className="text-[12px] text-[#70798B]">Agent reward balance <b className="text-[#436DF4]">Rs {rs(Math.max(ag?.salary_balance ?? 0, extraBal.salary))}</b></div>
                   {salaryAccounts.length === 0 ? (
                     <div className="text-[12px] text-[#F2554F]">No withdrawal account bound. Bind one in Wallet → Withdraw first.</div>
                   ) : (
                     <div className="grid grid-cols-2 gap-2">
                       {salaryAccounts.map((a) => (
-                        <button key={a.method} onClick={() => setSalaryMethod(a.method)} className={`p-2.5 rounded-xl border text-left ${salaryMethod === a.method ? "border-[#F0960E] bg-[#F0960E]/10" : "border-[#454037]"}`}>
-                          <div className="text-[12px] font-bold text-[#F5F3F0] capitalize">{a.method}</div>
-                          <div className="text-[10.5px] text-[#A8A5A1] font-mono">{a.account}</div>
+                        <button key={a.method} onClick={() => setSalaryMethod(a.method)} className={`p-2.5 rounded-xl border text-left ${salaryMethod === a.method ? "border-[#436DF4] bg-[#436DF4]/10" : "border-[#E1E1E1]"}`}>
+                          <div className="text-[12px] font-bold text-[#04060A] capitalize">{a.method}</div>
+                          <div className="text-[10.5px] text-[#70798B] font-mono">{a.account}</div>
                         </button>
                       ))}
                     </div>
                   )}
-                  <input value={salaryAmount} onChange={(e) => setSalaryAmount(e.target.value.replace(/[^\d.]/g, ""))} inputMode="decimal" placeholder="Amount (Rs 500 - 50,000)" className="w-full h-11 px-3 rounded-xl bg-black/30 border border-[#454037] text-white text-[14px] outline-none" />
+                  <input value={salaryAmount} onChange={(e) => setSalaryAmount(e.target.value.replace(/[^\d.]/g, ""))} inputMode="decimal" placeholder="Amount (Rs 500 - 50,000)" className="w-full h-11 px-3 rounded-xl bg-black/30 border border-[#E1E1E1] text-white text-[14px] outline-none" />
                   <button disabled={salaryBusy} onClick={submitSalaryWithdraw} className="w-full py-3 rounded-full text-[14px] font-black text-[#FFFFFF] disabled:opacity-60" style={{ background: THEME.gradient }}>{salaryBusy ? "Submitting…" : "Withdraw agent reward"}</button>
                   {(ag?.salaries.length ?? 0) > 0 && (
                     <div className="pt-1">
-                      <div className="text-[11px] font-bold text-[#A8A5A1] mb-1">Agent reward history</div>
+                      <div className="text-[11px] font-bold text-[#70798B] mb-1">Agent reward history</div>
                       <div className="max-h-36 overflow-y-auto space-y-1">
                         {ag!.salaries.map((x, i) => (
                           <div key={i} className="flex justify-between text-[11px] px-2 py-1.5 rounded-lg bg-black/20">
-                            <span className="text-[#A8A5A1]">{x.day} · {x.rate}%</span>
+                            <span className="text-[#70798B]">{x.day} · {x.rate}%</span>
                             <span className="font-bold text-[#17B15E]">+Rs {rs(x.amount)}</span>
                           </div>
                         ))}
@@ -5089,10 +5089,10 @@ export function WinzoApp() {
         {/* ============================================================== */}
         {activeTab === "promo" && (
           <div className="space-y-3.5 animate-in fade-in duration-200">
-            <h2 className="text-sm font-black uppercase text-[#F5F3F0] px-1">Promotions</h2>
+            <h2 className="text-sm font-black uppercase text-[#04060A] px-1">Promotions</h2>
             <div className="flex flex-col gap-3 pb-2">
               {promoOverride && promoOverride.length === 0 && (
-                <div className="py-10 text-center text-[12px] text-[#A8A5A1]">No promotions right now.</div>
+                <div className="py-10 text-center text-[12px] text-[#70798B]">No promotions right now.</div>
               )}
               {promoOverride && promoOverride.map((b) => (
                 <button
@@ -5122,12 +5122,12 @@ export function WinzoApp() {
                   <img src={b.img} alt={b.title} className="absolute right-0 top-0 h-full w-1/2 object-cover opacity-90" />
                   <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
                   <div className="relative z-10 h-full p-4 flex flex-col justify-between max-w-[60%]">
-                    <span className="self-start text-[9px] font-black px-2 py-0.5 rounded-full bg-[#F0960E] text-[#FFFFFF] uppercase">
+                    <span className="self-start text-[9px] font-black px-2 py-0.5 rounded-full bg-[#436DF4] text-[#FFFFFF] uppercase">
                       {b.tag}
                     </span>
                     <div>
-                      <h3 className="text-base font-black text-[#F5F3F0] leading-tight">{b.title}</h3>
-                      <p className="text-[11px] text-[#F5F3F0]/80 mt-0.5">{b.subtitle}</p>
+                      <h3 className="text-base font-black text-[#04060A] leading-tight">{b.title}</h3>
+                      <p className="text-[11px] text-[#04060A]/80 mt-0.5">{b.subtitle}</p>
                     </div>
                   </div>
                 </button>
@@ -5203,9 +5203,9 @@ export function WinzoApp() {
               onGuide={() => setAccountPage("guide")}
               onAbout={() => setAccountPage("about")}
               extraTop={!!user?.phone && srvMe?.is_admin ? (
-                <a href="/admin" className="flex items-center justify-between px-3.5 py-3 rounded-[10px] bg-[#222121] border border-[#DD9138]/50">
-                  <span className="text-[13px] font-bold text-[#F5F3F0]">Operator Console <span className="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-[#DD9138] text-white font-black">ADMIN</span></span>
-                  <span className="text-[12px] font-bold text-[#F08C1A]">Open →</span>
+                <a href="/admin" className="flex items-center justify-between px-3.5 py-3 rounded-[10px] bg-[#FFFFFF] border border-[#436DF4]/50">
+                  <span className="text-[13px] font-bold text-[#04060A]">Operator Console <span className="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-[#436DF4] text-white font-black">ADMIN</span></span>
+                  <span className="text-[12px] font-bold text-[#436DF4]">Open →</span>
                 </a>
               ) : null}
               onLogout={() => {
@@ -5239,7 +5239,7 @@ export function WinzoApp() {
           <button
             onClick={() => setActiveTab("earn")}
             className={`flex flex-col items-center gap-0.5 transition w-16 ${
-              activeTab === "earn" ? "text-[#F5F3F0]" : "text-[#A8A5A1]"
+              activeTab === "earn" ? "text-[#04060A]" : "text-[#70798B]"
             }`}
           >
             <NavIcon kind="earn" active={activeTab === "earn"} />
@@ -5248,7 +5248,7 @@ export function WinzoApp() {
           <button
             onClick={() => setActiveTab("promo")}
             className={`flex flex-col items-center gap-0.5 transition w-16 ${
-              activeTab === "promo" ? "text-[#F5F3F0]" : "text-[#A8A5A1]"
+              activeTab === "promo" ? "text-[#04060A]" : "text-[#70798B]"
             }`}
           >
             <NavIcon kind="promo" active={activeTab === "promo"} />
@@ -5265,7 +5265,7 @@ export function WinzoApp() {
           >
             <span
               className="w-[64px] h-[41px] rounded-full flex items-center justify-center"
-              style={{ background: activeTab === "home" ? "linear-gradient(90deg,#F5B73B 0%,#F5853B 100%)" : "linear-gradient(90deg,#3B3833 0%,#2B2A28 100%)", boxShadow: activeTab === "home" ? "0 2px 8px rgba(240,150,14,.35)" : undefined }}
+              style={{ background: activeTab === "home" ? "linear-gradient(90deg,#4183F8 0%,#434FEE 100%)" : "linear-gradient(90deg,#DCDEE0 0%,#F6F6F6 100%)", boxShadow: activeTab === "home" ? "0 2px 8px rgba(67,109,244,.35)" : undefined }}
             >
               <NavHomeIcon active={activeTab === "home"} />
             </span>
@@ -5273,7 +5273,7 @@ export function WinzoApp() {
           <button
             onClick={() => setActiveTab("wallet")}
             className={`flex flex-col items-center gap-0.5 transition w-16 ${
-              activeTab === "wallet" ? "text-[#F5F3F0]" : "text-[#A8A5A1]"
+              activeTab === "wallet" ? "text-[#04060A]" : "text-[#70798B]"
             }`}
           >
             <NavIcon kind="wallet" active={activeTab === "wallet"} />
@@ -5282,7 +5282,7 @@ export function WinzoApp() {
           <button
             onClick={() => setActiveTab("account")}
             className={`flex flex-col items-center gap-0.5 transition w-16 ${
-              activeTab === "account" ? "text-[#F5F3F0]" : "text-[#A8A5A1]"
+              activeTab === "account" ? "text-[#04060A]" : "text-[#70798B]"
             }`}
           >
             <NavIcon kind="account" active={activeTab === "account"} />
@@ -5296,8 +5296,8 @@ export function WinzoApp() {
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center" onClick={() => setShowAvatarPicker(false)}>
           <div className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border p-5 space-y-4" style={{ backgroundColor: THEME.bgL2, borderColor: THEME.border }} onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-black text-[#F5F3F0]">Choose avatar</h3>
-              <button onClick={() => setShowAvatarPicker(false)} aria-label="Close"><X className="w-5 h-5 text-[#A8A5A1]" /></button>
+              <h3 className="text-sm font-black text-[#04060A]">Choose avatar</h3>
+              <button onClick={() => setShowAvatarPicker(false)} aria-label="Close"><X className="w-5 h-5 text-[#70798B]" /></button>
             </div>
             <div className="grid grid-cols-4 gap-3 max-h-[60vh] overflow-y-auto pr-1">
               {AVATARS.map((av, i) => (
@@ -5308,12 +5308,12 @@ export function WinzoApp() {
                     setShowAvatarPicker(false);
                     triggerToast("Avatar updated");
                   }}
-                  className={`relative aspect-square rounded-full overflow-hidden border-[3px] ${profile.avatar === i ? "border-[#F0960E]" : "border-transparent"}`}
+                  className={`relative aspect-square rounded-full overflow-hidden border-[3px] ${profile.avatar === i ? "border-[#436DF4]" : "border-transparent"}`}
                   style={{ background: av.bg }}
                 >
                   <img src={av.img} alt={`Avatar ${i + 1}`} className="w-full h-full object-cover" loading="lazy" draggable={false} />
                   {profile.avatar === i && (
-                    <span className="absolute bottom-0.5 right-0.5 w-5 h-5 rounded-full bg-[#F0960E] flex items-center justify-center"><Check className="w-3 h-3 text-[#FFFFFF]" strokeWidth={3} /></span>
+                    <span className="absolute bottom-0.5 right-0.5 w-5 h-5 rounded-full bg-[#436DF4] flex items-center justify-center"><Check className="w-3 h-3 text-[#FFFFFF]" strokeWidth={3} /></span>
                   )}
                 </button>
               ))}
@@ -5327,8 +5327,8 @@ export function WinzoApp() {
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center" onClick={() => setShowLanguagePicker(false)}>
           <div className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border p-5 space-y-3" style={{ backgroundColor: THEME.bgL2, borderColor: THEME.border }} onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-black text-[#F5F3F0]">Language</h3>
-              <button onClick={() => setShowLanguagePicker(false)} aria-label="Close"><X className="w-5 h-5 text-[#A8A5A1]" /></button>
+              <h3 className="text-sm font-black text-[#04060A]">Language</h3>
+              <button onClick={() => setShowLanguagePicker(false)} aria-label="Close"><X className="w-5 h-5 text-[#70798B]" /></button>
             </div>
             {["English", "اردو (Urdu)"].map((l) => (
               <button
@@ -5338,11 +5338,11 @@ export function WinzoApp() {
                   localStorage.setItem("winzo_lang", l);
                   setShowLanguagePicker(false);
                 }}
-                className="w-full p-3 rounded-xl border flex items-center justify-between text-sm text-[#F5F3F0]"
-                style={{ backgroundColor: THEME.bgPill, borderColor: language === l ? "#F0960E" : THEME.border }}
+                className="w-full p-3 rounded-xl border flex items-center justify-between text-sm text-[#04060A]"
+                style={{ backgroundColor: THEME.bgPill, borderColor: language === l ? "#436DF4" : THEME.border }}
               >
                 <span>{l}</span>
-                {language === l && <Check className="w-4 h-4 text-[#F08C1A]" />}
+                {language === l && <Check className="w-4 h-4 text-[#436DF4]" />}
               </button>
             ))}
           </div>
@@ -5354,15 +5354,15 @@ export function WinzoApp() {
       {/* ============================================================== */}
       {rechargeNeeded && (
         <div className="fixed inset-0 z-[320] flex items-center justify-center bg-black/60 px-[30px]" onClick={() => setRechargeNeeded(false)}>
-          <div className="w-full max-w-[320px] rounded-[14px] bg-[#222121] px-[20px] pt-[24px] pb-[18px] text-center" onClick={(e) => e.stopPropagation()}>
-            <div className="text-[#F5F3F0] text-[17px] font-semibold">Recharge required</div>
-            <p className="mt-[10px] text-[#A8A5A1] text-[14px] leading-[21px]">This game requires a recharge to enter. Please make your first deposit to play.</p>
+          <div className="w-full max-w-[320px] rounded-[14px] bg-[#FFFFFF] px-[20px] pt-[24px] pb-[18px] text-center" onClick={(e) => e.stopPropagation()}>
+            <div className="text-[#04060A] text-[17px] font-semibold">Recharge required</div>
+            <p className="mt-[10px] text-[#70798B] text-[14px] leading-[21px]">This game requires a recharge to enter. Please make your first deposit to play.</p>
             <div className="mt-[20px] flex gap-[10px]">
-              <button onClick={() => setRechargeNeeded(false)} className="flex-1 h-[40px] rounded-full border border-[#F0960E] text-[#F5B73B] text-[14px] font-semibold">Cancel</button>
+              <button onClick={() => setRechargeNeeded(false)} className="flex-1 h-[40px] rounded-full border border-[#436DF4] text-[#4183F8] text-[14px] font-semibold">Cancel</button>
               <button
                 onClick={() => { setRechargeNeeded(false); setShowDepositModal(true); }}
                 className="flex-1 h-[40px] rounded-full text-white text-[14px] font-semibold"
-                style={{ background: "linear-gradient(90deg,#F0960E 0%,#F5B73B 100%)" }}
+                style={{ background: "linear-gradient(90deg,#436DF4 0%,#4183F8 100%)" }}
               >
                 Recharge
               </button>
@@ -5686,7 +5686,7 @@ export function WinzoApp() {
           >
             <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: LIGHT.border }}>
               <div className="flex items-center gap-1.5">
-                <Headphones className="w-4 h-4 text-[#A0703F]" />
+                <Headphones className="w-4 h-4 text-[#434FEE]" />
                 <h3 className="font-black text-sm text-[#1E2637]">92 Flash 24/7 Customer Care</h3>
               </div>
               <button onClick={() => setShowSupportModal(false)} className="w-8 h-8 rounded-full flex items-center justify-center text-[#768096]" style={{ backgroundColor: LIGHT.bgPill }}>
@@ -5701,10 +5701,10 @@ export function WinzoApp() {
                   href={l.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3 rounded-xl bg-[#F7F3EE] hover:bg-[#EDE3D8] flex items-center justify-between border border-[#EADFD3] transition"
+                  className="p-3 rounded-xl bg-[#F6F6F6] hover:bg-[#E1E1E1] flex items-center justify-between border border-[#E1E1E1] transition"
                 >
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-[#B1835A]/20 text-[#A0703F] flex items-center justify-center font-bold text-[11px]">
+                    <div className="w-8 h-8 rounded-full bg-[#436DF4]/20 text-[#434FEE] flex items-center justify-center font-bold text-[11px]">
                       {/t\.me|telegram/i.test(l.link) ? "TG" : /wa\.me|whatsapp/i.test(l.link) ? "WA" : l.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div className="text-left">
@@ -5722,7 +5722,7 @@ export function WinzoApp() {
                   if (!user) { askLogin(); return; }
                   openSupport({ s: "chat" });
                 }}
-                className="w-full p-3 rounded-xl bg-[#B1835A]/15 text-[#A0703F] border border-[#B1835A]/30 font-bold text-xs flex items-center justify-center gap-1.5"
+                className="w-full p-3 rounded-xl bg-[#436DF4]/15 text-[#434FEE] border border-[#436DF4]/30 font-bold text-xs flex items-center justify-center gap-1.5"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Start Live Chat Support</span>
@@ -5743,7 +5743,7 @@ export function WinzoApp() {
           >
             <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: LIGHT.border }}>
               <div className="flex items-center gap-1.5">
-                <Bell className="w-4 h-4 text-[#B1835A]" />
+                <Bell className="w-4 h-4 text-[#436DF4]" />
                 <h3 className="font-black text-sm text-[#1E2637]">92 Flash Official Announcement</h3>
               </div>
               <button onClick={() => setShowNoticeModal(false)} className="w-8 h-8 rounded-full flex items-center justify-center text-[#768096]" style={{ backgroundColor: LIGHT.bgPill }}>
@@ -5751,7 +5751,7 @@ export function WinzoApp() {
               </button>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#F7F3EE] text-xs text-[#768096] space-y-2 leading-relaxed">
+            <div className="p-3 rounded-xl bg-[#F6F6F6] text-xs text-[#768096] space-y-2 leading-relaxed">
               <p className="font-bold text-[#1E2637]">Dear 92 Flash Members,</p>
               <p>
                 1. JazzCash and EasyPaisa automatic deposit and withdrawal channels are running at 100% capacity with 0% fee.

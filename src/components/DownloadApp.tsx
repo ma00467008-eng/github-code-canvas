@@ -110,13 +110,13 @@ function DownloadCenter({ onClose, toast }: { onClose: () => void; toast: (m: st
     "mx-auto flex items-center justify-center gap-[6px] w-[78.75%] h-[47px] rounded-full text-[#FFFFFF] text-[15px] font-semibold active:opacity-80 transition disabled:opacity-60";
 
   return (
-    <div className="fixed inset-0 z-[300] flex justify-center bg-[#1A1918]">
-      <div className="relative w-full max-w-md h-full overflow-y-auto bg-[#1A1918]">
-        <div className="sticky top-0 z-10 h-[49px] flex items-center justify-center bg-[#222121]">
-          <button onClick={back} aria-label="Back" className="absolute left-[13px] top-0 h-[49px] w-8 flex items-center text-[#F5F3F0]">
+    <div className="fixed inset-0 z-[300] flex justify-center bg-[#EBF2FB]">
+      <div className="relative w-full max-w-md h-full overflow-y-auto bg-[#EBF2FB]">
+        <div className="sticky top-0 z-10 h-[49px] flex items-center justify-center bg-[#FFFFFF]">
+          <button onClick={back} aria-label="Back" className="absolute left-[13px] top-0 h-[49px] w-8 flex items-center text-[#04060A]">
             <svg viewBox="0 0 24 24" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
           </button>
-          <div className="text-[#F5F3F0] text-[19px] leading-none">Download page</div>
+          <div className="text-[#04060A] text-[19px] leading-none">Download page</div>
         </div>
 
         <div className="px-[13px] pt-[28px]">
@@ -159,15 +159,15 @@ export function DownloadAppBar({ toast }: { toast: (m: string) => void }) {
           <button
             onClick={() => setPage(true)}
             className="flex items-center gap-[6px] h-[43px] px-[11px] rounded-full whitespace-nowrap shadow-[0_4px_14px_rgba(0,0,0,0.35)] active:scale-95 transition"
-            style={{ background: "linear-gradient(180deg,#F0960E 0%,#F5B73B 100%)", minWidth: 196 }}
+            style={{ background: "linear-gradient(180deg,#436DF4 0%,#4183F8 100%)", minWidth: 196 }}
           >
             <img src="/icon-192.png" alt="Star Club" className="w-[26px] h-[26px] rounded-[6px] flex-shrink-0" />
-            <span className="flex-1 text-center text-[#F5F3F0] text-[13px] font-bold">Add to desktop</span>
+            <span className="flex-1 text-center text-[#04060A] text-[13px] font-bold">Add to desktop</span>
           </button>
           <button
             onClick={() => setClosed(true)}
             aria-label="Close"
-            className="absolute -top-[7px] -right-[7px] w-[18px] h-[18px] rounded-full flex items-center justify-center bg-[#222121] text-[#F5F3F0] border border-[#454037] active:scale-90"
+            className="absolute -top-[7px] -right-[7px] w-[18px] h-[18px] rounded-full flex items-center justify-center bg-[#FFFFFF] text-[#04060A] border border-[#E1E1E1] active:scale-90"
           >
             <svg viewBox="0 0 24 24" className="w-[10px] h-[10px]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>

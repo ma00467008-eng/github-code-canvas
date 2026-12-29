@@ -67,12 +67,12 @@ export function usePaymentMaint(recheck?: unknown): PaymentMaint {
 /** Full-screen notice shown instead of Deposit, Withdraw and both history pages: only the text, plus a small back arrow. */
 export function MaintenancePage({ onClose }: { title?: string; message?: string; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-[300] flex justify-center bg-[#1A1918]">
-      <div className="relative w-full max-w-md h-full flex items-center justify-center bg-[#1A1918] px-6">
-        <button onClick={onClose} aria-label="Back" className="absolute left-[13px] top-0 h-[49px] w-8 flex items-center text-[#F5F3F0]">
+    <div className="fixed inset-0 z-[300] flex justify-center bg-[#EBF2FB]">
+      <div className="relative w-full max-w-md h-full flex items-center justify-center bg-[#EBF2FB] px-6">
+        <button onClick={onClose} aria-label="Back" className="absolute left-[13px] top-0 h-[49px] w-8 flex items-center text-[#04060A]">
           <svg viewBox="0 0 24 24" className="w-[19px] h-[19px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <div className="text-center text-[#F5F3F0] text-[20px] font-bold tracking-wide leading-snug">{MAINT_TEXT}</div>
+        <div className="text-center text-[#04060A] text-[20px] font-bold tracking-wide leading-snug">{MAINT_TEXT}</div>
       </div>
     </div>
   );
