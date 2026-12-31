@@ -66,14 +66,14 @@ export function LotteryFrame({ children, z = 60 }: { children: ReactNode; z?: nu
   );
 }
 
-/** 46px gold bar: back, Star Club logo, support and sound. */
+/** 46px gold bar: back, NOVA PLAY logo, support and sound. */
 export function LotteryHeader({ onBack, soundOn, onSound, onSupport }: { onBack: () => void; soundOn: boolean; onSound: () => void; onSupport?: (() => void) | undefined }) {
   return (
     <div className="sticky top-0 z-30 h-[46px] flex items-center justify-center" style={{ background: GOLD_H }}>
       <button onClick={onBack} aria-label="Back" className="absolute left-[8px] top-0 h-[46px] w-[34px] flex items-center justify-center text-white"><ChevronLeft style={{ width: 24, height: 24 }} /></button>
       <div className="flex items-center gap-[4px] h-[42px]">
         <img src="/logo-92flash.png" alt="" style={{ width: 28, height: 28 }} className="object-contain" />
-        <span className="font-black italic text-white" style={{ fontSize: 18, letterSpacing: 0.3, textShadow: "0 1px 2px rgba(110,60,20,.4)" }}>Star Club</span>
+        <span className="font-black italic text-white" style={{ fontSize: 18, letterSpacing: 0.3, textShadow: "0 1px 2px rgba(110,60,20,.4)" }}>NOVA PLAY</span>
       </div>
       <div className="absolute right-[12px] top-0 h-[46px] flex items-center gap-[12px] text-white">
         <button onClick={onSupport} aria-label="Customer service" className="flex items-center"><Headphones style={{ width: 22, height: 22 }} /></button>

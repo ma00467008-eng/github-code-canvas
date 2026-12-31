@@ -219,14 +219,14 @@ const PROMO_BANNERS: {
 export const Route = createFileRoute("/$")({
   head: () => ({
     meta: [
-      { title: "Star Club - Pakistan's #1 Online Casino & Gaming Platform" },
+      { title: "NOVA PLAY - Pakistan's #1 Online Casino & Gaming Platform" },
       {
         name: "description",
-        content: "Official Star Club: Pakistan's #1 Online Casino, Live Win Go, Lottery, Aviator, JILI Slots, JazzCash & EasyPaisa 24/7 Fast Payouts.",
+        content: "Official NOVA PLAY: Pakistan's #1 Online Casino, Live Win Go, Lottery, Aviator, JILI Slots, JazzCash & EasyPaisa 24/7 Fast Payouts.",
       },
       {
         property: "og:title",
-        content: "Star Club - Pakistan's #1 Online Casino & Gaming Platform",
+        content: "NOVA PLAY - Pakistan's #1 Online Casino & Gaming Platform",
       },
       {
         property: "og:description",
@@ -1882,7 +1882,7 @@ function PageLoader() {
         <div className="relative w-20 h-20">
           <div className="absolute inset-0 rounded-full" style={{ background: "conic-gradient(from 0deg, #436DF4, #4183F8, #FFDE30, transparent 75%)", animation: "wzSpin 0.9s linear infinite" }} />
           <div className="absolute inset-[4px] rounded-full bg-[#EBF2FB] flex items-center justify-center">
-            <img src="/logo-92flash.png" alt="Star Club" className="w-11 h-11 object-contain" />
+            <img src="/logo-92flash.png" alt="NOVA PLAY" className="w-11 h-11 object-contain" />
           </div>
         </div>
         <div className="mt-4 flex items-center gap-1 text-[13px] font-black text-[#04060A] tracking-wide">
@@ -2504,7 +2504,7 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
             )}
             <div className="flex items-center gap-1.5">
               <img src="/logo-92flash.png" alt="" className="h-[30px] w-[30px] object-contain drop-shadow" />
-              <span className="text-[21px] font-extrabold italic tracking-wide" style={{ color: "#fff6dc", textShadow: "0 1px 0 #4183F8, 0 2px 4px rgba(90,50,10,.45)" }}>Star Club</span>
+              <span className="text-[21px] font-extrabold italic tracking-wide" style={{ color: "#fff6dc", textShadow: "0 1px 0 #4183F8, 0 2px 4px rgba(90,50,10,.45)" }}>NOVA PLAY</span>
             </div>
           </div>
           <div className="px-[21px] pt-[18px] pb-[40px]">
@@ -2687,7 +2687,7 @@ function settleBet(id: string, won: boolean, win: number) {
 }
 function ensureSeeded() {
   if (readList<UserMsg>("winzo_msgs").length === 0) {
-    writeList<UserMsg>("winzo_msgs", [{ id: genId("M"), title: "Welcome to Star Club", content: "Your account is ready. Make your first deposit to get an exclusive first recharge bonus, and check My Top-up Coupons for extra rewards.", time: nowStamp(), read: false }]);
+    writeList<UserMsg>("winzo_msgs", [{ id: genId("M"), title: "Welcome to NOVA PLAY", content: "Your account is ready. Make your first deposit to get an exclusive first recharge bonus, and check My Top-up Coupons for extra rewards.", time: nowStamp(), read: false }]);
   }
   // no top-up coupons for now: start every account empty and clear any old demo coupons once
   if (!localStorage.getItem(`winzo_coupons_cleared_${curPhone()}`)) {
@@ -3005,17 +3005,17 @@ function GameStatsPage({ onClose }: { onClose: () => void }) {
 const SITE_INFO: { title: string; content: string; time: string }[] = [
   { title: "Fast JazzCash & Easypaisa payments", content: "JazzCash and Easypaisa deposit and withdrawal channels are running 24/7 with 0% fee.", time: "2026-12-01 10:00:00" },
   { title: "First recharge bonus", content: "Get an exclusive bonus on your first deposit.", time: "2026-11-28 12:00:00" },
-  { title: "Beware of fraud", content: "Star Club staff will never ask for your password or OTP. Only use the official deposit page for payments.", time: "2026-11-20 09:30:00" },
+  { title: "Beware of fraud", content: "NOVA PLAY staff will never ask for your password or OTP. Only use the official deposit page for payments.", time: "2026-11-20 09:30:00" },
 ];
 
 
-// ===== Beginner's Guide / About Us content (Star Club) =====
+// ===== Beginner's Guide / About Us content (NOVA PLAY) =====
 type DocBlock = string | { li: string; check?: boolean };
 type DocContent = { title: string; intro: DocBlock[]; sections: { h: string; b: DocBlock[] }[] };
 const GUIDE_DOC: DocContent = {
  "title": "Beginner's Guide",
  "intro": [
-  "Welcome to Star Club! This guide walks you through everything you need to start playing: creating your account, adding funds, playing games and withdrawing your winnings."
+  "Welcome to NOVA PLAY! This guide walks you through everything you need to start playing: creating your account, adding funds, playing games and withdrawing your winnings."
  ],
  "sections": [
   {
@@ -3146,10 +3146,10 @@ const GUIDE_DOC: DocContent = {
  ]
 };
 const CONFIDENTIALITY_DOC: DocContent = {
- "title": "Star Club Confidentiality Agreement",
+ "title": "NOVA PLAY Confidentiality Agreement",
  "intro": [
   "Last Updated: December 2026",
-  "Star Club respects your privacy. This Confidentiality Agreement explains what information we collect when you register with or use Star Club, how that information is used and protected, and the choices available to you. By creating an account or using the Service, you agree to the practices described below."
+  "NOVA PLAY respects your privacy. This Confidentiality Agreement explains what information we collect when you register with or use NOVA PLAY, how that information is used and protected, and the choices available to you. By creating an account or using the Service, you agree to the practices described below."
  ],
  "sections": [
   {
@@ -3197,7 +3197,7 @@ const CONFIDENTIALITY_DOC: DocContent = {
   {
    "h": "3. Confidentiality of Your Data",
    "b": [
-    "Star Club treats your personal and financial information as confidential. We do not sell your personal information.",
+    "NOVA PLAY treats your personal and financial information as confidential. We do not sell your personal information.",
     "Access to user data is limited to authorized personnel and service providers who need it to operate the Service and who are required to keep it confidential."
    ]
   },
@@ -3215,7 +3215,7 @@ const CONFIDENTIALITY_DOC: DocContent = {
      "li": "Where required by applicable law, regulation, court order or a lawful request from authorities."
     },
     {
-     "li": "To protect the rights, safety and security of Star Club, its users or the public."
+     "li": "To protect the rights, safety and security of NOVA PLAY, its users or the public."
     }
    ]
   },
@@ -3234,7 +3234,7 @@ const CONFIDENTIALITY_DOC: DocContent = {
      "li": "Do not share your password, verification codes or payment details with anyone."
     },
     {
-     "li": "Star Club staff will never ask for your password."
+     "li": "NOVA PLAY staff will never ask for your password."
     },
     {
      "li": "Log out of shared or public devices after use."
@@ -3265,13 +3265,13 @@ const CONFIDENTIALITY_DOC: DocContent = {
   {
    "h": "10. Changes to This Agreement",
    "b": [
-    "Star Club may update this Confidentiality Agreement from time to time. Updated versions will be made available through the Service. Continued use of the Service after an update becomes effective means you accept the revised Agreement, where permitted by applicable law."
+    "NOVA PLAY may update this Confidentiality Agreement from time to time. Updated versions will be made available through the Service. Continued use of the Service after an update becomes effective means you accept the revised Agreement, where permitted by applicable law."
    ]
   },
   {
    "h": "11. Acceptance",
    "b": [
-    "By continuing to use Star Club, you confirm that you:",
+    "By continuing to use NOVA PLAY, you confirm that you:",
     {
      "li": "Have read and understood this Confidentiality Agreement.",
      "check": true
@@ -3289,16 +3289,16 @@ const CONFIDENTIALITY_DOC: DocContent = {
  ]
 };
 const RISK_DOC: DocContent = {
- "title": "Star Club Risk Disclosure & Responsible Gaming Agreement",
+ "title": "NOVA PLAY Risk Disclosure & Responsible Gaming Agreement",
  "intro": [
   "Last Updated: December 2026",
-  "By accessing, registering with, or using Star Club, you acknowledge that you have read, understood, and accepted the risks and responsibilities described in this Agreement."
+  "By accessing, registering with, or using NOVA PLAY, you acknowledge that you have read, understood, and accepted the risks and responsibilities described in this Agreement."
  ],
  "sections": [
   {
    "h": "1. Entertainment and Risk Notice",
    "b": [
-    "Star Club services are intended for entertainment purposes only.",
+    "NOVA PLAY services are intended for entertainment purposes only.",
     "Gaming involves financial risk. Outcomes are uncertain, and there is no guarantee that you will win or recover any money that you deposit, wager, or lose.",
     "Past results do not guarantee future results. You should never participate with money that you cannot afford to lose."
    ]
@@ -3306,21 +3306,21 @@ const RISK_DOC: DocContent = {
   {
    "h": "2. Age and Eligibility",
    "b": [
-    "You may only use Star Club if you have reached the minimum legal age required for gaming activities in your jurisdiction.",
+    "You may only use NOVA PLAY if you have reached the minimum legal age required for gaming activities in your jurisdiction.",
     "By creating an account, you confirm that:",
     "You meet the applicable minimum-age requirement.",
     "You are legally permitted to use the Service in your jurisdiction.",
     "The information provided during registration is accurate and belongs to you.",
     "You are using the Service voluntarily and for personal entertainment.",
-    "Star Club reserves the right to request identity or age verification where appropriate."
+    "NOVA PLAY reserves the right to request identity or age verification where appropriate."
    ]
   },
   {
    "h": "3. User Responsibility",
    "b": [
-    "You are responsible for determining whether accessing or using Star Club is permitted under the laws and regulations applicable to you.",
+    "You are responsible for determining whether accessing or using NOVA PLAY is permitted under the laws and regulations applicable to you.",
     "You are also responsible for all gaming decisions made through your account, including deposits, wagers, bonuses, rewards and withdrawals.",
-    "Star Club does not guarantee profits or provide financial or investment advice."
+    "NOVA PLAY does not guarantee profits or provide financial or investment advice."
    ]
   },
   {
@@ -3361,21 +3361,21 @@ const RISK_DOC: DocContent = {
    "b": [
     "Deposits and withdrawals may be subject to account verification, transaction reviews, payment-provider requirements and applicable platform rules.",
     "Processing times may vary depending on the payment method, verification requirements, system conditions and other relevant factors.",
-    "Users must ensure that payment information submitted to Star Club is accurate and authorized for their use."
+    "Users must ensure that payment information submitted to NOVA PLAY is accurate and authorized for their use."
    ]
   },
   {
    "h": "8. Bonuses and Promotions",
    "b": [
     "Bonuses, rewards, cashback, VIP benefits and other promotions may have separate terms and conditions.",
-    "Star Club may review promotional activity where there are reasonable grounds to suspect abuse, duplicate accounts, fraudulent activity, manipulation or other violations of promotional rules.",
+    "NOVA PLAY may review promotional activity where there are reasonable grounds to suspect abuse, duplicate accounts, fraudulent activity, manipulation or other violations of promotional rules.",
     "Users should review the applicable promotion rules before participating."
    ]
   },
   {
    "h": "9. Technical Risks",
    "b": [
-    "Although Star Club takes reasonable measures to maintain the availability and security of its services, online services may occasionally be affected by technical problems beyond normal operational control.",
+    "Although NOVA PLAY takes reasonable measures to maintain the availability and security of its services, online services may occasionally be affected by technical problems beyond normal operational control.",
     "These may include internet interruptions, device problems, network delays, maintenance, payment-provider interruptions or other technical failures.",
     "Users are responsible for maintaining a suitable device and internet connection when accessing the Service."
    ]
@@ -3391,21 +3391,21 @@ const RISK_DOC: DocContent = {
   {
    "h": "11. Limitation of Responsibility",
    "b": [
-    "To the extent permitted by applicable law, Star Club is not responsible for losses resulting solely from a user's voluntary gaming decisions.",
+    "To the extent permitted by applicable law, NOVA PLAY is not responsible for losses resulting solely from a user's voluntary gaming decisions.",
     "Nothing in this Agreement excludes or limits any responsibility that cannot legally be excluded or limited."
    ]
   },
   {
    "h": "12. Changes to This Agreement",
    "b": [
-    "Star Club may update this Risk Disclosure & Responsible Gaming Agreement from time to time.",
+    "NOVA PLAY may update this Risk Disclosure & Responsible Gaming Agreement from time to time.",
     "Material changes should be communicated through the website or other appropriate channels. Continued use of the Service after an updated Agreement becomes effective constitutes acceptance of the revised terms, where permitted by applicable law."
    ]
   },
   {
    "h": "13. Acceptance",
    "b": [
-    "By continuing to use Star Club, you confirm that you:",
+    "By continuing to use NOVA PLAY, you confirm that you:",
     {
      "li": "Understand that gaming involves financial risk.",
      "check": true
@@ -3423,7 +3423,7 @@ const RISK_DOC: DocContent = {
      "check": true
     },
     {
-     "li": "Agree to use Star Club responsibly and in accordance with the applicable Terms and Conditions.",
+     "li": "Agree to use NOVA PLAY responsibly and in accordance with the applicable Terms and Conditions.",
      "check": true
     }
    ]
@@ -3483,7 +3483,7 @@ function AboutPage({ onClose }: { onClose: () => void }) {
           <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center" style={{ background: THEME.gradient }}>
             <Gamepad2 className="w-7 h-7 text-[#FFFFFF]" strokeWidth={2.4} />
           </div>
-          <h3 className="mt-2.5 text-[16px] font-black text-[#04060A]">Star Club</h3>
+          <h3 className="mt-2.5 text-[16px] font-black text-[#04060A]">NOVA PLAY</h3>
           <p className="mt-1 text-[11.5px] text-[#70798B]">Pakistan's gaming platform. Play responsibly.</p>
         </div>
         <div className="mt-3 rounded-2xl border overflow-hidden" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
@@ -4394,14 +4394,14 @@ export function WinzoApp() {
     </div>
   );
 
-  // 3-Column Poster Card Component (Pakvip21 exact 124x168)
+  // 3-Column Poster Card Component: picture-led, title over a dark fade, blue RTP pill
   const GameCard = ({ game }: { game: GameItem }) => (
     <div
       onClick={() => setActiveGame(game)}
-      className="group cursor-pointer rounded-xl overflow-hidden border transition-all duration-200 hover:scale-[1.03] active:scale-95 flex flex-col justify-between"
-      style={{ backgroundColor: THEME.bgL2, borderColor: THEME.border }}
+      className="group relative cursor-pointer rounded-xl overflow-hidden transition-all duration-200 hover:scale-[1.03] active:scale-95 shadow-[0_3px_10px_rgba(67,79,238,0.18)]"
+      style={{ backgroundColor: "#C5D7FB" }}
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#EBF2FB]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden">
         <img
           src={game.img}
           alt={game.title}
@@ -4421,30 +4421,18 @@ export function WinzoApp() {
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
+        <div className="absolute inset-x-0 bottom-0 px-1.5 pt-6 pb-1.5 bg-gradient-to-t from-black/85 via-black/50 to-transparent">
+          <div className="text-[11px] font-bold text-white truncate drop-shadow">{game.title}</div>
+          <span className="mt-0.5 inline-flex items-center gap-1 px-1.5 py-[1px] rounded-full text-[8.5px] font-bold text-white" style={{ background: THEME.gradient }}>
+            RTP <span className="font-mono">{game.rtp}</span>
+          </span>
+        </div>
+        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
           <div
             className="w-8 h-8 rounded-full flex items-center justify-center text-[#FFFFFF] shadow-lg"
             style={{ background: THEME.gradient }}
           >
             <Play className="w-4 h-4 fill-current ml-0.5" />
-          </div>
-        </div>
-      </div>
-      <div className="p-1.5 space-y-1 bg-[#FFFFFF]">
-        <div className="text-[11px] font-bold text-[#04060A] truncate">{game.title}</div>
-        <div className="space-y-0.5">
-          <div className="flex items-center justify-between text-[9px] font-semibold text-[#BEC6D4]">
-            <span>RTP</span>
-            <span className="font-mono font-extrabold text-[#4183F8]">{game.rtp}</span>
-          </div>
-          <div className="w-full h-1 bg-[#E1E1E1] rounded-full overflow-hidden">
-            <div
-              className="h-full rounded-full"
-              style={{
-                width: game.rtp,
-                background: THEME.gradient,
-              }}
-            />
           </div>
         </div>
       </div>
@@ -4524,17 +4512,17 @@ export function WinzoApp() {
       {/* ============================================================== */}
       {activeTab === "home" && (
       <header
-        className="sticky top-0 z-40 h-14 px-3 flex items-center justify-between gap-2 border-b shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
-        style={{ background: THEME.bgL2, borderColor: THEME.border }}
+        className="sticky top-0 z-40 h-14 px-3 flex items-center justify-between gap-2 shadow-[0_2px_12px_rgba(67,79,238,0.35)]"
+        style={{ background: "linear-gradient(90deg, #434FEE 0%, #4183F8 100%)" }}
       >
-        {/* Left: Star Club logo */}
+        {/* Left: NOVA PLAY logo */}
         <div className="flex items-center min-w-0">
-          <img src="/logo-92flash.png" alt="Star Club" className="h-[40px] w-[40px] flex-shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(67,109,244,0.35)]" />
+          <img src="/logo-92flash.png" alt="NOVA PLAY" className="h-[40px] w-[40px] flex-shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(67,109,244,0.35)]" />
           <span
             className="ml-1.5 text-[20px] font-black italic tracking-wide whitespace-nowrap"
-            style={{ background: "linear-gradient(180deg, #FFF3B0 0%, #F7C948 45%, #D9931A 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", filter: "drop-shadow(0 1px 2px rgba(0,0,0,.45))" }}
+            style={{ color: "#FFFFFF", textShadow: "0 1px 3px rgba(20,30,120,.45)" }}
           >
-            Star Club
+            NOVA PLAY
           </span>
         </div>
 
@@ -4542,25 +4530,25 @@ export function WinzoApp() {
         <div className="flex items-center gap-2 flex-shrink-0">
           <button
             onClick={() => setAccountPage("notify")}
-            className="relative w-9 h-9 rounded-full flex items-center justify-center text-[#436DF4] border border-white/[0.06] bg-[#F6F6F6] active:scale-95 transition"
+            className="relative w-9 h-9 rounded-full flex items-center justify-center text-white border border-white/30 bg-white/15 active:scale-95 transition"
             aria-label="Notifications"
           >
             <Bell className="w-4 h-4" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F2554F] ring-2 ring-[#E1E1E1]" />
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F2554F] ring-2 ring-white/70" />
           </button>
           {user ? (
           <div
             className="h-9 px-3.5 flex items-center rounded-full border"
-            style={{ backgroundColor: THEME.bgL3, borderColor: "rgba(67,109,244,0.35)" }}
+            style={{ backgroundColor: "rgba(255,255,255,0.18)", borderColor: "rgba(255,255,255,0.4)" }}
           >
-            <span className="text-[13px] font-black text-[#04060A] tabular-nums whitespace-nowrap">
+            <span className="text-[13px] font-black text-white tabular-nums whitespace-nowrap">
               Rs {(user?.balance ?? 0).toLocaleString()}
             </span>
           </div>
           ) : (
             <div className="flex items-center gap-1.5">
-              <button onClick={() => askLogin("login")} className="h-8 px-3 rounded-full text-[12px] font-bold border border-[#436DF4] text-[#436DF4] active:scale-95 transition">Log in</button>
-              <button onClick={() => askLogin("register")} className="h-8 px-3 rounded-full text-[12px] font-bold text-[#FFFFFF] active:scale-95 transition" style={{ background: "linear-gradient(90deg,#436DF4 0%,#4183F8 100%)" }}>Register</button>
+              <button onClick={() => askLogin("login")} className="h-8 px-3 rounded-full text-[12px] font-bold border border-white text-white active:scale-95 transition">Log in</button>
+              <button onClick={() => askLogin("register")} className="h-8 px-3 rounded-full text-[12px] font-bold text-[#436DF4] bg-white active:scale-95 transition">Register</button>
             </div>
           )}
         </div>
@@ -4607,8 +4595,8 @@ export function WinzoApp() {
 
             {/* Notice Marquee */}
             <section
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs"
-              style={{ backgroundColor: THEME.bgL2, borderColor: THEME.border }}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs"
+              style={{ backgroundColor: "#DCE8FD", borderColor: "#C5D7FB" }}
             >
               <img
                 src="/pakvip/images/noticeBarSpeaker-Cfctxsme.svg"
@@ -4620,8 +4608,8 @@ export function WinzoApp() {
               />
               <Volume2 className="w-4 h-4 text-[#436DF4] flex-shrink-0 [img:not([style*='display: none'])~&]:hidden" />
               <div className="flex-1 overflow-hidden whitespace-nowrap">
-                <div className="inline-block animate-[marquee_20s_linear_infinite] text-[#70798B] text-[11px]">
-                  Welcome to Star Club Official Platform! Instant JazzCash & EasyPaisa deposits & withdrawals active 24/7 with zero fee. Download the Star Club app to claim Rs 500 bonus!
+                <div className="inline-block animate-[marquee_20s_linear_infinite] text-[#2F4A9A] text-[11px]">
+                  Welcome to NOVA PLAY Official Platform! Instant JazzCash & EasyPaisa deposits & withdrawals active 24/7 with zero fee. Download the NOVA PLAY app to claim Rs 500 bonus!
                 </div>
               </div>
               <button
@@ -4645,13 +4633,14 @@ export function WinzoApp() {
                       const el = document.getElementById(`sec-${cat.id}`);
                       if (el) el.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className={`flex-shrink-0 flex flex-col items-center justify-center p-1.5 rounded-xl transition border min-w-[62px] ${
-                      isSelected
-                        ? "border-[#436DF4] bg-[#436DF4]/15 shadow-[0_0_10px_rgba(67,109,244,0.3)]"
-                        : "border-transparent bg-[#FFFFFF] hover:border-[#E1E1E1] active:scale-95"
-                    }`}
+                    className="flex-shrink-0 flex flex-col items-center justify-center p-0.5 transition min-w-[62px] active:scale-95"
                   >
-                    <div className="w-11 h-11 rounded-lg flex items-center justify-center overflow-hidden mb-1">
+                    <div
+                      className="w-12 h-12 rounded-full flex items-center justify-center overflow-hidden mb-1 transition"
+                      style={isSelected
+                        ? { background: "linear-gradient(180deg, #4183F8 0%, #434FEE 100%)", boxShadow: "0 4px 10px rgba(67,79,238,0.4)" }
+                        : { background: "linear-gradient(180deg, #DCE8FD 0%, #C5D7FB 100%)" }}
+                    >
                       <img
                         src={cat.img}
                         alt={cat.label}
@@ -4661,7 +4650,7 @@ export function WinzoApp() {
                     </div>
                     <span
                       className={`text-[10px] font-bold truncate max-w-[64px] ${
-                        isSelected ? "text-[#436DF4]" : "text-[#70798B]"
+                        isSelected ? "text-[#436DF4]" : "text-[#4A5878]"
                       }`}
                     >
                       {cat.label}
@@ -4716,7 +4705,7 @@ export function WinzoApp() {
             <section id="sec-original" className="space-y-2">
               <SectionHeader
                 title="Original"
-                subtitle="The games are independently developed by Star Club, fun, fair, and safe"
+                subtitle="The games are independently developed by NOVA PLAY, fun, fair, and safe"
               />
               <div className="grid grid-cols-3 gap-2">
                 {view(ORIGINAL_GAMES).map((game) => (
@@ -4789,27 +4778,27 @@ export function WinzoApp() {
 
             {/* Section 9: Winning Information (pakvip21 winner.vue) */}
             <section
-              className="rounded-2xl p-3 border space-y-2"
-              style={{ backgroundColor: THEME.bgL2, borderColor: THEME.border }}
+              className="rounded-2xl p-3 space-y-2 shadow-[0_4px_14px_rgba(67,79,238,0.25)]"
+              style={{ background: "linear-gradient(180deg, #4183F8 0%, #434FEE 100%)" }}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2 h-2 rounded-full bg-[#17B15E] animate-ping" />
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#04060A]">
+                  <h3 className="text-xs font-black uppercase tracking-wider text-white">
                     Winning information
                   </h3>
                 </div>
-                <span className="text-[10px] text-[#436DF4] font-mono font-bold">● Live Broadcast</span>
+                <span className="text-[10px] text-white/90 font-mono font-bold">● Live Broadcast</span>
               </div>
               <div className="space-y-1.5">
                 {LIVE_WINNERS.map((w, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between p-2 rounded-xl text-xs border transition hover:border-[#436DF4]/30"
-                    style={{ backgroundColor: THEME.bgL3, borderColor: THEME.border }}
+                    className="flex items-center justify-between p-2 rounded-xl text-xs border transition"
+                    style={{ backgroundColor: "#EBF2FB", borderColor: "#C5D7FB" }}
                   >
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black bg-gradient-to-br from-[#F6F6F6] to-[#EBF2FB] border border-[#E1E1E1] text-[#436DF4]">
+                      <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black text-white border border-white/50 " style={{ background: idx === 0 ? "linear-gradient(180deg,#FFD54A,#F2A81D)" : idx === 1 ? "linear-gradient(180deg,#D9DEE8,#9AA3B5)" : idx === 2 ? "linear-gradient(180deg,#F3B07A,#C9733A)" : "linear-gradient(180deg,#4183F8,#434FEE)" }}>
                         {idx + 1}
                       </div>
                       <div>
@@ -4829,7 +4818,7 @@ export function WinzoApp() {
             {/* Section 10: Today's Earnings Chart (pakvip21 DailyProfitRank) */}
             <section
               className="rounded-2xl p-3.5 border space-y-3"
-              style={{ backgroundColor: THEME.bgL2, borderColor: THEME.border }}
+              style={{ background: "linear-gradient(180deg, #DCE8FD 0%, #EBF2FB 60%)", borderColor: "#C5D7FB" }}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
@@ -4844,9 +4833,9 @@ export function WinzoApp() {
               {/* 3D Authentic Top 3 Podium */}
               <div className="grid grid-cols-3 gap-2 text-center pt-3 items-end">
                 {/* Rank 2 (Left, Silver) */}
-                <div className="p-2.5 rounded-xl border flex flex-col justify-end bg-[#FFFFFF]" style={{ borderColor: THEME.border }}>
+                <div className="p-2.5 rounded-xl border flex flex-col justify-end" style={{ background: "linear-gradient(180deg,#F1F4F9,#D9DEE8)", borderColor: "#C3CAD8" }}>
                   <div className="relative mx-auto mb-1">
-                    <div className="w-9 h-9 rounded-full bg-[#9EA2A8]/20 border-2 border-[#E1E1E1] text-[#70798B] flex items-center justify-center font-black text-sm">
+                    <div className="w-9 h-9 rounded-full border-2 border-white text-white flex items-center justify-center font-black text-sm" style={{ background: "linear-gradient(180deg,#C9D0DC,#8E98AB)" }}>
                       2
                     </div>
                   </div>
@@ -4856,22 +4845,22 @@ export function WinzoApp() {
                 </div>
 
                 {/* Rank 1 (Center, Elevated, Gold) */}
-                <div className="p-3.5 rounded-xl border-2 border-[#4183F8] flex flex-col justify-end bg-[#FFFFFF] shadow-[0_0_20px_rgba(65,131,248,0.35)] relative -top-2">
-                  <Crown className="w-5 h-5 text-[#436DF4] mx-auto mb-0.5 animate-bounce" />
+                <div className="p-3.5 rounded-xl border-2 border-[#F2B33D] flex flex-col justify-end shadow-[0_0_20px_rgba(242,179,61,0.4)] relative -top-2" style={{ background: "linear-gradient(180deg,#FFF6D8,#FFE08A)" }}>
+                  <Crown className="w-5 h-5 text-[#E39A12] mx-auto mb-0.5 animate-bounce" />
                   <div className="relative mx-auto mb-1">
-                    <div className="w-10 h-10 rounded-full bg-[#4183F8] text-[#FFFFFF] flex items-center justify-center font-black text-base shadow-lg">
+                    <div className="w-10 h-10 rounded-full text-[#FFFFFF] flex items-center justify-center font-black text-base shadow-lg" style={{ background: "linear-gradient(180deg,#FFD54A,#F2A81D)" }}>
                       1
                     </div>
                   </div>
                   <span className="text-[11px] text-[#04060A] font-black truncate">92300***892</span>
-                  <span className="text-[9px] text-[#436DF4] font-bold">Crown Champion</span>
+                  <span className="text-[9px] text-[#B86E00] font-bold">Crown Champion</span>
                   <span className="text-sm font-black text-[#436DF4] font-mono mt-1">Rs 2,890,500</span>
                 </div>
 
                 {/* Rank 3 (Right, Bronze) */}
-                <div className="p-2.5 rounded-xl border flex flex-col justify-end bg-[#FFFFFF]" style={{ borderColor: THEME.border }}>
+                <div className="p-2.5 rounded-xl border flex flex-col justify-end" style={{ background: "linear-gradient(180deg,#FCEBDD,#F3C9A6)", borderColor: "#E6B48C" }}>
                   <div className="relative mx-auto mb-1">
-                    <div className="w-9 h-9 rounded-full bg-[#436DF4]/20 border-2 border-[#436DF4] text-[#436DF4] flex items-center justify-center font-black text-sm">
+                    <div className="w-9 h-9 rounded-full border-2 border-white text-white flex items-center justify-center font-black text-sm" style={{ background: "linear-gradient(180deg,#F3B07A,#C9733A)" }}>
                       3
                     </div>
                   </div>
@@ -4882,14 +4871,14 @@ export function WinzoApp() {
               </div>
 
               {/* Ranks 4 to 7 Leaderboard List */}
-              <div className="space-y-1 pt-1 border-t border-[#E1E1E1]">
+              <div className="space-y-1 pt-1 border-t border-[#C5D7FB]">
                 {[
                   { rank: 4, user: "92314***901", profit: "Rs 680,400" },
                   { rank: 5, user: "92333***219", profit: "Rs 520,000" },
                   { rank: 6, user: "92308***544", profit: "Rs 445,100" },
                   { rank: 7, user: "92318***872", profit: "Rs 389,000" },
                 ].map((item) => (
-                  <div key={item.rank} className="flex items-center justify-between p-2 rounded-lg bg-[#F6F6F6] text-xs">
+                  <div key={item.rank} className="flex items-center justify-between p-2 rounded-lg bg-white/80 text-xs">
                     <div className="flex items-center gap-2">
                       <span className="w-4 text-center font-mono font-bold text-[#70798B]">{item.rank}</span>
                       <span className="text-[#04060A] font-mono text-[11px]">{item.user}</span>
@@ -4903,13 +4892,13 @@ export function WinzoApp() {
             {/* Section 11: PAKVIP Platform Info & Basic Tools */}
             <section
               className="rounded-2xl p-3.5 border space-y-3 text-xs"
-              style={{ backgroundColor: THEME.bgL2, borderColor: THEME.border }}
+              style={{ background: "linear-gradient(180deg, #DCE8FD 0%, #EBF2FB 70%)", borderColor: "#C5D7FB" }}
             >
               <div className="flex items-center justify-between">
                 <h3 className="font-black text-[#04060A] uppercase tracking-wider text-[11px]">
-                  Star Club Official Platform Tools
+                  NOVA PLAY Official Platform Tools
                 </h3>
-                <span className="text-[9px] text-[#FFDE30]">starclub</span>
+                <span className="text-[9px] text-[#436DF4] font-bold">novaplay</span>
               </div>
               <div className="grid grid-cols-4 gap-2 text-center text-[#70798B]">
                 <div onClick={() => triggerToast("Language: English (Pakistan)")} className="p-2 rounded-xl bg-[#F6F6F6] cursor-pointer hover:text-[#04060A] transition">
@@ -4924,7 +4913,7 @@ export function WinzoApp() {
                   <Headphones className="w-4 h-4 mx-auto mb-1 text-[#17B15E]" />
                   <span className="text-[10px] font-bold">24/7 CS</span>
                 </div>
-                <div onClick={() => alert("Star Club v3.8.2 Official Pakistani Gaming Platform")} className="p-2 rounded-xl bg-[#F6F6F6] cursor-pointer hover:text-[#04060A] transition">
+                <div onClick={() => alert("NOVA PLAY v3.8.2 Official Pakistani Gaming Platform")} className="p-2 rounded-xl bg-[#F6F6F6] cursor-pointer hover:text-[#04060A] transition">
                   <HelpCircle className="w-4 h-4 mx-auto mb-1 text-[#70798B]" />
                   <span className="text-[10px] font-bold">About</span>
                 </div>
@@ -4937,7 +4926,7 @@ export function WinzoApp() {
                   <span className="font-bold text-[10px]">Certified Fair Play & 100% Guaranteed Payouts</span>
                 </div>
                 <p className="text-[9px] text-[#70798B] leading-tight">
-                  Star Club is officially licensed. Fast deposits and withdrawals via JazzCash, EasyPaisa, and Bank Transfer with 0% processing fee. 18+ Only.
+                  NOVA PLAY is officially licensed. Fast deposits and withdrawals via JazzCash, EasyPaisa, and Bank Transfer with 0% processing fee. 18+ Only.
                 </p>
               </div>
             </section>

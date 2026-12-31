@@ -94,7 +94,7 @@ function DownloadCenter({ onClose, toast }: { onClose: () => void; toast: (m: st
       if (!r.ok || type.includes("text/html")) { toast("Complete installation is coming soon. Please use Quick installation."); return; }
       const a = document.createElement("a");
       a.href = APK_URL;
-      a.download = "Star Club.apk";
+      a.download = "NOVA PLAY.apk";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -161,7 +161,7 @@ export function DownloadAppBar({ toast }: { toast: (m: string) => void }) {
             className="flex items-center gap-[6px] h-[43px] px-[11px] rounded-full whitespace-nowrap shadow-[0_4px_14px_rgba(0,0,0,0.35)] active:scale-95 transition"
             style={{ background: "linear-gradient(180deg,#436DF4 0%,#4183F8 100%)", minWidth: 196 }}
           >
-            <img src="/icon-192.png" alt="Star Club" className="w-[26px] h-[26px] rounded-[6px] flex-shrink-0" />
+            <img src="/icon-192.png" alt="NOVA PLAY" className="w-[26px] h-[26px] rounded-[6px] flex-shrink-0" />
             <span className="flex-1 text-center text-[#04060A] text-[13px] font-bold">Add to desktop</span>
           </button>
           <button

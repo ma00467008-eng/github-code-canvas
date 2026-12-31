@@ -146,7 +146,7 @@ export function InvitationRulesPage({ onBack, onRebate, rate }: { onBack: () => 
           <button className="lk" onClick={onRebate}>View rebate ratio &gt;&gt;</button>
         </Box>
         <Box no="05"><p>After 12:00 AM (Pakistan time) yesterday's commission is added to your wallet once and can be seen in Commission detail.</p></Box>
-        <Box no="06"><p>The final interpretation of this activity belongs to Star Club</p></Box>
+        <Box no="06"><p>The final interpretation of this activity belongs to NOVA PLAY</p></Box>
       </div>
     </Shell>
   );
