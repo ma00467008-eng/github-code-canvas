@@ -1882,7 +1882,7 @@ function PageLoader() {
         <div className="relative w-20 h-20">
           <div className="absolute inset-0 rounded-full" style={{ background: "conic-gradient(from 0deg, #436DF4, #4183F8, #FFDE30, transparent 75%)", animation: "wzSpin 0.9s linear infinite" }} />
           <div className="absolute inset-[4px] rounded-full bg-[#EBF2FB] flex items-center justify-center">
-            <img src="/logo-92flash.png" alt="NOVA PLAY" className="w-11 h-11 object-contain" />
+            <img src="/logo-92flash.png" alt="NOVA PLAY" className="w-14 h-14 object-contain rounded-full" />
           </div>
         </div>
         <div className="mt-4 flex items-center gap-1 text-[13px] font-black text-[#04060A] tracking-wide">
@@ -2503,7 +2503,7 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
               </button>
             )}
             <div className="flex items-center gap-1.5">
-              <img src="/logo-92flash.png" alt="" className="h-[30px] w-[30px] object-contain drop-shadow" />
+              <img src="/logo-92flash.png" alt="" className="h-[32px] w-[32px] object-contain rounded-full ring-2 ring-white/80 shadow" />
               <span className="text-[21px] font-extrabold italic tracking-wide" style={{ color: "#fff6dc", textShadow: "0 1px 0 #4183F8, 0 2px 4px rgba(90,50,10,.45)" }}>NOVA PLAY</span>
             </div>
           </div>
@@ -4517,7 +4517,7 @@ export function WinzoApp() {
       >
         {/* Left: NOVA PLAY logo */}
         <div className="flex items-center min-w-0">
-          <img src="/logo-92flash.png" alt="NOVA PLAY" className="h-[40px] w-[40px] flex-shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(67,109,244,0.35)]" />
+          <img src="/logo-92flash.png" alt="NOVA PLAY" className="h-[42px] w-[42px] flex-shrink-0 object-contain rounded-full ring-2 ring-white/80 shadow-[0_2px_8px_rgba(20,30,120,0.35)]" />
           <span
             className="ml-1.5 text-[20px] font-black italic tracking-wide whitespace-nowrap"
             style={{ color: "#FFFFFF", textShadow: "0 1px 3px rgba(20,30,120,.45)" }}

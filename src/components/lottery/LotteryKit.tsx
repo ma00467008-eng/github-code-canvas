@@ -72,7 +72,7 @@ export function LotteryHeader({ onBack, soundOn, onSound, onSupport }: { onBack:
     <div className="sticky top-0 z-30 h-[46px] flex items-center justify-center" style={{ background: GOLD_H }}>
       <button onClick={onBack} aria-label="Back" className="absolute left-[8px] top-0 h-[46px] w-[34px] flex items-center justify-center text-white"><ChevronLeft style={{ width: 24, height: 24 }} /></button>
       <div className="flex items-center gap-[4px] h-[42px]">
-        <img src="/logo-92flash.png" alt="" style={{ width: 28, height: 28 }} className="object-contain" />
+        <img src="/logo-92flash.png" alt="" style={{ width: 30, height: 30 }} className="object-contain rounded-full ring-2 ring-white/80" />
         <span className="font-black italic text-white" style={{ fontSize: 18, letterSpacing: 0.3, textShadow: "0 1px 2px rgba(110,60,20,.4)" }}>NOVA PLAY</span>
       </div>
       <div className="absolute right-[12px] top-0 h-[46px] flex items-center gap-[12px] text-white">
