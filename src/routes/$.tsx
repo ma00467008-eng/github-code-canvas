@@ -2504,7 +2504,7 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
             )}
             <div className="flex items-center gap-1.5">
               <img src="/logo-92flash.png" alt="" className="h-[34px] w-[34px] object-contain drop-shadow-[0_2px_3px_rgba(10,20,80,0.55)]" />
-              <span className="text-[21px] font-extrabold italic tracking-wide" style={{ color: "#fff6dc", textShadow: "0 1px 0 #4183F8, 0 2px 4px rgba(90,50,10,.45)" }}>NOVA PLAY</span>
+              <span className="nova-wordmark text-[21px]" style={{ color: "#fff6dc", textShadow: "0 1px 0 #4183F8, 0 2px 4px rgba(90,50,10,.45)" }}>NOVA PLAY</span>
             </div>
           </div>
           <div className="px-[21px] pt-[18px] pb-[40px]">
@@ -4519,7 +4519,7 @@ export function WinzoApp() {
         <div className="flex items-center min-w-0">
           <img src="/logo-92flash.png" alt="NOVA PLAY" className="h-[46px] w-[46px] flex-shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(56,76,105,0.18)]" />
           <span
-            className="ml-1.5 text-[19px] font-black italic tracking-[0.12em] whitespace-nowrap uppercase"
+            className="nova-wordmark ml-1.5 whitespace-nowrap text-[19px]"
             style={{ color: "#526A83", textShadow: "0 1px 0 rgba(255,255,255,.9)" }}
           >
             NOVA PLAY
@@ -4539,9 +4539,9 @@ export function WinzoApp() {
           {user ? (
           <div
             className="h-9 px-3.5 flex items-center rounded-full border"
-              style={{ backgroundColor: "#F4F7FB", borderColor: "#DCE4EF" }}
+            style={{ backgroundColor: "#F4F7FB", borderColor: "#DCE4EF" }}
           >
-              <span className="text-[13px] font-black text-[#526A83] tabular-nums whitespace-nowrap">
+            <span className="text-[13px] font-black text-[#526A83] tabular-nums whitespace-nowrap">
               Rs {(user?.balance ?? 0).toLocaleString()}
             </span>
           </div>

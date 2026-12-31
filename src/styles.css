@@ -9,6 +9,22 @@
 @source "../src";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "NOVA Wordmark";
+  src: url("/pakvip/fonts/bahnschrift-BLj8nIzR.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@utility nova-wordmark {
+  font-family: "NOVA Wordmark", "Arial", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
