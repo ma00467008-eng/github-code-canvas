@@ -4512,15 +4512,15 @@ export function WinzoApp() {
       {/* ============================================================== */}
       {activeTab === "home" && (
       <header
-        className="sticky top-0 z-40 h-14 px-3 flex items-center justify-between gap-2 shadow-[0_2px_12px_rgba(67,79,238,0.35)]"
-        style={{ background: "linear-gradient(90deg, #434FEE 0%, #4183F8 100%)" }}
+        className="sticky top-0 z-40 h-14 px-3 flex items-center justify-between gap-2 shadow-[0_2px_12px_rgba(67,79,238,0.12)]"
+        style={{ background: "#FFFFFF" }}
       >
         {/* Left: NOVA PLAY logo */}
         <div className="flex items-center min-w-0">
-          <img src="/logo-92flash.png" alt="NOVA PLAY" className="h-[46px] w-[46px] flex-shrink-0 object-contain drop-shadow-[0_2px_4px_rgba(10,20,80,0.55)]" />
+          <img src="/logo-92flash.png" alt="NOVA PLAY" className="h-[46px] w-[46px] flex-shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(56,76,105,0.18)]" />
           <span
-            className="ml-1.5 text-[20px] font-black italic tracking-wide whitespace-nowrap"
-            style={{ color: "#FFFFFF", textShadow: "0 1px 3px rgba(20,30,120,.45)" }}
+            className="ml-1.5 text-[19px] font-black italic tracking-[0.12em] whitespace-nowrap uppercase"
+            style={{ color: "#526A83", textShadow: "0 1px 0 rgba(255,255,255,.9)" }}
           >
             NOVA PLAY
           </span>
@@ -4530,25 +4530,25 @@ export function WinzoApp() {
         <div className="flex items-center gap-2 flex-shrink-0">
           <button
             onClick={() => setAccountPage("notify")}
-            className="relative w-9 h-9 rounded-full flex items-center justify-center text-white border border-white/30 bg-white/15 active:scale-95 transition"
+            className="relative w-9 h-9 rounded-full flex items-center justify-center text-[#596F88] border border-[#DCE4EF] bg-[#F4F7FB] active:scale-95 transition"
             aria-label="Notifications"
           >
             <Bell className="w-4 h-4" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F2554F] ring-2 ring-white/70" />
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F2554F] ring-2 ring-white" />
           </button>
           {user ? (
           <div
             className="h-9 px-3.5 flex items-center rounded-full border"
-            style={{ backgroundColor: "rgba(255,255,255,0.18)", borderColor: "rgba(255,255,255,0.4)" }}
+              style={{ backgroundColor: "#F4F7FB", borderColor: "#DCE4EF" }}
           >
-            <span className="text-[13px] font-black text-white tabular-nums whitespace-nowrap">
+              <span className="text-[13px] font-black text-[#526A83] tabular-nums whitespace-nowrap">
               Rs {(user?.balance ?? 0).toLocaleString()}
             </span>
           </div>
           ) : (
             <div className="flex items-center gap-1.5">
-              <button onClick={() => askLogin("login")} className="h-8 px-3 rounded-full text-[12px] font-bold border border-white text-white active:scale-95 transition">Log in</button>
-              <button onClick={() => askLogin("register")} className="h-8 px-3 rounded-full text-[12px] font-bold text-[#436DF4] bg-white active:scale-95 transition">Register</button>
+              <button onClick={() => askLogin("login")} className="h-8 px-3 rounded-full text-[12px] font-bold border border-[#D0DBE8] text-[#596F88] bg-white active:scale-95 transition">Log in</button>
+              <button onClick={() => askLogin("register")} className="h-8 px-3 rounded-full text-[12px] font-bold text-white bg-[#526A83] active:scale-95 transition">Register</button>
             </div>
           )}
         </div>
