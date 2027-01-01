@@ -4066,7 +4066,7 @@ export function WinzoApp() {
   const agentLines = useAgentLines();
 
   // ---------- Page links: every section has its own address ----------
-  // 92flash11.site/earn, /wallet, /account, /vip, /deposit, /login, /register?invitationCode=123 ...
+  // site.com/earn, /wallet, /account, /vip, /deposit, /login, /register?invitationCode=123 ...
   // Guests opening a members-only link go to /login first, then land on that page after signing in.
   // Signed-in users opening /login or /register go to the home page.
   const TAB_PATH: Record<typeof activeTab, string> = { home: "/", earn: "/earn", promo: "/promotion", wallet: "/wallet", account: "/account" };
@@ -4937,17 +4937,13 @@ export function WinzoApp() {
         {activeTab === "earn" && user && (() => {
           // invitation code: its own 11-digit number, separate from the 6-digit UID
           const inviteCode = myInviteCode;
-          // default directly to the requested domain
+          // invite links use this site's own address (the domain it is opened on),
+          // unless Admin > Agency settings has a site address saved
           const siteBase = (() => {
-            const LIVE = "https://92flash11.site";
             let base = (readAdmin<string>("winzo_admin_site_url") || "").trim().replace(/\/+$/, "");
-            // the old lovable.app address is retired: links now use 92flash11.site
-            if (/winzovip11|lovable\.app/i.test(base)) base = LIVE;
-            if (!base) {
-              const o = window.location.origin;
-              // preview / editor addresses can't be opened by other people, so use the live site
-              base = /lovableproject\.com|lovable\.app|id-preview|localhost|127\.0\.0\.1/i.test(o) ? LIVE : o;
-            }
+            // old saved addresses from other sites are ignored
+            if (/92flash|winzovip11/i.test(base)) base = "";
+            if (!base) base = window.location.origin;
             if (!/^https?:\/\//i.test(base)) base = "https://" + base;
             // lovable.app sites have no "www." address — it gives "site can't be reached"
             return base.replace(/^(https?:\/\/)www\.([^/]+\.lovable\.app)/i, "$1$2");
