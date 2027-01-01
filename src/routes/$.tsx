@@ -4474,23 +4474,28 @@ export function WinzoApp() {
     >
       {/* Login popups (set in Admin > Promotions > Login Popups) */}
       {popupIdx !== null && loginPopups[popupIdx] && (
-        <div className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-6">
-          <div className="relative w-full max-w-[320px] animate-in fade-in zoom-in duration-200">
-            <button
-              onClick={() => setPopupIdx(popupIdx + 1 < loginPopups.length ? popupIdx + 1 : null)}
-              className="absolute -top-3 -right-3 z-10 w-8 h-8 rounded-full bg-black/80 border border-white/30 text-white flex items-center justify-center"
-              aria-label="Close"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <img src={loginPopups[popupIdx].imageUrl} alt={loginPopups[popupIdx].title} className="w-full rounded-2xl shadow-2xl border border-[#E1E1E1]" />
+        <div className="fixed inset-0 z-[90] bg-black/75 flex items-center justify-center px-[5vw] py-6">
+          {/* Mobile-sized: 90% of the screen width (max 420px), image never taller than 72% of the screen */}
+          <div className="relative w-full max-w-[420px] flex flex-col items-center animate-in fade-in zoom-in duration-200">
+            <img
+              src={loginPopups[popupIdx].imageUrl}
+              alt={loginPopups[popupIdx].title}
+              className="block w-full h-auto max-h-[72vh] object-contain rounded-[16px] shadow-2xl"
+            />
             {loginPopups.length > 1 && (
               <div className="mt-3 flex justify-center gap-1.5">
                 {loginPopups.map((p, i) => (
-                  <span key={p.id} className={`h-1.5 rounded-full ${i === popupIdx ? "w-4 bg-[#436DF4]" : "w-1.5 bg-white/30"}`} />
+                  <span key={p.id} className={`h-1.5 rounded-full transition-all ${i === popupIdx ? "w-4 bg-white" : "w-1.5 bg-white/40"}`} />
                 ))}
               </div>
             )}
+            <button
+              onClick={() => setPopupIdx(popupIdx + 1 < loginPopups.length ? popupIdx + 1 : null)}
+              className="mt-4 w-10 h-10 rounded-full border-2 border-white/80 text-white flex items-center justify-center active:scale-95"
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" strokeWidth={2.5} />
+            </button>
           </div>
         </div>
       )}
