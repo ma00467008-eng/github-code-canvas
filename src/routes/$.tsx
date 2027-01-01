@@ -1714,71 +1714,65 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
         {screen === "bind" && (
           <>
             <TopBar title={`Add ${pm.label}`} onBack={() => setScreen("main")} brand />
-            <div className="p-3 space-y-3.5 pb-10 dp-fade">
-              <BrandBanner id={pm.logo} title={pm.label} sub={`Bind your ${pm.label} account for withdrawals`} withdraw />
-
-              <div className="p-4 rounded-2xl border space-y-3.5" style={{ backgroundColor: C.card, borderColor: C.border }}>
-                <div>
-                  <label className="text-[12px] font-bold text-[#04060A]">Bank name</label>
-                  <div className="mt-1.5 flex items-center gap-2 h-12 px-3 rounded-xl border-2 bg-[#F6F6F6]" style={{ borderColor: `${b.main}40` }}>
-                    <MethodLogo id={pm.logo} size={24} />
-                    <span className="flex-1 text-[15px] font-bold text-[#04060A]">{pm.label}</span>
-                    <Lock className="w-4 h-4 text-[#7D8597]" />
+            <div className="p-3 space-y-3 pb-10">
+              <div className="rounded-xl bg-white border border-[#E6E8EE]">
+                <div className="flex items-center gap-3 px-4 py-3 border-b border-[#EEF0F4]">
+                  <MethodLogo id={pm.logo} size={28} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[14px] font-semibold text-[#1E2637]">{pm.label}</div>
+                    <div className="text-[11px] text-[#768096]">Withdrawal account</div>
                   </div>
+                  <Lock className="w-4 h-4 text-[#A0A7B6]" />
                 </div>
 
-                <div>
-                  <label className="text-[12px] font-bold text-[#04060A] flex items-center gap-1.5">Full name {lockedName && <span className="text-[10px] font-semibold text-[#436DF4] flex items-center gap-0.5"><Lock className="w-3 h-3" /> Locked</span>}</label>
-                  <div className={`mt-1.5 flex items-center gap-2 h-12 px-3 rounded-xl border-2 ${lockedName ? "bg-[#F6F6F6]" : "bg-[#F6F6F6]"}`} style={{ borderColor: `${b.main}55` }}>
-                    <User className="w-4 h-4 text-[#768096]" />
+                <div className="p-4 space-y-4">
+                  <div>
+                    <label className="text-[12px] font-medium text-[#1E2637] flex items-center gap-1.5">
+                      Full name {lockedName && <span className="text-[10px] text-[#768096] flex items-center gap-0.5"><Lock className="w-3 h-3" /> Locked</span>}
+                    </label>
                     <input
                       value={lockedName || bindName}
                       disabled={!!lockedName}
                       onChange={(e) => { setBindName(e.target.value.replace(/[^a-zA-Z\s]/g, "").slice(0, 40)); setBindError(""); }}
-                      placeholder="Please enter your full name"
-                      className="dp-input flex-1 min-w-0 bg-transparent outline-none text-[#04060A] placeholder:text-[#A0A7B6] disabled:text-[#768096]"
+                      placeholder="Enter your full name"
+                      className="dp-input mt-1.5 w-full h-11 px-3 rounded-lg border border-[#DADDE5] bg-white outline-none text-[15px] text-[#1E2637] placeholder:text-[#A0A7B6] focus:border-[#436DF4] disabled:bg-[#F4F5F7] disabled:text-[#768096]"
                     />
+                    <p className="mt-1 text-[11px] text-[#768096]">
+                      {lockedName ? "Your name is locked to your first bound account." : "Enter the name exactly as on your account. It can't be changed later."}
+                    </p>
                   </div>
-                  <p className="mt-1 text-[10.5px] text-[#768096]">
-                    {lockedName ? "Your name is locked to the first account you bound and can't be changed." : "Enter the name exactly as on your account. It can't be changed later."}
-                  </p>
-                </div>
 
-                <div>
-                  <label className="text-[12px] font-bold text-[#04060A]">{pm.label} account number</label>
-                  <div className="mt-1.5 flex items-center gap-2 h-12 px-3 rounded-xl border-2 bg-[#F6F6F6]" style={{ borderColor: `${b.main}55` }}>
-                    <Smartphone className="w-4 h-4 text-[#768096]" />
+                  <div>
+                    <label className="text-[12px] font-medium text-[#1E2637]">{pm.label} account number</label>
                     <input
                       inputMode="numeric"
                       value={bindAccount}
                       onChange={(e) => { setBindAccount(e.target.value.replace(/\D/g, "").slice(0, 11)); setBindError(""); }}
                       placeholder="03XXXXXXXXX"
-                      className="dp-input flex-1 min-w-0 bg-transparent outline-none text-[#04060A] placeholder:text-[#A0A7B6]"
+                      className="dp-input mt-1.5 w-full h-11 px-3 rounded-lg border border-[#DADDE5] bg-white outline-none text-[15px] text-[#1E2637] placeholder:text-[#A0A7B6] focus:border-[#436DF4]"
                     />
                   </div>
+
+                  {bindError && (
+                    <div className="text-[12px] text-[#D23838] flex gap-1.5">
+                      <Info className="w-4 h-4 flex-shrink-0 mt-px" /> {bindError}
+                    </div>
+                  )}
+
+                  <button onClick={saveBind} className="w-full h-11 rounded-lg text-[15px] font-semibold text-white bg-[#436DF4] active:opacity-90">
+                    Save
+                  </button>
                 </div>
-
-                {bindError && (
-                  <div className="p-2.5 rounded-xl bg-[#F2554F]/12 border border-[#F2554F]/40 text-[11.5px] font-semibold text-[#FF8A85] flex gap-2 dp-fade">
-                    <Info className="w-4 h-4 flex-shrink-0 mt-px" /> {bindError}
-                  </div>
-                )}
-
-                <button onClick={saveBind} className="w-full py-3.5 rounded-full text-[15px] font-black text-[#1E2637] shadow-lg active:scale-[0.98] transition" style={{ background: b.grad }}>
-                  Save
-                </button>
               </div>
 
-              <div className="p-3.5 rounded-2xl border space-y-2" style={{ backgroundColor: C.card, borderColor: C.border }}>
-                <SectionTitle icon={ShieldCheck} title="Binding rules" color="#21D9CC" />
-                {[
-                  { t: "One payment account can only be bound to one game account.", c: "#FF6B6B" },
-                  { t: "Your full name is locked after your first binding and is used for all methods.", c: "#436DF4" },
-                  { t: "You can bind a different account number for each method.", c: "#2BD06D" },
-                  { t: "To change a bound account, contact customer service.", c: "#3FA2FF" },
-                ].map((r) => (
-                  <div key={r.t} className="p-2.5 rounded-xl border-l-[3px] text-[11.5px] text-[#C9C4BC]" style={{ background: `${r.c}10`, borderColor: r.c }}>{r.t}</div>
-                ))}
+              <div className="rounded-xl bg-white border border-[#E6E8EE] px-4 py-3">
+                <div className="text-[13px] font-semibold text-[#1E2637] mb-1.5">Binding rules</div>
+                <ul className="list-disc pl-4 space-y-1 text-[12px] text-[#768096] leading-snug">
+                  <li>One payment account can only be bound to one game account.</li>
+                  <li>Your full name is locked after your first binding and is used for all methods.</li>
+                  <li>You can bind a different account number for each method.</li>
+                  <li>To change a bound account, contact customer service.</li>
+                </ul>
               </div>
             </div>
           </>
