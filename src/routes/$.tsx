@@ -1416,7 +1416,7 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
   const C = { card: "#FFFFFF", card2: "#F6F6F6", border: "#E1E1E1", grad: "linear-gradient(90deg, #436DF4 0%, #4183F8 100%)" };
   const srvMe = useServerMe();
 
-  const [screen, setScreen] = useState<"main" | "bind" | "loading" | "done">("main");
+  const [screen, setScreen] = useState<"main" | "methods" | "bind" | "loading" | "done">("main");
   const [method, setMethod] = useState<WithdrawMethodId>("easypaisa");
   const [accounts, setAccounts] = useState<BoundAccount[]>([]);
   const [lockedName, setLockedName] = useState("");
@@ -1489,7 +1489,7 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
     setBindName(lockedName);
     setBindAccount("");
     setBindError("");
-    setScreen("bind");
+    setScreen("methods");
   };
 
   const [binding, setBinding] = useState(false);
@@ -1710,72 +1710,88 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
           );
         })()}
 
-        {screen === "bind" && (
-          <>
-            <TopBar title={`Add ${pm.label}`} onBack={() => setScreen("main")} brand />
-            <div className="p-3 space-y-3 pb-10">
-              <div className="rounded-xl bg-white border border-[#E6E8EE]">
-                <div className="flex items-center gap-3 px-4 py-3 border-b border-[#EEF0F4]">
-                  <MethodLogo id={pm.logo} size={28} />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[14px] font-semibold text-[#1E2637]">{pm.label}</div>
-                    <div className="text-[11px] text-[#768096]">Withdrawal account</div>
-                  </div>
-                  <Lock className="w-4 h-4 text-[#A0A7B6]" />
-                </div>
+        {screen === "methods" && (
+          <PvPage style={{ minHeight: "100%" }}>
+            <PvNav title={`${pm.label.toUpperCase()} Payment Method`} onBack={() => setScreen("main")} />
+            <div className="px-3">
+              <button
+                onClick={() => setScreen("bind")}
+                className="w-full bg-white rounded-[6px] flex flex-col items-center justify-center pt-1 pb-2.5 active:opacity-80"
+              >
+                <span className="w-[33px] h-[33px] border border-dashed border-[#C4C8D2] rounded-[3px] flex items-center justify-center text-[#C4C8D2]">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" strokeWidth="1.2" /></svg>
+                </span>
+                <span className="mt-2 text-[11px] text-[#B6BBC6]">Add payment method</span>
+              </button>
+            </div>
+          </PvPage>
+        )}
 
-                <div className="p-4 space-y-4">
-                  <div>
-                    <label className="text-[12px] font-medium text-[#1E2637] flex items-center gap-1.5">
-                      Full name {lockedName && <span className="text-[10px] text-[#768096] flex items-center gap-0.5"><Lock className="w-3 h-3" /> Locked</span>}
-                    </label>
-                    <input
-                      value={lockedName || bindName}
-                      disabled={!!lockedName}
-                      onChange={(e) => { setBindName(e.target.value.replace(/[^a-zA-Z\s]/g, "").slice(0, 40)); setBindError(""); }}
-                      placeholder="Enter your full name"
-                      className="dp-input mt-1.5 w-full h-11 px-3 rounded-lg border border-[#DADDE5] bg-white outline-none text-[15px] text-[#1E2637] placeholder:text-[#A0A7B6] focus:border-[#436DF4] disabled:bg-[#F4F5F7] disabled:text-[#768096]"
-                    />
-                    <p className="mt-1 text-[11px] text-[#768096]">
-                      {lockedName ? "Your name is locked to your first bound account." : "Enter the name exactly as on your account. It can't be changed later."}
-                    </p>
-                  </div>
+        {screen === "bind" && (() => {
+          const myPhone = (srvMe?.phone || "").replace(/\D/g, "");
+          const usePhone = /^03\d{9}$/.test(myPhone) ? myPhone : "";
+          return (
+          <PvPage style={{ minHeight: "100%", display: "flex", flexDirection: "column" }}>
+            <PvNav title={`${pm.label.toUpperCase()} Payment Method`} onBack={() => setScreen("methods")} />
+            <div className="flex-1 px-2.5 pb-24">
+              <div className="flex items-center gap-4 px-0.5">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
+                  <rect x="1" y="6" width="24" height="18" rx="4" fill="#4183F8" />
+                  <rect x="3" y="12" width="20" height="9" rx="2" fill="#D9E6FF" />
+                  <rect x="3" y="15.5" width="20" height="2" fill="#4183F8" opacity=".55" />
+                  <rect x="4" y="3" width="16" height="4" rx="2" fill="#8FB2FF" />
+                </svg>
+                <span className="text-[17px] font-semibold text-[#04060A]">{pm.label.toUpperCase()}</span>
+              </div>
 
-                  <div>
-                    <label className="text-[12px] font-medium text-[#1E2637]">{pm.label} account number</label>
-                    <input
-                      inputMode="numeric"
-                      value={bindAccount}
-                      onChange={(e) => { setBindAccount(e.target.value.replace(/\D/g, "").slice(0, 11)); setBindError(""); }}
-                      placeholder="03XXXXXXXXX"
-                      className="dp-input mt-1.5 w-full h-11 px-3 rounded-lg border border-[#DADDE5] bg-white outline-none text-[15px] text-[#1E2637] placeholder:text-[#A0A7B6] focus:border-[#436DF4]"
-                    />
-                  </div>
+              <div className="mt-5 text-[14px] text-[#04060A]">Bank name</div>
+              <div className="mt-2.5 h-[38px] rounded-[4px] px-2.5 flex items-center text-[13px] text-white" style={{ background: "linear-gradient(90deg, #4050E9 0%, #4183F8 100%)" }}>
+                {pm.label.toUpperCase()}
+              </div>
 
-                  {bindError && (
-                    <div className="text-[12px] text-[#D23838] flex gap-1.5">
-                      <Info className="w-4 h-4 flex-shrink-0 mt-px" /> {bindError}
-                    </div>
-                  )}
+              <div className="mt-6 text-[14px] text-[#04060A]">Full name</div>
+              <input
+                value={lockedName || bindName}
+                readOnly={!!lockedName}
+                onChange={(e) => { setBindName(e.target.value.replace(/[^a-zA-Z\s]/g, "").slice(0, 40)); setBindError(""); }}
+                placeholder="Please enter Full name"
+                className="mt-2.5 w-full h-[33px] px-2.5 bg-white rounded-[2px] outline-none text-[13px] text-[#04060A] placeholder:text-[#B6BBC6]"
+              />
 
-                  <button onClick={saveBind} className="w-full h-11 rounded-lg text-[15px] font-semibold text-white bg-[#436DF4] active:opacity-90">
-                    Save
+              <div className="mt-6 text-[14px] text-[#04060A]">Account</div>
+              <input
+                inputMode="numeric"
+                value={bindAccount}
+                onChange={(e) => { setBindAccount(e.target.value.replace(/\D/g, "").slice(0, 11)); setBindError(""); }}
+                placeholder="Please enter Account"
+                className="mt-2.5 w-full h-[33px] px-2.5 bg-white rounded-[2px] outline-none text-[13px] text-[#04060A] placeholder:text-[#B6BBC6]"
+              />
+              {usePhone && (
+                <div className="mt-2.5 flex items-center gap-2 text-[10.5px] text-[#768096]">
+                  <span>Use my phone number:</span>
+                  <button
+                    onClick={() => { setBindAccount(usePhone); setBindError(""); }}
+                    className="relative h-[19px] px-3 rounded-full border border-[#436DF4] text-[12px] text-[#436DF4] leading-none"
+                  >
+                    {usePhone.slice(0, 3)}****{usePhone.slice(-3)}
+                    <span className="absolute -top-[9px] -right-5 px-[5px] h-[11px] rounded-full bg-[#436DF4] text-white text-[8px] font-bold leading-[11px]">NEW</span>
                   </button>
                 </div>
-              </div>
-
-              <div className="rounded-xl bg-white border border-[#E6E8EE] px-4 py-3">
-                <div className="text-[13px] font-semibold text-[#1E2637] mb-1.5">Binding rules</div>
-                <ul className="list-disc pl-4 space-y-1 text-[12px] text-[#768096] leading-snug">
-                  <li>One payment account can only be bound to one game account.</li>
-                  <li>Your full name is locked after your first binding and is used for all methods.</li>
-                  <li>You can bind a different account number for each method.</li>
-                  <li>To change a bound account, contact customer service.</li>
-                </ul>
-              </div>
+              )}
+              {bindError && <div className="mt-2 text-[11px] text-[#F2554F]">{bindError}</div>}
             </div>
-          </>
-        )}
+            <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md">
+              <button
+                onClick={saveBind}
+                disabled={binding}
+                className="w-full h-[34px] text-[14px] font-semibold text-[#04060A] bg-[#C9CCD8] active:opacity-90"
+              >
+                Save
+              </button>
+            </div>
+          </PvPage>
+          );
+        })()}
 
         {screen === "loading" && <BlackSpinner />}
 
