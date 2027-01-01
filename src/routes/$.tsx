@@ -2844,39 +2844,82 @@ const Row = ({ k, v }: { k: string; v: React.ReactNode }) => (
 // ============================================================== //
 // TRANSACTIONS                                                    //
 // ============================================================== //
-const TX_TYPES = ["All", "Deposit", "Withdraw", "Bet", "Win", "Gift", "Coupon bonus", "Turntable bonus"];
-const txColor = (t: string) =>
-  t === "Deposit" ? "linear-gradient(90deg,#17B15E,#0E8F49)" : t === "Withdraw" ? "linear-gradient(90deg,#3FA9F5,#2771E0)" : t === "Bet" ? "linear-gradient(90deg,#F2554F,#C62828)" : t === "Win" ? "linear-gradient(90deg,#FFC94A,#436DF4)" : "linear-gradient(90deg,#AB47BC,#7B1FA2)";
+const TX_LABELS: Record<string, string> = { Win: "Game Win", Bet: "Game Bet", Gift: "Gift Bonus", Coupon: "Coupon Bonus" };
+const fmtChange = (n: number) => { const v = Math.abs(n); const t = Number.isInteger(v) ? String(v) : v.toFixed(2); return (n >= 0 ? "+" : "-") + t; };
+const fmtBal = (n: number) => (Number.isFinite(n) ? n.toFixed(2) : "--");
+
+function TxCoin() {
+  return (
+    <span className="relative inline-block w-[18px] h-[18px] rounded-full flex-shrink-0" style={{ background: "radial-gradient(circle at 35% 30%, #FFE58A 0%, #FFB300 45%, #E08600 100%)", boxShadow: "inset 0 0 0 1.5px #FFD54F, 0 1px 2px rgba(0,0,0,0.4)" }}>
+      <span className="absolute inset-[4px] rounded-full" style={{ background: "linear-gradient(135deg,#FFC93C,#F29A00)" }} />
+    </span>
+  );
+}
 
 function TransactionsPage({ uid, onClose }: { uid: string; onClose: () => void }) {
-  const [busy, load] = useBusyLoader();
-  const [type, setType] = useState("All");
-  const [date, setDate] = useState<string | null>(null);
-  const [sheet, setSheet] = useState<"type" | "date" | null>(null);
-  const [all, setAll] = useState<LedgerEntry[]>([]);
+  const [tab, setTab] = useState<"All" | "Income" | "Expense">("All");
+  const [all, setAll] = useState<(LedgerEntry & { balance: number })[]>([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, []);
 
   // every balance change is recorded on the server
   useEffect(() => SW.poll(() => {
-    SW.myLedger().then((rows) => setAll(rows.map((r) => ({ id: String(r.id), type: r.type, amount: r.amount, time: stampOf(r.created_at), detail: r.detail }))));
+    SW.myLedger().then((rows) => {
+      setAll(rows
+        .map((r) => ({ id: String(r.id), type: r.type, amount: r.amount, time: stampOf(r.created_at), detail: r.detail, balance: r.balance_after }))
+        .sort((a, b) => (a.time < b.time ? 1 : a.time > b.time ? -1 : 0)));
+      setLoaded(true);
+    });
   }, 8000), [uid]);
 
-  const list = all.filter((t) => (type === "All" || t.type === type) && (!date || t.time.startsWith(date)));
+  const list = all.filter((t) => tab === "All" || (tab === "Income" ? t.amount > 0 : t.amount < 0));
 
   return (
-    <SubPage title="Transaction" onClose={onClose} busy={busy}>
-      <FilterBar left={type} onLeft={() => setSheet("type")} date={date} onDate={() => setSheet("date")} onClearDate={() => load(() => setDate(null))} />
-      <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2.5">
-        {list.length === 0 ? <EmptyState /> : list.map((t) => (
-          <RecordCard key={t.id + t.time} color={txColor(t.type)} label={t.type} right={<span className={`text-[14px] font-black ${t.amount >= 0 ? "text-[#17B15E]" : "text-[#F2554F]"}`}>{t.amount >= 0 ? "+" : "-"}Rs {fmtMoney(Math.abs(t.amount))}</span>}>
-            <Row k="Detail" v={t.detail} />
-            <Row k="Time" v={t.time} />
-            <Row k="Order number" v={<span className="font-mono text-[11px]">{t.id}</span>} />
-          </RecordCard>
-        ))}
+    <div className="fixed inset-0 z-50 flex justify-center bg-black/85">
+      <div className="relative w-full max-w-md h-full flex flex-col text-white" style={{ background: "#080D1F" }}>
+        <div className="h-[52px] flex items-center justify-center flex-shrink-0" style={{ background: "linear-gradient(90deg,#0F1D45,#101B3D)" }}>
+          <button onClick={onClose} className="absolute left-2 w-10 h-10 flex items-center justify-center text-white" aria-label="Back">
+            <ChevronRight className="w-6 h-6 rotate-180" />
+          </button>
+          <h2 className="text-[18px] font-bold text-white">Details</h2>
+        </div>
+
+        <div className="grid grid-cols-3 h-[46px] flex-shrink-0" style={{ background: "#0A1024" }}>
+          {(["All", "Income", "Expense"] as const).map((t) => (
+            <button key={t} onClick={() => setTab(t)} className="relative flex items-center justify-center text-[15px]" style={{ color: tab === t ? "#3D7BEA" : "#FFFFFF" }}>
+              {t}
+              {tab === t && <span className="absolute bottom-[6px] left-1/2 -translate-x-1/2 w-8 h-[2px] rounded-full" style={{ background: "#3D7BEA" }} />}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-[1.25fr_1fr_0.9fr] items-center h-[36px] px-4 text-[14px] text-white flex-shrink-0" style={{ background: "#2D3650" }}>
+          <span>Type</span><span>Change</span><span className="text-right">Balance</span>
+        </div>
+
+        <div className="flex-1 overflow-y-auto">
+          {list.map((t) => (
+            <div key={t.id + t.time} className="grid grid-cols-[1.25fr_1fr_0.9fr] items-center px-4 py-[13px] border-b" style={{ borderColor: "#17265A" }}>
+              <div className="min-w-0">
+                <div className="text-[14px] text-white truncate">{TX_LABELS[t.type] || t.type}</div>
+                <div className="text-[12px] text-white/90 mt-0.5 tabular-nums">{t.time}</div>
+              </div>
+              <div className="flex items-center gap-1.5 min-w-0">
+                <TxCoin />
+                <span className="text-[14px] tabular-nums truncate" style={{ color: t.amount >= 0 ? "#1FB57A" : "#F2554F" }}>{fmtChange(t.amount)}</span>
+              </div>
+              <div className="text-right text-[14px] tabular-nums" style={{ color: "#F2B705" }}>{fmtBal(t.balance)}</div>
+            </div>
+          ))}
+          {loaded && <div className="py-5 text-center text-[14px]" style={{ color: "#8A90A2" }}>{list.length ? "no more" : "No data"}</div>}
+        </div>
       </div>
-      {sheet === "type" && <OptionSheet title="Select type" options={TX_TYPES} value={type} onCancel={() => setSheet(null)} onConfirm={(v) => { setSheet(null); load(() => setType(v)); }} />}
-      {sheet === "date" && <DateSheet value={date} hasData={(ds) => all.some((t) => t.time.startsWith(ds))} onCancel={() => setSheet(null)} onConfirm={(v) => { setSheet(null); load(() => setDate(v)); }} />}
-    </SubPage>
+    </div>
   );
 }
 
