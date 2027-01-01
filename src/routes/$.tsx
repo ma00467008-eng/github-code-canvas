@@ -20,7 +20,7 @@ import SuperAceGame from "@/components/SuperAceGame";
 import { EnterGameConfirm, InoutLoader } from "@/components/GameEntry";
 import { DownloadAppBar, useRegisterAppWorker } from "@/components/DownloadApp";
 import { MaintenancePage, usePaymentMaint } from "@/components/PaymentMaintenance";
-import { type GameItem, RECOMMENDED_GAMES, TOP_GAMES, LOTTERY_GAMES, ORIGINAL_GAMES, SLOT_GAMES, FISHING_GAMES, CASINO_GAMES, PVC_GAMES, BUILT_GAME_IDS, GAMES_CONFIG_KEY, readGameOverrides, visibleGames, fetchGameOverrides, watchGameOverrides, type GameOverride } from "@/lib/game-catalog";
+import { type GameItem, RECOMMENDED_GAMES, TOP_GAMES, LOTTERY_GAMES, ORIGINAL_GAMES, SLOT_GAMES, FISHING_GAMES, PVC_GAMES, BUILT_GAME_IDS, GAMES_CONFIG_KEY, readGameOverrides, visibleGames, fetchGameOverrides, watchGameOverrides, type GameOverride } from "@/lib/game-catalog";
 import { getBonusConfig, firstDepositBonusFor } from "@/lib/bonus-engine";
 import { readWagerTag, wagerView } from "@/lib/wager-display";
 import * as SW from "@/lib/server-wallet";
@@ -295,11 +295,6 @@ const CATEGORIES = [
     id: "fishing",
     label: "Fishing",
     img: "/category/fishing.png",
-  },
-  {
-    id: "casino",
-    label: "Casino",
-    img: "/category/casino.png",
   },
   {
     id: "pvc",
@@ -2664,7 +2659,6 @@ const ALL_GAME_LISTS: Record<string, GameItem[]> = {
   original: ORIGINAL_GAMES,
   slots: SLOT_GAMES,
   fishing: FISHING_GAMES,
-  casino: CASINO_GAMES,
   pvc: PVC_GAMES,
   sports: [],
 };
@@ -3094,7 +3088,7 @@ const GUIDE_DOC: DocContent = {
   {
    "h": "3. Choose a Game",
    "b": [
-    "Browse games by category from the home page: Lottery, Slots, Casino, Fishing, Mini games and more.",
+    "Browse games by category from the home page: Lottery, Slots, Fishing, Mini games and more.",
     {
      "li": "Tap a game to open it."
     },
@@ -3708,7 +3702,7 @@ const UR: Record<string, string> = {
   "Information": "معلومات", "Mark all as read": "سب کو پڑھا ہوا نشان زد کریں", "Hi": "سلام", "We have a gift for you": "ہمارے پاس آپ کے لیے ایک تحفہ ہے",
   "Please enter the gift code below": "براہ کرم نیچے گفٹ کوڈ درج کریں", "Receive": "وصول کریں", "History": "تاریخ", "Successfully received": "کامیابی سے وصول ہوا",
   "Unused": "غیر استعمال شدہ", "Used": "استعمال شدہ", "Expired": "میعاد ختم", "Use": "استعمال کریں", "Top-up coupon": "ٹاپ اپ کوپن",
-  "Lottery": "لاٹری", "Original": "اوریجنل", "Slots": "سلاٹس", "Fishing": "فشنگ", "Casino": "کیسینو", "Sports": "کھیل", "Hot Slots": "مقبول سلاٹس", "Arcade": "آرکیڈ",
+  "Lottery": "لاٹری", "Original": "اوریجنل", "Slots": "سلاٹس", "Fishing": "فشنگ", "Sports": "کھیل", "Hot Slots": "مقبول سلاٹس", "Arcade": "آرکیڈ",
   "Bet": "شرط", "Win": "جیت", "Coupon bonus": "کوپن بونس", "Turntable bonus": "اسپن بونس",
   "Loading": "لوڈ ہو رہا ہے", "Detail ": "تفصیل", "RECOMMENDED GAMES": "تجویز کردہ گیمز", "SUPER PROGRESSIVE JACKPOT": "سپر پروگریسو جیک پاٹ", "LIVE POOL": "لائیو پول",
   "Official Gaming Platform": "آفیشل گیمنگ پلیٹ فارم", "Partner rewards": "پارٹنر انعامات", "Invitation rules": "دعوت کے قوانین", "Copy invitation code": "دعوتی کوڈ کاپی کریں",
@@ -4666,7 +4660,7 @@ export function WinzoApp() {
 
             {/* Round category badges (92glory style) */}
             <section className="flex items-start overflow-x-auto no-scrollbar pt-1 pb-2 -mx-1 px-1">
-              {["slots", "lottery", "original", "popular", "casino", "pvc", "sports", "fishing"]
+              {["slots", "lottery", "original", "popular", "pvc", "sports", "fishing"]
                 .map((id) => CATEGORIES.find((c) => c.id === id))
                 .filter((c): c is (typeof CATEGORIES)[number] => Boolean(c))
                 .map((cat) => (
@@ -4789,17 +4783,7 @@ export function WinzoApp() {
               </div>
             </section>
 
-            {/* Section 7: Casino */}
-            <section id="sec-casino" className="space-y-2">
-              <SectionHeader title="Casino" subtitle="Real dealers, immersive experience" />
-              <div className="grid grid-cols-3 gap-2">
-                {view(CASINO_GAMES).map((game) => (
-                  <GameCard key={game.id} game={game} />
-                ))}
-              </div>
-            </section>
-
-            {/* Section 8: PVC */}
+            {/* Section 7: PVC */}
             <section id="sec-pvc" className="space-y-2">
               <SectionHeader title="PVC" subtitle="Traditional card games" moreCount={2} />
               <div className="grid grid-cols-3 gap-2">
@@ -5020,7 +5004,7 @@ export function WinzoApp() {
                       setShowDepositModal(true);
                       return;
                     }
-                    const all = [...RECOMMENDED_GAMES, ...TOP_GAMES, ...LOTTERY_GAMES, ...ORIGINAL_GAMES, ...SLOT_GAMES, ...FISHING_GAMES, ...CASINO_GAMES, ...PVC_GAMES];
+                    const all = [...RECOMMENDED_GAMES, ...TOP_GAMES, ...LOTTERY_GAMES, ...ORIGINAL_GAMES, ...SLOT_GAMES, ...FISHING_GAMES, ...PVC_GAMES];
                     const g = all.find((x) => x.id === b.gameId);
                     if (g) setActiveGame(g);
                   }}
