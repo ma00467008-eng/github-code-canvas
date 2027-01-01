@@ -3109,6 +3109,47 @@ function WagerModal({ title, subtitle, confirmLabel, defaultReason, base, defaul
   );
 }
 
+// Bonus editor inputs live outside BonusWagerView: defined inside it, React
+// rebuilt them on every refresh of the player list, which wiped what the admin
+// was typing and made the bonus fields impossible to edit.
+function BonusField({ label, value, onChange, suffix }: { label: string; value: number; onChange: (n: number) => void; suffix?: string }) {
+  const [text, setText] = useState(String(value));
+  const [focused, setFocused] = useState(false);
+  useEffect(() => { if (!focused) setText(String(value)); }, [value, focused]);
+  const commit = (raw: string) => onChange(Math.max(0, Number(raw.replace(/[^\d.]/g, "")) || 0));
+  return (
+    <label className="block">
+      {label && <span className="block text-[11px] font-semibold text-[#8290aa] mb-1">{label}</span>}
+      <div className="flex items-center gap-1.5">
+        <Input
+          value={text}
+          onFocus={() => setFocused(true)}
+          onChange={(e) => { const v = e.target.value.replace(/[^\d.]/g, ""); setText(v); commit(v); }}
+          onBlur={() => { setFocused(false); commit(text); }}
+          inputMode="decimal"
+          className="bg-[#17223b] border-[#263047] text-white h-9"
+        />
+        {suffix && <span className="text-xs text-[#8290aa] w-6">{suffix}</span>}
+      </div>
+    </label>
+  );
+}
+
+function BonusCard({ title, desc, enabled, onToggle, children }: { title: string; desc: string; enabled?: boolean; onToggle?: (v: boolean) => void; children: React.ReactNode }) {
+  return (
+    <div className="p-4 bg-[#17223b] rounded-xl border border-[#263047] space-y-3">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <div className="text-sm font-bold text-white">{title}</div>
+          <div className="text-[11px] text-[#8290aa]">{desc}</div>
+        </div>
+        {onToggle && <Switch checked={!!enabled} onCheckedChange={onToggle} />}
+      </div>
+      {children}
+    </div>
+  );
+}
+
 // -------------------------------------------------------------
 // BONUSES & WAGER VIEW
 // -------------------------------------------------------------
@@ -3145,7 +3186,6 @@ function BonusWagerView({ users }: { users: UserAccount[] }) {
   const [historyUser, setHistoryUser] = useState<string | null>(null);
 
   const set = <K extends keyof BonusConfig>(k: K, v: BonusConfig[K]) => setCfg((c) => ({ ...c, [k]: v }));
-  const num = (v: string) => Math.max(0, Number(v.replace(/[^\d.]/g, "")) || 0);
     const save = () => { 
     saveBonusConfig(cfg); 
     setCfg(getBonusConfig()); 
@@ -3161,29 +3201,6 @@ function BonusWagerView({ users }: { users: UserAccount[] }) {
       return { u, w, left: Math.max(0, w.required - w.done), seen: wagerView(w.required, w.done, u.wagerTag ?? null), risks: getRiskIncidents(u.phone), deposits: completedDepositCount(u.phone) };
     });
   void tick;
-
-  const Field = ({ label, value, onChange, suffix }: { label: string; value: number; onChange: (n: number) => void; suffix?: string }) => (
-    <label className="block">
-      <span className="block text-[11px] font-semibold text-[#8290aa] mb-1">{label}</span>
-      <div className="flex items-center gap-1.5">
-        <Input defaultValue={String(value)} key={`${label}-${value}`} onBlur={(e) => onChange(num(e.target.value))} inputMode="decimal" className="bg-[#17223b] border-[#263047] text-white h-9" />
-        {suffix && <span className="text-xs text-[#8290aa] w-6">{suffix}</span>}
-      </div>
-    </label>
-  );
-
-  const Card = ({ title, desc, enabled, onToggle, children }: { title: string; desc: string; enabled?: boolean; onToggle?: (v: boolean) => void; children: React.ReactNode }) => (
-    <div className="p-4 bg-[#17223b] rounded-xl border border-[#263047] space-y-3">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <div className="text-sm font-bold text-white">{title}</div>
-          <div className="text-[11px] text-[#8290aa]">{desc}</div>
-        </div>
-        {onToggle && <Switch checked={!!enabled} onCheckedChange={onToggle} />}
-      </div>
-      {children}
-    </div>
-  );
 
   return (
     <div className="space-y-4">
@@ -3201,25 +3218,25 @@ function BonusWagerView({ users }: { users: UserAccount[] }) {
         </div>
 
         <div className="grid md:grid-cols-2 gap-3">
-          <Card title="Deposit bonus" desc="Paid on every deposit, on the deposited amount only (not on bonuses)." enabled={cfg.depositBonusEnabled} onToggle={(v) => set("depositBonusEnabled", v)}>
-            <Field label="Bonus percent" value={cfg.depositBonusPct} onChange={(n) => set("depositBonusPct", n)} suffix="%" />
+          <BonusCard title="Deposit bonus" desc="Paid on every deposit, on the deposited amount only (not on bonuses)." enabled={cfg.depositBonusEnabled} onToggle={(v) => set("depositBonusEnabled", v)}>
+            <BonusField label="Bonus percent" value={cfg.depositBonusPct} onChange={(n) => set("depositBonusPct", n)} suffix="%" />
             <p className="text-[11px] text-[#8290aa]">Example: Rs 500 deposit → +Rs {(500 * cfg.depositBonusPct / 100).toLocaleString()}</p>
-          </Card>
+          </BonusCard>
 
-          <Card title="Daily loss bonus" desc="After 12:00 AM, players who have deposited get this % of the previous day's net loss (bets − wins)." enabled={cfg.lossBonusEnabled} onToggle={(v) => set("lossBonusEnabled", v)}>
+          <BonusCard title="Daily loss bonus" desc="After 12:00 AM, players who have deposited get this % of the previous day's net loss (bets − wins)." enabled={cfg.lossBonusEnabled} onToggle={(v) => set("lossBonusEnabled", v)}>
             <div className="grid grid-cols-2 gap-2">
-              <Field label="Loss bonus percent" value={cfg.lossBonusPct} onChange={(n) => set("lossBonusPct", n)} suffix="%" />
-              <Field label="Wager on loss bonus" value={cfg.lossBonusWagerX} onChange={(n) => set("lossBonusWagerX", n)} suffix="x" />
+              <BonusField label="Loss bonus percent" value={cfg.lossBonusPct} onChange={(n) => set("lossBonusPct", n)} suffix="%" />
+              <BonusField label="Wager on loss bonus" value={cfg.lossBonusWagerX} onChange={(n) => set("lossBonusWagerX", n)} suffix="x" />
             </div>
-          </Card>
+          </BonusCard>
         </div>
 
-        <Card title="First deposit bonus" desc="Extra reward on the player's first approved deposit. The highest tier at or below the deposit amount is used." enabled={cfg.firstDepositEnabled} onToggle={(v) => set("firstDepositEnabled", v)}>
+        <BonusCard title="First deposit bonus" desc="Extra reward on the player's first approved deposit. The highest tier at or below the deposit amount is used." enabled={cfg.firstDepositEnabled} onToggle={(v) => set("firstDepositEnabled", v)}>
           <div className="space-y-2">
             {cfg.firstDepositTiers.map((t, i) => (
               <div key={i} className="flex items-end gap-2">
-                <div className="flex-1"><Field label={i === 0 ? "Deposit from (Rs)" : ""} value={t.amount} onChange={(n) => set("firstDepositTiers", cfg.firstDepositTiers.map((x, j) => (j === i ? { ...x, amount: n } : x)))} /></div>
-                <div className="flex-1"><Field label={i === 0 ? "Bonus (Rs)" : ""} value={t.bonus} onChange={(n) => set("firstDepositTiers", cfg.firstDepositTiers.map((x, j) => (j === i ? { ...x, bonus: n } : x)))} /></div>
+                <div className="flex-1"><BonusField label={i === 0 ? "Deposit from (Rs)" : ""} value={t.amount} onChange={(n) => set("firstDepositTiers", cfg.firstDepositTiers.map((x, j) => (j === i ? { ...x, amount: n } : x)))} /></div>
+                <div className="flex-1"><BonusField label={i === 0 ? "Bonus (Rs)" : ""} value={t.bonus} onChange={(n) => set("firstDepositTiers", cfg.firstDepositTiers.map((x, j) => (j === i ? { ...x, bonus: n } : x)))} /></div>
                 <button onClick={() => set("firstDepositTiers", cfg.firstDepositTiers.filter((_, j) => j !== i))} className="h-9 w-9 flex items-center justify-center rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30" aria-label="Remove tier"><Trash2 className="w-4 h-4" /></button>
               </div>
             ))}
@@ -3228,7 +3245,7 @@ function BonusWagerView({ users }: { users: UserAccount[] }) {
           <p className="text-[11px] text-[#8290aa]">
             Example first deposit Rs 500: {cfg.depositBonusPct}% = Rs {(500 * cfg.depositBonusPct / 100).toLocaleString()} + first bonus Rs {([...cfg.firstDepositTiers].sort((a, b) => a.amount - b.amount).filter((t) => 500 >= t.amount).pop()?.bonus ?? 0).toLocaleString()} → total credited Rs {(500 + 500 * cfg.depositBonusPct / 100 + ([...cfg.firstDepositTiers].sort((a, b) => a.amount - b.amount).filter((t) => 500 >= t.amount).pop()?.bonus ?? 0)).toLocaleString()}
           </p>
-        </Card>
+        </BonusCard>
       </div>
 
       <div className="admin-panel p-5 space-y-4">
@@ -3237,10 +3254,10 @@ function BonusWagerView({ users }: { users: UserAccount[] }) {
           <p className="text-xs text-[#8290aa]">Players must bet this many times (deposit + bonuses) before they can withdraw. Saved with the button above.</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <Field label="1st deposit wager" value={cfg.wagerFirstX} onChange={(n) => set("wagerFirstX", n)} suffix="x" />
-          <Field label="2nd deposit wager" value={cfg.wagerSecondX} onChange={(n) => set("wagerSecondX", n)} suffix="x" />
-          <Field label="3rd & later deposits" value={cfg.wagerNextX} onChange={(n) => set("wagerNextX", n)} suffix="x" />
-          <Field label="Cross/double bets before warning" value={cfg.riskFlagThreshold} onChange={(n) => set("riskFlagThreshold", Math.max(1, Math.round(n)))} />
+          <BonusField label="1st deposit wager" value={cfg.wagerFirstX} onChange={(n) => set("wagerFirstX", n)} suffix="x" />
+          <BonusField label="2nd deposit wager" value={cfg.wagerSecondX} onChange={(n) => set("wagerSecondX", n)} suffix="x" />
+          <BonusField label="3rd & later deposits" value={cfg.wagerNextX} onChange={(n) => set("wagerNextX", n)} suffix="x" />
+          <BonusField label="Cross/double bets before warning" value={cfg.riskFlagThreshold} onChange={(n) => set("riskFlagThreshold", Math.max(1, Math.round(n)))} />
         </div>
         <p className="text-[11px] text-[#8290aa]">Cross bet = betting opposite sides in the same round (e.g. Red and Green). Double bet = betting the same option twice in the same round. After {cfg.riskFlagThreshold} incidents, that player's withdrawals show a CROSS BET WARNING.</p>
       </div>
