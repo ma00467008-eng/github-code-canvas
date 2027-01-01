@@ -274,42 +274,42 @@ const CATEGORIES = [
   {
     id: "popular",
     label: "Hot Slots",
-    img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_202608131718483ic9.png",
+    img: "/category/popular.png",
   },
   {
     id: "lottery",
     label: "Lottery",
-    img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_20260810182325juft.png",
+    img: "/category/lottery.png",
   },
   {
     id: "original",
     label: "Original",
-    img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_20260813171856trpj.png",
+    img: "/category/original.png",
   },
   {
     id: "slots",
     label: "Slots",
-    img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_20260810182333aqc4.png",
+    img: "/category/slots.png",
   },
   {
     id: "fishing",
     label: "Fishing",
-    img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_2026081018222762uc.png",
+    img: "/category/fishing.png",
   },
   {
     id: "casino",
     label: "Casino",
-    img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_20260810182256xty3.png",
+    img: "/category/casino.png",
   },
   {
     id: "pvc",
     label: "PVC",
-    img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_202608101822434ox5.png",
+    img: "/category/pvc.png",
   },
   {
     id: "sports",
     label: "Sports",
-    img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_20260810182310dacc.png",
+    img: "/category/sports.png",
   },
 ];
 
@@ -4649,10 +4649,11 @@ export function WinzoApp() {
             </section>
 
             {/* Round category badges (92glory style) */}
-            <section className="flex items-start gap-1 overflow-x-auto no-scrollbar pt-1 pb-2 -mx-1 px-1">
-              {CATEGORIES.map((cat) => {
-                const isSelected = selectedCategory === cat.id;
-                return (
+            <section className="flex items-start overflow-x-auto no-scrollbar pt-1 pb-2 -mx-1 px-1">
+              {["slots", "lottery", "original", "popular", "casino", "pvc", "sports", "fishing"]
+                .map((id) => CATEGORIES.find((c) => c.id === id))
+                .filter((c): c is (typeof CATEGORIES)[number] => Boolean(c))
+                .map((cat) => (
                   <button
                     key={cat.id}
                     onClick={() => {
@@ -4660,41 +4661,20 @@ export function WinzoApp() {
                       const el = document.getElementById(`sec-${cat.id}`);
                       if (el) el.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="flex-shrink-0 w-[76px] flex flex-col items-center transition active:scale-95"
+                    className="flex-shrink-0 w-[84px] flex flex-col items-center transition active:scale-95"
                   >
-                    <div
-                      className="w-[56px] h-[56px] rounded-full p-[2px] transition"
-                      style={{
-                        background: isSelected
-                          ? "linear-gradient(180deg, #8FB2FF 0%, #436DF4 100%)"
-                          : "linear-gradient(180deg, #E4ECFF 0%, #A9BFF5 100%)",
-                        boxShadow: isSelected
-                          ? "0 3px 8px rgba(67,109,244,0.35)"
-                          : "0 2px 5px rgba(67,109,244,0.15)",
-                      }}
-                    >
-                      <div
-                        className="w-full h-full rounded-full overflow-hidden flex items-center justify-center border-2 border-white"
-                        style={{ background: "radial-gradient(circle at 50% 35%, #B9CCFF 0%, #7C96F0 60%, #5A6FE0 100%)" }}
-                      >
-                        <img
-                          src={cat.img}
-                          alt={cat.label}
-                          className="w-full h-full object-cover scale-110"
-                          loading="lazy"
-                        />
-                      </div>
-                    </div>
-                    <span
-                      className={`mt-1 text-[13px] leading-tight whitespace-nowrap ${
-                        isSelected ? "text-[#436DF4] font-medium" : "text-[#1E2637]"
-                      }`}
-                    >
+                    <img
+                      src={cat.img}
+                      alt={cat.label}
+                      className="w-[60px] h-[60px] object-contain"
+                      loading="lazy"
+                      draggable={false}
+                    />
+                    <span className="text-[14px] leading-[20px] whitespace-nowrap text-[#04060A]">
                       {cat.label}
                     </span>
                   </button>
-                );
-              })}
+                ))}
             </section>
 
             {/* Section 1: Recommended Games */}
