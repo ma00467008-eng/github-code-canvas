@@ -204,7 +204,7 @@ export type WinGoProps = {
   onSettleBet?: (hostId: string, won: boolean, win: number) => void;
   onDeposit?: () => void;
   onWithdraw?: () => void;
-  onToast?: (msg: string) => void;
+  onToast?: (msg: string, tone?: string) => void;
 };
 
 const BALL_HEX: Record<string, [string, string, string]> = {
@@ -437,7 +437,7 @@ export default function WinGoGame({ phone, balance, onClose, onAdjustBalance, on
     writeBets(phone, list);
     setMyBets(list);
     setSheet(null);
-    toast("Bet succeed");
+    if (onToast) onToast("Bet successful", "info"); else toast("Bet successful");
   };
   const randomPick = () => { if (!inLock) openSheet(String(Math.floor(Math.random() * 10)) as Select); };
 
