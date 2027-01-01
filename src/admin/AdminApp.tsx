@@ -367,12 +367,26 @@ function isKeyChanged(key: string, snap = readSnapshot()): boolean {
   // older snapshots were saved without sorted keys: sort them too before comparing
   return local !== normJSON(snap[key] ?? null, key);
 }
-/** Settings that differ from what players currently see. */
+// Settings the admin really edited on this device (pressed Save in Banners, Popups,
+// Gift codes, Payment, Bonus, Agency or VIP). Only these can turn the Publish button on,
+// so background refreshes from the server or other tabs can never make it ask again.
+const DIRTY_KEYS_KEY = "winzo_admin_dirty_keys";
+function readDirty(): string[] {
+  try { const v = JSON.parse(localStorage.getItem(DIRTY_KEYS_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+function writeDirty(keys: string[]) {
+  try { localStorage.setItem(DIRTY_KEYS_KEY, JSON.stringify(Array.from(new Set(keys)))); } catch {}
+}
+/** Edited settings that still differ from what players currently see. */
 function changedPublishKeys(): string[] {
   const snap = readSnapshot();
-  return PUBLISH_KEYS.filter((k) => isKeyChanged(k, snap));
+  const dirty = readDirty();
+  const still = dirty.filter((k) => PUBLISH_KEYS.includes(k) && isKeyChanged(k, snap));
+  if (still.length !== dirty.length) writeDirty(still); // edited back to the published value: nothing to publish
+  return still;
 }
-const syncToCloud = (_key: string, _value: any) => {
+const syncToCloud = (key: string, _value: any) => {
+  writeDirty([...readDirty(), key]);
   window.dispatchEvent(new Event(DIRTY_EVENT));
 };
 
@@ -581,6 +595,8 @@ export default function AdminApp() {
         if (v != null) snap[k] = v;
       });
       writeSnapshot(snap);
+      // published settings are no longer waiting
+      writeDirty(readDirty().filter((k) => failedKeys.includes(k) || !keys.includes(k)));
       setChangedCount(changedPublishKeys().length);
       if (failed.length) {
         setPublishState("error");
@@ -714,7 +730,8 @@ export default function AdminApp() {
             const prevSnap = readSnapshot();
             const nextSnap = { ...prevSnap };
             // a setting with unpublished edits on this device keeps those edits
-            const keepLocal = (key: string) => key in prevSnap && isKeyChanged(key, prevSnap);
+            const dirtyNow = readDirty();
+            const keepLocal = (key: string) => dirtyNow.includes(key) && isKeyChanged(key, prevSnap);
             data = data.filter((row: any) => {
               if (!PUBLISH_KEYS.includes(row.key)) return true;
               const live = canonValue(row.key, row.value);
