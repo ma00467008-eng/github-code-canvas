@@ -357,10 +357,9 @@ function teamOnly(team: AgentSide, direct: AgentSide): AgentSide {
 
 export function EarnMain(p: EarnMainProps) {
   const touchX = useRef<number | null>(null);
-  const [view, setView] = useState<"today" | "yesterday">("today");
   // Earn sub-pages copied from PakVIP (Invitation rules, Rebate ratio, Agent line, Commission details)
   const [page, setPage] = useState<null | "rules" | "rebate" | "agent" | "commission">(null);
-  const showToday = view === "today" && !!p.live;
+  // No live data: Earn always shows the previous day's figures, refreshed at 12:00 AM
   const side = (title: string, icon: string, s: AgentSide) => (
     <div className="info">
       <div className="head">
@@ -424,21 +423,11 @@ export function EarnMain(p: EarnMainProps) {
           ))}
         </div>
         <div className="ag-info">
-          {side("Direct subordinates", "team_partner", showToday && p.live ? p.live.direct : p.direct)}
-          {side("Team subordinates", "team_port", teamOnly(showToday && p.live ? p.live.team : p.team, showToday && p.live ? p.live.direct : p.direct))}
+          {side("Direct subordinates", "team_partner", p.direct)}
+          {side("Team subordinates", "team_port", teamOnly(p.team, p.direct))}
         </div>
       </div>
-      {p.live && (
-        <div className="ag-view">
-          <button className={view === "today" ? "on" : ""} onClick={() => setView("today")}>Today (live)</button>
-          <button className={view === "yesterday" ? "on" : ""} onClick={() => setView("yesterday")}>Yesterday</button>
-        </div>
-      )}
-      {showToday && p.live ? (
-        <div className="ag-day"><i className="ag-dot" />Live · today your team bet {p.money(p.live.team_bet)} · commission so far {p.money(p.live.commission)}</div>
-      ) : (
-        <div className="ag-day">Yesterday's data{p.day ? ` (${p.day})` : ""} · updates every night at 12:00 AM</div>
-      )}
+      <div className="ag-day">Yesterday's data{p.day ? ` (${p.day})` : ""} · updates every night at 12:00 AM</div>
       <div className="ag-content">
         <div className="ag-share">
           <button onClick={p.onInviteLink}>INVITATION LINK</button>
