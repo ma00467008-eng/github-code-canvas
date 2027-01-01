@@ -188,6 +188,11 @@ export async function rpc<T = Record<string, any>>(fn: string, args: Record<stri
   return rpcRaw<T>(fn, args, quiet);
 }
 
+/** Same as rpc, but never asks for the admin PIN (used for actions the owner chose to keep PIN-free). */
+export function rpcNoPin<T = Record<string, any>>(fn: string, args: Record<string, unknown>, quiet = false): Promise<RpcResult<T>> {
+  return rpcRaw<T>(fn, args, quiet);
+}
+
 async function rpcRaw<T = Record<string, any>>(fn: string, args: Record<string, unknown>, quiet = false): Promise<RpcResult<T>> {
   try {
     const { data, error } = await (supabase as any).rpc(fn, args);
