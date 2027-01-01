@@ -1912,6 +1912,51 @@ function AccountReveal({ account, name, className, style }: { account: string; n
 // ============================================================== //
 // HISTORY PAGE (PakVIP style: method tabs + status + date filter) //
 // ============================================================== //
+// One order card for the deposit / withdrawal history pages.
+function HistCard({ kind, method, methodLabel, amount, status, time, orderNo, account, onCopy, children }: {
+  kind: "Deposit" | "Withdraw"; method: DepositMethodId; methodLabel: string; amount: string; status: string; time: string; orderNo: string;
+  account?: React.ReactNode; onCopy: () => void; children?: React.ReactNode;
+}) {
+  const st = status === "Completed" ? { c: "#12A150", bg: "rgba(23,177,94,0.10)" } : status === "Rejected" ? { c: "#E5484D", bg: "rgba(242,85,79,0.10)" } : { c: "#436DF4", bg: "rgba(67,109,244,0.10)" };
+  const Line = ({ k, v }: { k: string; v: React.ReactNode }) => (
+    <div className="flex items-center justify-between gap-3 py-[7px]"><span className="text-[12.5px] text-[#8A93A6] flex-shrink-0">{k}</span><span className="text-[12.5px] text-[#2A3142] text-right min-w-0 truncate">{v}</span></div>
+  );
+  return (
+    <div className="rounded-2xl bg-white border overflow-hidden" style={{ borderColor: "#E4E9F2", boxShadow: "0 2px 10px rgba(30,60,140,0.05)" }}>
+      <div className="flex items-center justify-between px-3.5 py-3" style={{ background: "linear-gradient(90deg,#F3F7FF,#FFFFFF)" }}>
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center flex-shrink-0 overflow-hidden" style={{ boxShadow: "0 0 0 1px #E4E9F2" }}>
+            <MethodLogo id={method} size={method === "trc20" || method === "bep20" ? 36 : 30} />
+          </span>
+          <div className="min-w-0">
+            <div className="text-[14px] font-bold text-[#1E2637] leading-tight">{kind}</div>
+            <div className="text-[11.5px] text-[#8A93A6] leading-tight mt-0.5 truncate">{methodLabel}</div>
+          </div>
+        </div>
+        <span className="px-2.5 py-1 rounded-full text-[11.5px] font-bold flex-shrink-0" style={{ color: st.c, background: st.bg }}>{status}</span>
+      </div>
+      <div className="px-3.5 pb-3">
+        <div className="flex items-baseline justify-between pt-2.5 pb-2 border-b" style={{ borderColor: "#EEF1F6" }}>
+          <span className="text-[12.5px] text-[#8A93A6]">Amount</span>
+          <span className="text-[19px] font-extrabold tabular-nums" style={{ color: kind === "Deposit" && status === "Completed" ? "#12A150" : "#1E2637" }}>{kind === "Deposit" ? "+" : "-"}Rs{amount}</span>
+        </div>
+        <div className="pt-1">
+          {account !== undefined && <Line k="Account" v={account} />}
+          <Line k="Time" v={<span className="tabular-nums">{time}</span>} />
+          <div className="flex items-center justify-between gap-3 py-[7px]">
+            <span className="text-[12.5px] text-[#8A93A6] flex-shrink-0">Order number</span>
+            <button onClick={onCopy} className="flex items-center gap-1.5 min-w-0 text-[12.5px] text-[#2A3142] active:opacity-70">
+              <span className="truncate tabular-nums">{orderNo}</span>
+              <Copy className="w-3.5 h-3.5 text-[#436DF4] flex-shrink-0" />
+            </button>
+          </div>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit" | "withdraw"; uid: string; onClose: () => void; toast: (m: string) => void; onVoucher?: (o: DepositOrder) => void }) {
   const C = { card: "#FFFFFF", card2: "#F6F6F6", border: "#E1E1E1" };
   const isDeposit = type === "deposit";
@@ -1999,19 +2044,22 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
         </div>
 
         {/* Method tabs with logos */}
-        <div className="px-3 pt-3 flex gap-2 overflow-x-auto no-scrollbar flex-shrink-0">
+        <div className="px-3 pt-3 pb-1 grid grid-cols-3 gap-2 flex-shrink-0">
           {TABS.map((t) => {
             const active = tab === t.id;
-            const br = BRAND[t.logo];
             return (
               <button
                 key={t.id}
                 onClick={() => { if (t.id !== tab) busyLoad(() => setTab(t.id)); }}
-                className="flex-1 min-w-[104px] h-11 px-3 rounded-xl flex items-center justify-center gap-2 border transition active:scale-95"
-                style={active ? { background: br.grad, borderColor: "transparent", boxShadow: `0 6px 16px ${br.main}55` } : { backgroundColor: C.card, borderColor: C.border }}
+                className="h-12 px-1.5 rounded-2xl flex items-center justify-center gap-1.5 border transition active:scale-95 min-w-0"
+                style={active
+                  ? { background: "linear-gradient(135deg,#5B8CFF 0%,#436DF4 55%,#2F55D4 100%)", borderColor: "transparent", boxShadow: "0 6px 14px rgba(67,109,244,0.30)" }
+                  : { backgroundColor: "#FFFFFF", borderColor: "#E4E9F2" }}
               >
-                <span className="rounded-lg bg-white p-[2px] flex items-center justify-center"><MethodLogo id={t.logo} size={22} /></span>
-                <span className={`text-[13px] font-black ${active ? "text-[#1E2637]" : "text-[#70798B]"}`}>{t.label}</span>
+                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 overflow-hidden" style={{ boxShadow: active ? "0 0 0 2px rgba(255,255,255,0.55)" : "0 0 0 1px #E4E9F2" }}>
+                  <MethodLogo id={t.logo} size={t.logo === "trc20" ? 24 : 21} />
+                </span>
+                <span className={`text-[12.5px] font-bold whitespace-nowrap ${active ? "text-white" : "text-[#4A5368]"}`}>{t.label}</span>
               </button>
             );
           })}
@@ -2033,65 +2081,32 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
           </button>
         </div>
 
-        {/* List: same cards and colours as the history on the Deposit and Withdraw pages */}
-        <PvPage className="flex-1 overflow-y-auto px-3 py-3">
+        {/* List */}
+        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
           {count === 0 ? (
-            <PvEmpty />
+            <PvPage><PvEmpty /></PvPage>
           ) : isDeposit ? (
-            <div className="rec" style={{ margin: 0 }}>
-              {depList.map((o) => (
-                <div className="rec-i" key={o.orderNo}>
-                  <div className="rec-h">
-                    <span className="tg">Deposit</span>
-                    <span className={o.status === "Completed" ? "ok" : o.status === "Rejected" ? "no" : "pd"}>{o.status}</span>
-                  </div>
-                  <div className="rec-r money"><span>Balance</span><span>Rs{money(o.amount)}</span></div>
-                  <div className="rec-r"><span>Type</span><span>{DEPOSIT_METHODS.find((x) => x.id === o.method)?.label}</span></div>
-                  <div className="rec-r"><span>Time</span><span>{o.time}</span></div>
-                  <div className="rec-r">
-                    <span>Order number</span>
-                    <button onClick={() => copy(o.orderNo)}>{o.orderNo}<PvIcon name="copy" /></button>
-                  </div>
-                  {o.status !== "Completed" && onVoucher && (
-                    <button onClick={() => onVoucher(o)} className="mt-2 w-full h-9 rounded-full text-[13px] font-bold text-white active:opacity-80" style={{ background: "#FA5A5A" }}>
-                      Submit deposit voucher
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
+            depList.map((o) => (
+              <HistCard key={o.orderNo} kind="Deposit" method={o.method} methodLabel={DEPOSIT_METHODS.find((x) => x.id === o.method)?.label ?? o.method} amount={money(o.amount)} status={o.status} time={o.time} orderNo={o.orderNo} onCopy={() => copy(o.orderNo)}>
+                {o.status !== "Completed" && onVoucher && (
+                  <button onClick={() => onVoucher(o)} className="mt-3 w-full h-10 rounded-full text-[13px] font-bold text-white active:opacity-80" style={{ background: "linear-gradient(90deg,#5B8CFF,#436DF4)" }}>
+                    Submit deposit voucher
+                  </button>
+                )}
+              </HistCard>
+            ))
           ) : (
-            <div className="wh" style={{ marginTop: 0 }}>
-              <div className="wh-c" style={{ marginTop: 0 }}>
-                {wdList.map((o) => {
-                  const ow = WITHDRAW_METHODS.find((x) => x.id === o.method);
-                  return (
-                    <div className="wh-i" key={o.orderNo}>
-                      <div className="wh-ih">
-                        <span>Withdraw</span>
-                        <span className={o.status === "Completed" ? "g" : o.status === "Processing" ? "r" : ""}>{o.status}</span>
-                      </div>
-                      <div className="wh-ib">
-                        <div><span>Balance</span><span>Rs{money(o.amount)}</span></div>
-                        <div><span>Type</span><span>{ow?.label ?? o.method}</span></div>
-                        <div><span>Account</span><AccountReveal account={o.account} name={nameFor(o.account)} /></div>
-                        <div><span>Time</span><span>{o.time}</span></div>
-                        <div>
-                          <span>Order number</span>
-                          <span>{o.orderNo}</span>
-                          <span onClick={() => copy(o.orderNo)} style={{ padding: 0, margin: 0 }}>
-                            <PvIcon name="copy" />
-                          </span>
-                        </div>
-                      </div>
-                      {o.status === "Rejected" && o.reason ? <RejectReason reason={o.reason} /> : null}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            wdList.map((o) => {
+              const ow = WITHDRAW_METHODS.find((x) => x.id === o.method);
+              return (
+                <HistCard key={o.orderNo} kind="Withdraw" method={(o.method === "usdt" ? "trc20" : o.method) as DepositMethodId} methodLabel={ow?.label ?? o.method} amount={money(o.amount)} status={o.status} time={o.time} orderNo={o.orderNo} onCopy={() => copy(o.orderNo)}
+                  account={<AccountReveal account={o.account} name={nameFor(o.account)} />}>
+                  {o.status === "Rejected" && o.reason ? <RejectReason reason={o.reason} /> : null}
+                </HistCard>
+              );
+            })
           )}
-        </PvPage>
+        </div>
 
         {busy && <PageLoader />}
 
