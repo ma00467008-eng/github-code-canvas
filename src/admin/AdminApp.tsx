@@ -1679,7 +1679,8 @@ function MemberEditor({ uid, phone, rank, showRank = true, onDone, onRankChanged
     try {
       if (showRank && rk !== rank) {
         if (rk === "none" && !window.confirm(`Remove ${phone} from agents? Their balances stay as they are.`)) { setBusy(false); return; }
-        const r: any = await SW.rpc("admin_agent_set_rank", { p_token: SW.getAdminToken(), p_phone: phone, p_rank: rk });
+        // adding to Agents needs no PIN; removing still asks for it
+        const r: any = await (rk === "none" ? SW.rpc : SW.rpcNoPin)("admin_agent_set_rank", { p_token: SW.getAdminToken(), p_phone: phone, p_rank: rk });
         if (!r.ok) { setBusy(false); return setErr(agentErr(r)); }
         onRankChanged?.();
         SW.adminRefreshNow();
@@ -2201,7 +2202,8 @@ function UserAgentRole({ phone }: { phone: string }) {
   useEffect(() => { load(); }, [phone]);
   const role = !info?.marked ? "none" : info.rank;
   const set = async (rank: "agent" | "head" | "none") => {
-    const r: any = await SW.rpc("admin_agent_set_rank", { p_token: SW.getAdminToken(), p_phone: phone, p_rank: rank });
+    // adding to Agents needs no PIN; removing still asks for it
+    const r: any = await (rank === "none" ? SW.rpc : SW.rpcNoPin)("admin_agent_set_rank", { p_token: SW.getAdminToken(), p_phone: phone, p_rank: rank });
     if (!r.ok) return setMsg(agentErr(r));
     setMsg(rank === "none" ? "Removed from Agents section" : `Added to Agents section as ${rank === "head" ? "Head agent" : "Agent"}`);
     load();
