@@ -85,6 +85,7 @@ import {
   notifyPlayer,
 } from "@/lib/bonus-engine";
 import { parseWagerTag, shownFor, shownRequired, wagerView, type WagerTag } from "@/lib/wager-display";
+import { stableJSON } from "@/lib/game-catalog";
 
 const ADMIN_PHONE = "03457795157";
 
@@ -345,9 +346,13 @@ const PUBLISH_KEYS = [
   ...AGENCY_KEYS,
   VIP_CONFIG_KEY,
 ];
-const normJSON = (raw: string | null): string | null => {
+// Compare with sorted keys: the database returns keys in its own order, which used to
+// make Publish think a setting was still changed right after publishing it.
+// In the games setting, "__" system entries (maintenance copy) are saved live, so skip them.
+const canonValue = (key: string, value: unknown): string => stableJSON(value, key === GAMES_CONFIG_KEY);
+const normJSON = (raw: string | null, key = ""): string | null => {
   if (raw == null) return null;
-  try { return JSON.stringify(JSON.parse(raw)); } catch { return raw; }
+  try { return canonValue(key, JSON.parse(raw)); } catch { return raw; }
 };
 function readSnapshot(): Record<string, string> {
   try { return JSON.parse(localStorage.getItem(PUBLISHED_SNAPSHOT_KEY) || "{}") || {}; } catch { return {}; }
@@ -357,9 +362,10 @@ function writeSnapshot(next: Record<string, string>) {
 }
 /** True when this setting has edits that are not published yet. */
 function isKeyChanged(key: string, snap = readSnapshot()): boolean {
-  const local = normJSON(localStorage.getItem(key));
+  const local = normJSON(localStorage.getItem(key), key);
   if (local == null) return false;
-  return local !== (snap[key] ?? null);
+  // older snapshots were saved without sorted keys: sort them too before comparing
+  return local !== normJSON(snap[key] ?? null, key);
 }
 /** Settings that differ from what players currently see. */
 function changedPublishKeys(): string[] {
@@ -378,7 +384,18 @@ async function publishAllSettings(keys: string[]): Promise<{ ok: number; failed:
     const raw = localStorage.getItem(key);
     if (raw == null) continue;
     let value: any;
-    try { value = JSON.parse(raw); } catch { continue; }
+    try { value = JSON.parse(raw); } catch { failed.push(`${key}: saved value is damaged, edit it again`); continue; }
+    if (key === GAMES_CONFIG_KEY && value && typeof value === "object" && !Array.isArray(value)) {
+      // keep the live system entries (deposit / withdraw maintenance copy) instead of overwriting them
+      try {
+        const { data } = await (supabase as any).from("site_settings").select("value").eq("key", key).maybeSingle();
+        const live = data?.value && typeof data.value === "object" && !Array.isArray(data.value) ? data.value : {};
+        const merged: Record<string, any> = {};
+        Object.keys(value).forEach((k) => { if (!k.startsWith("__")) merged[k] = value[k]; });
+        Object.keys(live).forEach((k) => { if (k.startsWith("__")) merged[k] = live[k]; });
+        value = merged;
+      } catch { /* keep local value */ }
+    }
     const r = await SW.adminSaveSetting(key, value);
     if (!r.ok) failed.push(`${key}: ${r.message || r.error}`);
     else ok++;
@@ -560,7 +577,7 @@ export default function AdminApp() {
       const failedKeys = failed.map((f) => f.split(":")[0]);
       keys.forEach((k) => {
         if (failedKeys.includes(k)) return;
-        const v = normJSON(localStorage.getItem(k));
+        const v = normJSON(localStorage.getItem(k), k);
         if (v != null) snap[k] = v;
       });
       writeSnapshot(snap);
@@ -700,7 +717,7 @@ export default function AdminApp() {
             const keepLocal = (key: string) => key in prevSnap && isKeyChanged(key, prevSnap);
             data = data.filter((row: any) => {
               if (!PUBLISH_KEYS.includes(row.key)) return true;
-              const live = JSON.stringify(row.value);
+              const live = canonValue(row.key, row.value);
               nextSnap[row.key] = live;
               return !keepLocal(row.key);
             });
