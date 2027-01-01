@@ -287,33 +287,7 @@ export const FISHING_GAMES: GameItem[] = [
   },
 ];
 
-// 7. Live Casino Games
-export const CASINO_GAMES: GameItem[] = [
-  {
-    id: "crazy-time",
-    title: "Crazy Time Live",
-    provider: "EVOLUTION",
-    rtp: "96.50%",
-    hot: true,
-    img: "https://images.unsplash.com/photo-1518173946687-a4c8a383392e?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    id: "lightning-roulette",
-    title: "Lightning Roulette",
-    provider: "EVOLUTION",
-    rtp: "97.30%",
-    img: "https://images.unsplash.com/photo-1606167668584-78701c57f13d?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    id: "dragon-tiger",
-    title: "Dragon Tiger",
-    provider: "EVOLUTION",
-    rtp: "96.80%",
-    img: "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=400&q=80",
-  },
-];
-
-// 8. PVC / Cards
+// 7. PVC / Cards
 export const PVC_GAMES: GameItem[] = [
   {
     id: "teen-patti",
@@ -347,7 +321,6 @@ export const GAME_SECTIONS: { id: string; label: string; img: string; games: Gam
   { id: "original", label: "Original", img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_20260813171856trpj.png", games: ORIGINAL_GAMES },
   { id: "slots", label: "Slots", img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_20260810182333aqc4.png", games: SLOT_GAMES },
   { id: "fishing", label: "Fishing", img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_2026081018222762uc.png", games: FISHING_GAMES },
-  { id: "casino", label: "Casino", img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_20260810182256xty3.png", games: CASINO_GAMES },
   { id: "pvc", label: "PVC", img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_202608101822434ox5.png", games: PVC_GAMES },
   { id: "sports", label: "Sports", img: "https://ossimg.pakvipacting.com/Pakvip/gamecategory/gamecategory_20260810182310dacc.png", games: [] },
 ];
