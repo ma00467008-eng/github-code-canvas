@@ -98,6 +98,13 @@ const POPUPS_KEY = "winzo_admin_popups";
 const GIFT_CODES_KEY = "winzo_admin_gift_codes";
 const GAMES_CONFIG_KEY = "winzo_admin_games_config";
 
+// QR pictures: at most 420px, and whichever of PNG / JPEG comes out smaller (photos of a QR are huge as PNG)
+async function qrFileToDataUrl(file: File): Promise<string> {
+  const png = await imageFileToDataUrl(file, 420, "image/png");
+  const jpg = await imageFileToDataUrl(file, 420, "image/jpeg");
+  return jpg.length < png.length ? jpg : png;
+}
+
 // Reads a picture from the gallery and shrinks it so it fits in browser storage
 function imageFileToDataUrl(file: File, maxW: number, type: "image/jpeg" | "image/png" = "image/jpeg"): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -354,18 +361,55 @@ const normJSON = (raw: string | null, key = ""): string | null => {
   if (raw == null) return null;
   try { return canonValue(key, JSON.parse(raw)); } catch { return raw; }
 };
+// The snapshot keeps a short fingerprint of each published setting, not a full copy.
+// Full copies doubled every banner / popup / QR picture in browser storage and filled it up.
+const FP = "#fp1:";
+function fingerprint(text: string): string {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return `${FP}${text.length}:${(h2 >>> 0).toString(36)}${(h1 >>> 0).toString(36)}`;
+}
+/** Fingerprint of a snapshot entry (older snapshots still hold full copies). */
+const snapFp = (entry: string | null | undefined, key: string): string | null => {
+  if (entry == null) return null;
+  if (entry.startsWith(FP)) return entry;
+  return fingerprint(normJSON(entry, key) ?? entry);
+};
 function readSnapshot(): Record<string, string> {
   try { return JSON.parse(localStorage.getItem(PUBLISHED_SNAPSHOT_KEY) || "{}") || {}; } catch { return {}; }
 }
 function writeSnapshot(next: Record<string, string>) {
-  try { localStorage.setItem(PUBLISHED_SNAPSHOT_KEY, JSON.stringify(next)); } catch {}
+  const small: Record<string, string> = {};
+  Object.keys(next).forEach((k) => { const f = snapFp(next[k], k); if (f) small[k] = f; });
+  try { localStorage.setItem(PUBLISHED_SNAPSHOT_KEY, JSON.stringify(small)); } catch {}
 }
+/** Saves to browser storage; when it is full, first shrinks the old publish snapshot and tries again. */
+function saveLocal(key: string, value: unknown) {
+  const text = JSON.stringify(value);
+  try { localStorage.setItem(key, text); return; } catch {}
+  writeSnapshot(readSnapshot());
+  try { localStorage.setItem(key, text); return; } catch {}
+  // Still full: drop game result feeds cached on this device (they reload on their own).
+  // Player bets, logins and settings are never removed.
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const k = localStorage.key(i) || "";
+    if (/^winzo_(wingo|k3|5d|trx|moto)_(feed|blocks)_/.test(k)) localStorage.removeItem(k);
+  }
+  localStorage.setItem(key, text); // still full: throws, and the screen shows "Storage is full"
+}
+// Shrink any old full-copy snapshot as soon as the admin panel loads.
+if (typeof window !== "undefined") { try { writeSnapshot(readSnapshot()); } catch {} }
 /** True when this setting has edits that are not published yet. */
 function isKeyChanged(key: string, snap = readSnapshot()): boolean {
   const local = normJSON(localStorage.getItem(key), key);
   if (local == null) return false;
-  // older snapshots were saved without sorted keys: sort them too before comparing
-  return local !== normJSON(snap[key] ?? null, key);
+  return fingerprint(local) !== snapFp(snap[key], key);
 }
 // Settings the admin really edited on this device (pressed Save in Banners, Popups,
 // Gift codes, Payment, Bonus, Agency or VIP). Only these can turn the Publish button on,
@@ -823,32 +867,32 @@ export default function AdminApp() {
   };
 
   const savePaymentMethods = (updated: PaymentMethodConfig[]) => {
+    saveLocal(PAYMENT_METHODS_KEY, updated); // throws when storage is full, so nothing changes on screen
     setPaymentMethods(updated);
-    localStorage.setItem(PAYMENT_METHODS_KEY, JSON.stringify(updated));
     syncToCloud(PAYMENT_METHODS_KEY, updated);
   };
 
   const saveHomeBanners = (updated: RectangularBanner[]) => {
     setHomeBanners(updated);
-    localStorage.setItem(`${PROMOS_KEY}_home`, JSON.stringify(updated));
+    saveLocal(`${PROMOS_KEY}_home`, updated);
     syncToCloud(`${PROMOS_KEY}_home`, updated);
   };
 
   const savePromoBanners = (updated: RectangularBanner[]) => {
     setPromoBanners(updated);
-    localStorage.setItem(`${PROMOS_KEY}_promo`, JSON.stringify(updated));
+    saveLocal(`${PROMOS_KEY}_promo`, updated);
     syncToCloud(`${PROMOS_KEY}_promo`, updated);
   };
 
   const savePortraitPopups = (updated: PortraitPopup[]) => {
     setPortraitPopups(updated);
-    localStorage.setItem(POPUPS_KEY, JSON.stringify(updated));
+    saveLocal(POPUPS_KEY, updated);
     syncToCloud(POPUPS_KEY, updated);
   };
 
   const saveGiftCodes = (updated: GiftCode[]) => {
     setGiftCodes(updated);
-    localStorage.setItem(GIFT_CODES_KEY, JSON.stringify(updated));
+    saveLocal(GIFT_CODES_KEY, updated);
     syncToCloud(GIFT_CODES_KEY, updated);
   };
 
@@ -3597,7 +3641,7 @@ function PaymentMethodsView({
                           e.target.value = "";
                           if (!f) return;
                           try {
-                            const url = await imageFileToDataUrl(f, 600, "image/png");
+                            const url = await qrFileToDataUrl(f);
                             setEditingMethod((cur) => (cur ? { ...cur, qrCodeUrl: url } : cur));
                           } catch {
                             alert("Could not read this image. Please choose another picture.");
