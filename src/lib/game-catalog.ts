@@ -376,6 +376,28 @@ export function writeGameOverrides(next: Record<string, GameOverride>) {
   window.dispatchEvent(new Event("winzo-games-config"));
 }
 
+// ---------- comparing saved settings ----------
+// The database (jsonb) stores object keys in its own order, so the same setting can
+// come back with its keys shuffled. Compare with sorted keys so that never counts as a change.
+// Entries starting with "__" (like the deposit / withdraw maintenance copy) are system
+// entries that are saved live, so they are left out of the comparison.
+function sortDeep(v: any, dropSystem: boolean): any {
+  if (Array.isArray(v)) return v.map((x) => sortDeep(x, false));
+  if (v && typeof v === "object") {
+    const out: Record<string, any> = {};
+    Object.keys(v).sort().forEach((k) => {
+      if (dropSystem && k.startsWith("__")) return;
+      out[k] = sortDeep(v[k], false);
+    });
+    return out;
+  }
+  return v;
+}
+/** Same text for the same setting, whatever order its keys are in. */
+export function stableJSON(value: unknown, dropSystem = false): string {
+  return JSON.stringify(sortDeep(value, dropSystem));
+}
+
 // ---------- live sync with the server ----------
 // The admin Games section saves straight to public.site_settings, so maintenance,
 // hide, name and photo changes reach every player without pressing Publish.
@@ -389,7 +411,7 @@ export async function fetchGameOverrides(): Promise<Record<string, GameOverride>
     if (error) return null;
     const raw = data?.value;
     const next = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, GameOverride>) : {};
-    if (JSON.stringify(next) !== JSON.stringify(readGameOverrides())) writeGameOverrides(next);
+    if (stableJSON(next) !== stableJSON(readGameOverrides())) writeGameOverrides(next);
     return next;
   } catch {
     return null;
@@ -412,10 +434,12 @@ export async function saveGameOverridesLive(next: Record<string, GameOverride>):
     const { adminSaveSetting } = await import("@/lib/server-wallet");
     const r = await adminSaveSetting(GAMES_CONFIG_KEY, next);
     if (!r.ok) return r.message || r.error || "Could not save to the server";
+    // keep this device equal to what was saved (system entries included)
+    localStorage.setItem(GAMES_CONFIG_KEY, JSON.stringify(next));
     // mark as published so the admin Publish button doesn't ask for it again
     try {
       const snap = JSON.parse(localStorage.getItem(PUBLISHED_SNAPSHOT_KEY) || "{}") || {};
-      snap[GAMES_CONFIG_KEY] = JSON.stringify(next);
+      snap[GAMES_CONFIG_KEY] = stableJSON(next, true);
       localStorage.setItem(PUBLISHED_SNAPSHOT_KEY, JSON.stringify(snap));
       window.dispatchEvent(new Event("winzo-admin-dirty"));
     } catch {}
