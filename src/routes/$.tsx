@@ -1379,22 +1379,20 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
 type WithdrawMethodId = "easypaisa" | "jazzcash" | "usdt";
 type BoundAccount = { method: WithdrawMethodId; bank: string; name: string; account: string; boundAt: string };
 type WithdrawOrder = { orderNo: string; amount: number; method: WithdrawMethodId; account: string; time: string; status: "Processing" | "Completed" | "Rejected"; reason?: string };
-// Small red tag with the rejection reason. Long reasons are cut with "…"; tap to read all of it.
+// Rejection reason shown as its own box at the bottom of the withdrawal card.
 function RejectReason({ reason }: { reason: string }) {
-  const [open, setOpen] = useState(false);
   return (
-    <em
-      onClick={() => setOpen((v) => !v)}
-      title={reason}
-      style={{
-        marginLeft: "auto", maxWidth: open ? "62%" : "52%", fontStyle: "normal", fontSize: 10, lineHeight: "15px",
-        padding: "1px 6px", borderRadius: 4, color: "#F2554F", background: "rgba(242,85,79,0.12)",
-        border: "1px solid rgba(242,85,79,0.35)", cursor: "pointer", textAlign: "left",
-        overflow: "hidden", textOverflow: "ellipsis", whiteSpace: open ? "normal" : "nowrap", wordBreak: "break-word",
-      }}
-    >
-      {reason}
-    </em>
+    <div style={{ margin: "10px 0 2px", padding: "9px 11px", borderRadius: 10, background: "rgba(242,85,79,0.08)", border: "1px solid rgba(242,85,79,0.28)", display: "flex", gap: 8, alignItems: "flex-start" }}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: 1 }} aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#F2554F" />
+        <path d="M12 7v6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="12" cy="16.5" r="1.3" fill="#fff" />
+      </svg>
+      <div style={{ minWidth: 0, textAlign: "left" }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: "#F2554F", lineHeight: "16px" }}>Reject reason</div>
+        <div style={{ fontSize: 12, color: "#C2413C", lineHeight: "17px", marginTop: 2, wordBreak: "break-word", whiteSpace: "normal" }}>{reason}</div>
+      </div>
+    </div>
   );
 }
 
@@ -1685,8 +1683,7 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
                         <div className="wh-i" key={o.orderNo}>
                           <div className="wh-ih">
                             <span>Withdraw</span>
-                            {o.status === "Rejected" && o.reason ? <RejectReason reason={o.reason} /> : null}
-                            <span className={o.status === "Completed" ? "g" : o.status === "Processing" ? "r" : ""} style={o.status === "Rejected" && o.reason ? { marginLeft: 6, flexShrink: 0 } : undefined}>{o.status}</span>
+                            <span className={o.status === "Completed" ? "g" : o.status === "Processing" ? "r" : ""}>{o.status}</span>
                           </div>
                           <div className="wh-ib">
                             <div><span>Balance</span><span>Rs{money(o.amount)}</span></div>
@@ -1701,6 +1698,7 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
                               </span>
                             </div>
                           </div>
+                          {o.status === "Rejected" && o.reason ? <RejectReason reason={o.reason} /> : null}
                         </div>
                       );
                     })
@@ -2071,8 +2069,7 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
                     <div className="wh-i" key={o.orderNo}>
                       <div className="wh-ih">
                         <span>Withdraw</span>
-                        {o.status === "Rejected" && o.reason ? <RejectReason reason={o.reason} /> : null}
-                        <span className={o.status === "Completed" ? "g" : o.status === "Processing" ? "r" : ""} style={o.status === "Rejected" && o.reason ? { marginLeft: 6, flexShrink: 0 } : undefined}>{o.status}</span>
+                        <span className={o.status === "Completed" ? "g" : o.status === "Processing" ? "r" : ""}>{o.status}</span>
                       </div>
                       <div className="wh-ib">
                         <div><span>Balance</span><span>Rs{money(o.amount)}</span></div>
@@ -2087,6 +2084,7 @@ function HistoryPage({ type, uid, onClose, toast, onVoucher }: { type: "deposit"
                           </span>
                         </div>
                       </div>
+                      {o.status === "Rejected" && o.reason ? <RejectReason reason={o.reason} /> : null}
                     </div>
                   );
                 })}
@@ -2861,12 +2859,6 @@ function TransactionsPage({ uid, onClose }: { uid: string; onClose: () => void }
   const [all, setAll] = useState<(LedgerEntry & { balance: number })[]>([]);
   const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
-  }, []);
-
   // every balance change is recorded on the server
   useEffect(() => SW.poll(() => {
     SW.myLedger().then((rows) => {
@@ -2880,46 +2872,37 @@ function TransactionsPage({ uid, onClose }: { uid: string; onClose: () => void }
   const list = all.filter((t) => tab === "All" || (tab === "Income" ? t.amount > 0 : t.amount < 0));
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center bg-black/85">
-      <div className="relative w-full max-w-md h-full flex flex-col text-white" style={{ background: "#080D1F" }}>
-        <div className="h-[52px] flex items-center justify-center flex-shrink-0" style={{ background: "linear-gradient(90deg,#0F1D45,#101B3D)" }}>
-          <button onClick={onClose} className="absolute left-2 w-10 h-10 flex items-center justify-center text-white" aria-label="Back">
-            <ChevronRight className="w-6 h-6 rotate-180" />
+    <SubPage title="Details" onClose={onClose}>
+      <div className="grid grid-cols-3 h-[46px] flex-shrink-0 bg-white border-b" style={{ borderColor: AC.border }}>
+        {(["All", "Income", "Expense"] as const).map((t) => (
+          <button key={t} onClick={() => setTab(t)} className={`relative flex items-center justify-center text-[15px] ${tab === t ? "font-bold" : "font-medium"}`} style={{ color: tab === t ? "#436DF4" : "#04060A" }}>
+            {t}
+            {tab === t && <span className="absolute bottom-[6px] left-1/2 -translate-x-1/2 w-8 h-[2px] rounded-full" style={{ background: "#436DF4" }} />}
           </button>
-          <h2 className="text-[18px] font-bold text-white">Details</h2>
-        </div>
-
-        <div className="grid grid-cols-3 h-[46px] flex-shrink-0" style={{ background: "#0A1024" }}>
-          {(["All", "Income", "Expense"] as const).map((t) => (
-            <button key={t} onClick={() => setTab(t)} className="relative flex items-center justify-center text-[15px]" style={{ color: tab === t ? "#3D7BEA" : "#FFFFFF" }}>
-              {t}
-              {tab === t && <span className="absolute bottom-[6px] left-1/2 -translate-x-1/2 w-8 h-[2px] rounded-full" style={{ background: "#3D7BEA" }} />}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-[1.25fr_1fr_0.9fr] items-center h-[36px] px-4 text-[14px] text-white flex-shrink-0" style={{ background: "#2D3650" }}>
-          <span>Type</span><span>Change</span><span className="text-right">Balance</span>
-        </div>
-
-        <div className="flex-1 overflow-y-auto">
-          {list.map((t) => (
-            <div key={t.id + t.time} className="grid grid-cols-[1.25fr_1fr_0.9fr] items-center px-4 py-[13px] border-b" style={{ borderColor: "#17265A" }}>
-              <div className="min-w-0">
-                <div className="text-[14px] text-white truncate">{TX_LABELS[t.type] || t.type}</div>
-                <div className="text-[12px] text-white/90 mt-0.5 tabular-nums">{t.time}</div>
-              </div>
-              <div className="flex items-center gap-1.5 min-w-0">
-                <TxCoin />
-                <span className="text-[14px] tabular-nums truncate" style={{ color: t.amount >= 0 ? "#1FB57A" : "#F2554F" }}>{fmtChange(t.amount)}</span>
-              </div>
-              <div className="text-right text-[14px] tabular-nums" style={{ color: "#F2B705" }}>{fmtBal(t.balance)}</div>
-            </div>
-          ))}
-          {loaded && <div className="py-5 text-center text-[14px]" style={{ color: "#8A90A2" }}>{list.length ? "no more" : "No data"}</div>}
-        </div>
+        ))}
       </div>
-    </div>
+
+      <div className="grid grid-cols-[1.25fr_1fr_0.9fr] items-center h-[36px] px-4 text-[13px] font-semibold text-[#70798B] flex-shrink-0" style={{ background: "#E3EAF6" }}>
+        <span>Type</span><span>Change</span><span className="text-right">Balance</span>
+      </div>
+
+      <div className="flex-1 overflow-y-auto bg-white">
+        {list.map((t) => (
+          <div key={t.id + t.time} className="grid grid-cols-[1.25fr_1fr_0.9fr] items-center px-4 py-[13px] border-b" style={{ borderColor: "#EDF1F7" }}>
+            <div className="min-w-0">
+              <div className="text-[14px] font-semibold text-[#04060A] truncate">{TX_LABELS[t.type] || t.type}</div>
+              <div className="text-[12px] text-[#70798B] mt-0.5 tabular-nums">{t.time}</div>
+            </div>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <TxCoin />
+              <span className="text-[14px] font-semibold tabular-nums truncate" style={{ color: t.amount >= 0 ? "#17B15E" : "#F2554F" }}>{fmtChange(t.amount)}</span>
+            </div>
+            <div className="text-right text-[14px] font-semibold tabular-nums" style={{ color: "#E08A00" }}>{fmtBal(t.balance)}</div>
+          </div>
+        ))}
+        {loaded && <div className="py-5 text-center text-[13px] text-[#A0A8B8]">{list.length ? "no more" : "No data"}</div>}
+      </div>
+    </SubPage>
   );
 }
 
@@ -4243,7 +4226,9 @@ export function WinzoApp() {
   }, [activeTab, user?.phone]);
 
   useRegisterAppWorker();
-  const triggerToast = (msg: string) => {
+  const [toastTone, setToastTone] = useState<"success" | "info">("success");
+  const triggerToast = (msg: string, tone?: string) => {
+    setToastTone(tone === "info" ? "info" : "success");
     setCopyToast(msg);
     setTimeout(() => setCopyToast(""), 2500);
   };
@@ -4546,7 +4531,7 @@ export function WinzoApp() {
 
       {/* Toast Notification */}
       {copyToast && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-[#17B15E] text-white text-xs font-bold shadow-xl flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full text-white text-xs font-bold shadow-xl flex items-center gap-2 animate-in fade-in slide-in-from-top-2" style={{ background: toastTone === "info" ? "linear-gradient(90deg,#4F8BFF,#2F62E8)" : "#17B15E" }}>
           <CheckCircle2 className="w-4 h-4" />
           <span>{copyToast}</span>
         </div>
