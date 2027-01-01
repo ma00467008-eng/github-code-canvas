@@ -146,16 +146,24 @@ const PIN_GATED = new Set([
   "admin_clear_risk", "admin_decide_deposit_no_pin", "admin_agent_set_rank", "admin_agent_add_salary",
   "admin_agent_wallet", "admin_set_agent_lines", "admin_support_update", "admin_support_delete",
 ]);
-let pinPrompt: ((label: string) => Promise<boolean>) | null = null;
-let pinOkAt = 0;
+/** Users, Agents and Deposits sections use the separate section PIN. Everything else uses the main admin PIN. */
+export type PinLevel = "main" | "section";
+const SECTION_PIN_FNS = new Set([
+  "admin_update_player", "admin_add_wager", "admin_clear_wager", "admin_clear_risk",
+  "admin_decide_deposit_no_pin", "admin_agent_set_rank", "admin_agent_add_salary", "admin_agent_wallet",
+]);
+export const pinLevelFor = (fn: string): PinLevel => (SECTION_PIN_FNS.has(fn) ? "section" : "main");
+let pinPrompt: ((label: string, level: PinLevel) => Promise<boolean>) | null = null;
+const pinOkAt: Record<PinLevel, number> = { main: 0, section: 0 };
+const resetPins = () => { pinOkAt.main = 0; pinOkAt.section = 0; };
 /** The admin panel registers its PIN dialog here. */
-export function setAdminPinPrompt(fn: ((label: string) => Promise<boolean>) | null) { pinPrompt = fn; pinOkAt = 0; }
-/** Asks for the admin PIN unless it was entered in the last few seconds (so one Publish asks once). */
-export async function ensureAdminPin(label = "Save changes"): Promise<boolean> {
-  if (Date.now() - pinOkAt < 20_000) return true;
+export function setAdminPinPrompt(fn: ((label: string, level: PinLevel) => Promise<boolean>) | null) { pinPrompt = fn; resetPins(); }
+/** Asks for the PIN unless it was entered in the last few seconds (so one Publish asks once). */
+export async function ensureAdminPin(label = "Save changes", level: PinLevel = "main"): Promise<boolean> {
+  if (Date.now() - pinOkAt[level] < 20_000) return true;
   if (!pinPrompt) return false;
-  const ok = await pinPrompt(label);
-  if (ok) pinOkAt = Date.now();
+  const ok = await pinPrompt(label, level);
+  if (ok) pinOkAt[level] = Date.now();
   return ok;
 }
 const PIN_LABELS: Record<string, string> = {
@@ -167,11 +175,12 @@ const PIN_LABELS: Record<string, string> = {
 
 export async function rpc<T = Record<string, any>>(fn: string, args: Record<string, unknown>, quiet = false): Promise<RpcResult<T>> {
   if (PIN_GATED.has(fn)) {
-    if (!(await ensureAdminPin(PIN_LABELS[fn]))) return { ok: false, error: "PIN_REQUIRED", message: "Not saved: PIN not entered" } as RpcResult<T>;
+    const level = pinLevelFor(fn);
+    if (!(await ensureAdminPin(PIN_LABELS[fn], level))) return { ok: false, error: "PIN_REQUIRED", message: "Not saved: PIN not entered" } as RpcResult<T>;
     let r = await rpcRaw<T>(fn, args, quiet);
     if (!r.ok && r.error === "PIN_REQUIRED") {
-      pinOkAt = 0;
-      if (!(await ensureAdminPin(PIN_LABELS[fn]))) return r;
+      pinOkAt[level] = 0;
+      if (!(await ensureAdminPin(PIN_LABELS[fn], level))) return r;
       r = await rpcRaw<T>(fn, args, quiet);
     }
     return r;
@@ -347,8 +356,9 @@ export async function adminSession(): Promise<boolean> {
   // an empty PIN is never right; we only want to know the token is a live admin session
   return r.error === "PIN_REQUIRED" || r.error === "PIN_LOCKED" || r.error === "PIN_NOT_SET";
 }
-export const adminLogout = () => { pinOkAt = 0; setAdminToken(""); };
+export const adminLogout = () => { resetPins(); setAdminToken(""); };
 export const adminCheckPin = (pin: string) => rpc("admin_check_pin", { p_token: getAdminToken(), p_pin: pin });
+export const adminCheckSectionPin = (pin: string) => rpc("admin_check_section_pin", { p_token: getAdminToken(), p_pin: pin });
 export async function adminPlayers(): Promise<ServerPlayer[] | null> {
   const r = await rpc("admin_players", { p_token: getAdminToken() });
   return r.ok ? ((r.items as any[]) || []).map(normalize) : null;

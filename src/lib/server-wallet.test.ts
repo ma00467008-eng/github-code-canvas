@@ -6,7 +6,7 @@ vi.mock("@/integrations/supabase/client", () => ({
   supabase: { rpc: mockRpc },
 }));
 
-import { adminAdjustBalance, adminCheckPin, adminDecideDeposit, adminDecideWithdrawal, adminSaveSetting, setAdminPinPrompt, setAdminToken } from "@/lib/server-wallet";
+import { adminAdjustBalance, adminCheckPin, adminDecideDeposit, adminDecideWithdrawal, adminSaveSetting, adminUpdatePlayer, setAdminPinPrompt, setAdminToken } from "@/lib/server-wallet";
 
 describe("admin action PIN boundaries", () => {
   beforeEach(() => {
@@ -31,9 +31,22 @@ describe("admin action PIN boundaries", () => {
 
     await adminDecideDeposit("dep-42", true);
     expect(prompt).toHaveBeenCalledTimes(1);
+    expect(prompt).toHaveBeenLastCalledWith("Deposit decision", "section");
     expect(mockRpc).toHaveBeenNthCalledWith(3, "admin_decide_deposit_no_pin", {
       p_token: "verified-admin-session", p_id: "dep-42", p_approve: true, p_reason: "",
     });
+    setAdminPinPrompt(null);
+  });
+
+  it("uses the main PIN for settings and the section PIN for users", async () => {
+    const prompt = vi.fn().mockResolvedValue(true);
+    setAdminPinPrompt(prompt);
+    await adminSaveSetting("some_key", { a: 1 });
+    expect(prompt).toHaveBeenLastCalledWith("Save settings", "main");
+    await adminUpdatePlayer("03000000000", { suspended: true });
+    expect(prompt).toHaveBeenLastCalledWith("Update user", "section");
+    await adminSaveSetting("other_key", { a: 2 });
+    expect(prompt).toHaveBeenCalledTimes(2);
     setAdminPinPrompt(null);
   });
 

@@ -394,13 +394,13 @@ async function publishAllSettings(keys: string[]): Promise<{ ok: number; failed:
 // The PIN is checked by the server. The last correct PIN is kept in memory only
 // (never saved, never shown) so the server can re-check it on each money action.
 let lastPin = "";
-type PinRequest = { label: string; resolve: (ok: boolean) => void };
+type PinRequest = { label: string; level: SW.PinLevel; resolve: (ok: boolean) => void };
 let openPinDialog: ((req: PinRequest) => void) | null = null;
 /** Ask the admin for the action PIN. Resolves true only when the PIN is correct. */
-function requireActionPin(label: string): Promise<boolean> {
+function requireActionPin(label: string, level: SW.PinLevel = "main"): Promise<boolean> {
   return new Promise((resolve) => {
     if (!openPinDialog) return resolve(false);
-    openPinDialog({ label, resolve });
+    openPinDialog({ label, level, resolve });
   });
 }
 /** Runs `fn` only after the correct PIN is entered. */
@@ -425,7 +425,7 @@ async function deleteAccountsForever(phones: string[]): Promise<string[]> {
   if (!phones.length) return [];
   const what = phones.length === 1 ? `account ${phones[0]}` : `${phones.length} accounts`;
   if (!window.confirm(`Permanently delete ${what}?\n\nBalance, bets, deposits, withdrawals and all statistics will be erased from the database. This cannot be undone.`)) return [];
-  if (!(await requireActionPin(`Delete ${what} permanently`))) return [];
+  if (!(await requireActionPin(`Delete ${what} permanently`, "section"))) return [];
   const r = await SW.rpc("admin_delete_players", { p_token: SW.getAdminToken(), p_pin: lastPin, p_phones: phones });
   if (!r.ok) {
     alert(DELETE_ERRORS[r.error as string] || r.message || "Could not delete");
@@ -466,7 +466,7 @@ function ActionPinHost() {
     }
     if (!pin) return setError("Enter the PIN.");
     setBusy(true);
-    const r = await SW.adminCheckPin(pin);
+    const r = req.level === "section" ? await SW.adminCheckSectionPin(pin) : await SW.adminCheckPin(pin);
     setBusy(false);
     if (r.ok) { lastPin = pin; setTries(0); close(true); return; }
     if (r.error === "PIN_LOCKED" || r.error === "PIN_NOT_SET" || r.error === "NOT_ADMIN" || r.error === "SESSION_EXPIRED" || r.error === "NETWORK" || r.error === "SERVER_NOT_READY") {
@@ -485,10 +485,10 @@ function ActionPinHost() {
     <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-[#11182a] border border-[#263047] rounded-2xl max-w-sm w-full p-5 shadow-2xl">
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-white text-base flex items-center gap-2"><Lock className="w-5 h-5 text-[#21d9cc]" /> Security PIN required</h3>
+          <h3 className="font-bold text-white text-base flex items-center gap-2"><Lock className="w-5 h-5 text-[#21d9cc]" /> {req.level === "section" ? "Section PIN required" : "Security PIN required"}</h3>
           <button onClick={() => close(false)} className="text-[#8290aa] hover:text-white"><X className="w-5 h-5" /></button>
         </div>
-        <p className="mt-1.5 text-xs text-[#8290aa]">Enter your admin PIN to confirm: <span className="text-white font-semibold">{req.label}</span></p>
+        <p className="mt-1.5 text-xs text-[#8290aa]">{req.level === "section" ? "Enter the Users / Agents / Deposits PIN to confirm" : "Enter your admin PIN to confirm"}: <span className="text-white font-semibold">{req.label}</span></p>
         <input
           autoFocus
           type="password"
