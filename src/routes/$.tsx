@@ -4388,12 +4388,12 @@ export function WinzoApp() {
     </div>
   );
 
-  // 3-Column Poster Card Component: picture-led, title over a dark fade, blue RTP pill
+  // 3-Column Poster Card Component: picture on top, name and RTP in a white strip below
   const GameCard = ({ game }: { game: GameItem }) => (
     <div
       onClick={() => setActiveGame(game)}
       className="group relative cursor-pointer rounded-xl overflow-hidden transition-all duration-200 hover:scale-[1.03] active:scale-95 shadow-[0_3px_10px_rgba(67,79,238,0.18)]"
-      style={{ backgroundColor: "#C5D7FB" }}
+      style={{ backgroundColor: "#FFFFFF" }}
     >
       <div className="relative aspect-[3/4] w-full overflow-hidden">
         <img
@@ -4415,12 +4415,6 @@ export function WinzoApp() {
             </span>
           </div>
         )}
-        <div className="absolute inset-x-0 bottom-0 px-1.5 pt-6 pb-1.5 bg-gradient-to-t from-black/85 via-black/50 to-transparent">
-          <div className="text-[11px] font-bold text-white truncate drop-shadow">{game.title}</div>
-          <span className="mt-0.5 inline-flex items-center gap-1 px-1.5 py-[1px] rounded-full text-[8.5px] font-bold text-white" style={{ background: THEME.gradient }}>
-            RTP <span className="font-mono">{game.rtp}</span>
-          </span>
-        </div>
         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
           <div
             className="w-8 h-8 rounded-full flex items-center justify-center text-[#FFFFFF] shadow-lg"
@@ -4428,6 +4422,12 @@ export function WinzoApp() {
           >
             <Play className="w-4 h-4 fill-current ml-0.5" />
           </div>
+        </div>
+      </div>
+      <div className="px-1.5 pt-1 pb-1.5 bg-white">
+        <div className="text-[11px] font-semibold text-[#1E2637] truncate leading-tight">{game.title}</div>
+        <div className="mt-0.5 text-[9.5px] leading-tight text-[#768096] truncate">
+          RTP <span className="font-semibold text-[#17A34A]">{game.rtp}</span>
         </div>
       </div>
     </div>
