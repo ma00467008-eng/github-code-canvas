@@ -4226,9 +4226,8 @@ export function WinzoApp() {
   }, [activeTab, user?.phone]);
 
   useRegisterAppWorker();
-  const [toastTone, setToastTone] = useState<"success" | "info">("success");
-  const triggerToast = (msg: string, tone?: string) => {
-    setToastTone(tone === "info" ? "info" : "success");
+  // every notification uses the same blue style; tone is accepted for older callers
+  const triggerToast = (msg: string, _tone?: string) => {
     setCopyToast(msg);
     setTimeout(() => setCopyToast(""), 2500);
   };
@@ -4531,7 +4530,7 @@ export function WinzoApp() {
 
       {/* Toast Notification */}
       {copyToast && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full text-white text-xs font-bold shadow-xl flex items-center gap-2 animate-in fade-in slide-in-from-top-2" style={{ background: toastTone === "info" ? "linear-gradient(90deg,#4F8BFF,#2F62E8)" : "#17B15E" }}>
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full text-white text-xs font-bold shadow-xl flex items-center gap-2 animate-in fade-in slide-in-from-top-2" style={{ background: "linear-gradient(90deg,#4F8BFF,#2F62E8)" }}>
           <CheckCircle2 className="w-4 h-4" />
           <span>{copyToast}</span>
         </div>
