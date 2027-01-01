@@ -4648,8 +4648,8 @@ export function WinzoApp() {
               </button>
             </section>
 
-            {/* 3D Category Bar (pakvip21 exact) */}
-            <section className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+            {/* Round category badges (92glory style) */}
+            <section className="flex items-start gap-1 overflow-x-auto no-scrollbar pt-1 pb-2 -mx-1 px-1">
               {CATEGORIES.map((cat) => {
                 const isSelected = selectedCategory === cat.id;
                 return (
@@ -4660,24 +4660,34 @@ export function WinzoApp() {
                       const el = document.getElementById(`sec-${cat.id}`);
                       if (el) el.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="flex-shrink-0 flex flex-col items-center justify-center p-0.5 transition min-w-[62px] active:scale-95"
+                    className="flex-shrink-0 w-[76px] flex flex-col items-center transition active:scale-95"
                   >
                     <div
-                      className="w-12 h-12 rounded-full flex items-center justify-center overflow-hidden mb-1 transition"
-                      style={isSelected
-                        ? { background: "linear-gradient(180deg, #4183F8 0%, #434FEE 100%)", boxShadow: "0 4px 10px rgba(67,79,238,0.4)" }
-                        : { background: "linear-gradient(180deg, #DCE8FD 0%, #C5D7FB 100%)" }}
+                      className="w-[56px] h-[56px] rounded-full p-[2px] transition"
+                      style={{
+                        background: isSelected
+                          ? "linear-gradient(180deg, #8FB2FF 0%, #436DF4 100%)"
+                          : "linear-gradient(180deg, #E4ECFF 0%, #A9BFF5 100%)",
+                        boxShadow: isSelected
+                          ? "0 3px 8px rgba(67,109,244,0.35)"
+                          : "0 2px 5px rgba(67,109,244,0.15)",
+                      }}
                     >
-                      <img
-                        src={cat.img}
-                        alt={cat.label}
-                        className="w-10 h-10 object-contain drop-shadow"
-                        loading="lazy"
-                      />
+                      <div
+                        className="w-full h-full rounded-full overflow-hidden flex items-center justify-center border-2 border-white"
+                        style={{ background: "radial-gradient(circle at 50% 35%, #B9CCFF 0%, #7C96F0 60%, #5A6FE0 100%)" }}
+                      >
+                        <img
+                          src={cat.img}
+                          alt={cat.label}
+                          className="w-full h-full object-cover scale-110"
+                          loading="lazy"
+                        />
+                      </div>
                     </div>
                     <span
-                      className={`text-[10px] font-bold truncate max-w-[64px] ${
-                        isSelected ? "text-[#436DF4]" : "text-[#4A5878]"
+                      className={`mt-1 text-[13px] leading-tight whitespace-nowrap ${
+                        isSelected ? "text-[#436DF4] font-medium" : "text-[#1E2637]"
                       }`}
                     >
                       {cat.label}
