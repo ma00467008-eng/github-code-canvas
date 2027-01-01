@@ -91,9 +91,10 @@ export function PaymentMaintenanceSettings() {
     setM(next);
     setSaving(true);
     setNote("");
-    const { error } = await (supabase as any).rpc("update_site_setting", { p_key: PAYMENT_MAINT_KEY, p_value: next, p_pin: "19102010" });
+    const { adminSaveSetting } = await import("@/lib/server-wallet");
+    const r = await adminSaveSetting(PAYMENT_MAINT_KEY, next);
     setSaving(false);
-    if (error) { setM(prev); setNote("Not saved: " + error.message); return; }
+    if (!r.ok) { setM(prev); setNote("Not saved: " + (r.message || r.error)); return; }
     localStorage.setItem(PAYMENT_MAINT_KEY, JSON.stringify(next));
     window.dispatchEvent(new Event("winzo-payment-maint"));
     setNote(on ? "Maintenance is ON. Players see it within 15 seconds." : "Maintenance is OFF.");

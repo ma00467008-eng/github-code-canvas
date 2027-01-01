@@ -177,7 +177,7 @@ export async function writeNote(uid: string, note: MemberNote, token = ""): Prom
   if (!error) return all;
   // 3) The same save the other admin settings use.
   try {
-    const r = await pub().rpc("update_site_setting", { p_key: KEY, p_value: all, p_pin: "19102010" });
+    const r = await pub().rpc("admin_update_site_setting", { p_token: token, p_key: KEY, p_value: all });
     if (!r.error) return all;
   } catch {}
   console.error("[admin-notes] save failed:", error?.message || error);

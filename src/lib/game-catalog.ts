@@ -380,7 +380,6 @@ export function writeGameOverrides(next: Record<string, GameOverride>) {
 // The admin Games section saves straight to public.site_settings, so maintenance,
 // hide, name and photo changes reach every player without pressing Publish.
 const PUBLISHED_SNAPSHOT_KEY = "winzo_admin_published_snapshot";
-const ADMIN_PIN = "19102010";
 
 /** Reads the live game settings from the server and updates this device. Returns them, or null when offline. */
 export async function fetchGameOverrides(): Promise<Record<string, GameOverride> | null> {
@@ -401,9 +400,9 @@ export async function fetchGameOverrides(): Promise<Record<string, GameOverride>
 export async function saveGameOverridesLive(next: Record<string, GameOverride>): Promise<string | null> {
   writeGameOverrides(next);
   try {
-    const { supabase } = await import("@/integrations/supabase/client");
-    const { error } = await (supabase as any).rpc("update_site_setting", { p_key: GAMES_CONFIG_KEY, p_value: next, p_pin: ADMIN_PIN });
-    if (error) return error.message || "Could not save to the server";
+    const { adminSaveSetting } = await import("@/lib/server-wallet");
+    const r = await adminSaveSetting(GAMES_CONFIG_KEY, next);
+    if (!r.ok) return r.message || r.error || "Could not save to the server";
     // mark as published so the admin Publish button doesn't ask for it again
     try {
       const snap = JSON.parse(localStorage.getItem(PUBLISHED_SNAPSHOT_KEY) || "{}") || {};

@@ -137,7 +137,49 @@ function normalize(p: any): ServerPlayer {
   };
 }
 
+// ---------------------------------------------------------------- //
+// Admin PIN lock: every admin change (except withdrawals) needs the  //
+// PIN. The server also checks it, so the lock cannot be skipped.     //
+// ---------------------------------------------------------------- //
+const PIN_GATED = new Set([
+  "admin_update_site_setting", "admin_update_player", "admin_add_wager", "admin_clear_wager",
+  "admin_clear_risk", "admin_decide_deposit_no_pin", "admin_agent_set_rank", "admin_agent_add_salary",
+  "admin_agent_wallet", "admin_set_agent_lines", "admin_support_update", "admin_support_delete",
+]);
+let pinPrompt: ((label: string) => Promise<boolean>) | null = null;
+let pinOkAt = 0;
+/** The admin panel registers its PIN dialog here. */
+export function setAdminPinPrompt(fn: ((label: string) => Promise<boolean>) | null) { pinPrompt = fn; pinOkAt = 0; }
+/** Asks for the admin PIN unless it was entered in the last few seconds (so one Publish asks once). */
+export async function ensureAdminPin(label = "Save changes"): Promise<boolean> {
+  if (Date.now() - pinOkAt < 20_000) return true;
+  if (!pinPrompt) return false;
+  const ok = await pinPrompt(label);
+  if (ok) pinOkAt = Date.now();
+  return ok;
+}
+const PIN_LABELS: Record<string, string> = {
+  admin_update_site_setting: "Save settings", admin_update_player: "Update user", admin_add_wager: "Change wager",
+  admin_clear_wager: "Change wager", admin_clear_risk: "Clear risk flag", admin_decide_deposit_no_pin: "Deposit decision",
+  admin_agent_set_rank: "Change agent rank", admin_agent_add_salary: "Agent reward", admin_agent_wallet: "Agent wallet",
+  admin_set_agent_lines: "Support lines", admin_support_update: "Update ticket", admin_support_delete: "Delete ticket",
+};
+
 export async function rpc<T = Record<string, any>>(fn: string, args: Record<string, unknown>, quiet = false): Promise<RpcResult<T>> {
+  if (PIN_GATED.has(fn)) {
+    if (!(await ensureAdminPin(PIN_LABELS[fn]))) return { ok: false, error: "PIN_REQUIRED", message: "Not saved: PIN not entered" } as RpcResult<T>;
+    let r = await rpcRaw<T>(fn, args, quiet);
+    if (!r.ok && r.error === "PIN_REQUIRED") {
+      pinOkAt = 0;
+      if (!(await ensureAdminPin(PIN_LABELS[fn]))) return r;
+      r = await rpcRaw<T>(fn, args, quiet);
+    }
+    return r;
+  }
+  return rpcRaw<T>(fn, args, quiet);
+}
+
+async function rpcRaw<T = Record<string, any>>(fn: string, args: Record<string, unknown>, quiet = false): Promise<RpcResult<T>> {
   try {
     const { data, error } = await (supabase as any).rpc(fn, args);
     if (error) {
@@ -305,7 +347,7 @@ export async function adminSession(): Promise<boolean> {
   // an empty PIN is never right; we only want to know the token is a live admin session
   return r.error === "PIN_REQUIRED" || r.error === "PIN_LOCKED" || r.error === "PIN_NOT_SET";
 }
-export const adminLogout = () => setAdminToken("");
+export const adminLogout = () => { pinOkAt = 0; setAdminToken(""); };
 export const adminCheckPin = (pin: string) => rpc("admin_check_pin", { p_token: getAdminToken(), p_pin: pin });
 export async function adminPlayers(): Promise<ServerPlayer[] | null> {
   const r = await rpc("admin_players", { p_token: getAdminToken() });
@@ -555,3 +597,7 @@ export async function myVip(): Promise<VipInfo | string> {
 }
 export const vipClaim = (kind: "levelup" | "monthly" | "rebate", level = 0) =>
   rpc("player_vip_claim", { p_token: getToken(), p_kind: kind, p_level: level });
+
+/** Admin: saves one site setting for every player. Needs the admin PIN. */
+export const adminSaveSetting = (key: string, value: unknown) =>
+  rpc("admin_update_site_setting", { p_token: getAdminToken(), p_key: key, p_value: value });

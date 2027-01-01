@@ -373,13 +373,14 @@ const syncToCloud = (_key: string, _value: any) => {
 async function publishAllSettings(keys: string[]): Promise<{ ok: number; failed: string[] }> {
   let ok = 0;
   const failed: string[] = [];
+  if (!(await SW.ensureAdminPin("Publish changes"))) return { ok: 0, failed: ["Not published: PIN not entered"] };
   for (const key of keys) {
     const raw = localStorage.getItem(key);
     if (raw == null) continue;
     let value: any;
     try { value = JSON.parse(raw); } catch { continue; }
-    const { error } = await (supabase as any).rpc("update_site_setting", { p_key: key, p_value: value, p_pin: "19102010" });
-    if (error) failed.push(`${key}: ${error.message}`);
+    const r = await SW.adminSaveSetting(key, value);
+    if (!r.ok) failed.push(`${key}: ${r.message || r.error}`);
     else ok++;
   }
   return { ok, failed };
@@ -451,7 +452,8 @@ function ActionPinHost() {
 
   useEffect(() => {
     openPinDialog = (r) => { setReq(r); setPin(""); setError(""); };
-    return () => { openPinDialog = null; };
+    SW.setAdminPinPrompt(requireActionPin);
+    return () => { openPinDialog = null; SW.setAdminPinPrompt(null); };
   }, []);
 
   if (!req) return null;
