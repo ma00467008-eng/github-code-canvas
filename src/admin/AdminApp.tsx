@@ -175,7 +175,7 @@ interface UserAccount {
 interface GameItem {
   id: string;
   name: string;
-  category: "Slots" | "Live Casino" | "Lottery" | "Fishing" | "Sports" | "PVC";
+  category: "Slots" | "Lottery" | "Fishing" | "Sports" | "PVC";
   provider: string;
   icon: string;
   winRate: number;
@@ -263,8 +263,6 @@ const DEFAULT_GAMES: GameItem[] = [
   { id: "g3", name: "Super Ace", category: "Slots", provider: "JILI", icon: "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=300&auto=format&fit=crop&q=80", winRate: 96.5, isMaintenance: false, isHidden: false },
   { id: "g4", name: "Fortune Gems", category: "Slots", provider: "JILI", icon: "https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=300&auto=format&fit=crop&q=80", winRate: 95.8, isMaintenance: false, isHidden: false },
   { id: "g5", name: "Mega Ace", category: "Slots", provider: "JILI", icon: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&auto=format&fit=crop&q=80", winRate: 96.2, isMaintenance: false, isHidden: false },
-  { id: "g6", name: "Lightning Roulette", category: "Live Casino", provider: "Evolution", icon: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&auto=format&fit=crop&q=80", winRate: 97.3, isMaintenance: false, isHidden: false },
-  { id: "g7", name: "Dragon Tiger", category: "Live Casino", provider: "Sexy Baccarat", icon: "https://images.unsplash.com/photo-1541278107931-e006523892df?w=300&auto=format&fit=crop&q=80", winRate: 96.0, isMaintenance: false, isHidden: false },
   { id: "g8", name: "Fishing War", category: "Fishing", provider: "SpadeGaming", icon: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=300&auto=format&fit=crop&q=80", winRate: 95.5, isMaintenance: false, isHidden: false },
   { id: "g9", name: "Cricket Live 2026", category: "Sports", provider: "SABA Sports", icon: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=300&auto=format&fit=crop&q=80", winRate: 94.8, isMaintenance: false, isHidden: false },
   { id: "g10", name: "Teen Patti Pro", category: "PVC", provider: "Kingmaker", icon: "https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=300&auto=format&fit=crop&q=80", winRate: 96.8, isMaintenance: false, isHidden: false },
