@@ -1912,7 +1912,9 @@ function AgentManageModal({ agent, day, onClose, onChanged, rankOf }: { agent: A
     }[action];
     if (!window.confirm(`${label} for UID ${agent.uid}?`)) return;
     setBusy(true);
-    const r: any = await SW.rpc("admin_agent_wallet", { p_token: SW.getAdminToken(), p_phone: agent.phone, p_action: action, p_amount: amt, p_note: advNote.trim() });
+    // Adding advance doesn't ask for the PIN. Release, remove and deduct still do.
+    const call = action === "advance_add" ? SW.rpcNoPin : SW.rpc;
+    const r: any = await call("admin_agent_wallet", { p_token: SW.getAdminToken(), p_phone: agent.phone, p_action: action, p_amount: amt, p_note: advNote.trim() });
     setBusy(false);
     if (!r.ok) return setMsg({ ok: false, text: agentErr(r) });
     setMsg({ ok: true, text: `Done. Advance ${agentRs(Number(r.advance_balance) || 0)} · Agent reward ${agentRs(Number(r.salary_balance) || 0)}` });
