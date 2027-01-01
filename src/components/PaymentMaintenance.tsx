@@ -29,38 +29,63 @@ export function readPaymentMaint(): PaymentMaint {
   }
 }
 
-/** Reads the latest switch from the server and caches it. */
-export async function fetchPaymentMaint(): Promise<PaymentMaint> {
+// Public copy of the switch, kept inside the public games settings row so every
+// device can read it even when the private setting or the server check is unavailable.
+export const PAYMENT_MAINT_MIRROR = "__payment_maintenance__";
+
+function cache(v: PaymentMaint) {
+  const before = localStorage.getItem(PAYMENT_MAINT_KEY);
+  const after = JSON.stringify(v);
+  localStorage.setItem(PAYMENT_MAINT_KEY, after);
+  if (before !== after) window.dispatchEvent(new Event("winzo-payment-maint"));
+}
+
+/** Reads the public copy. Returns undefined when it can't be read or was never saved. */
+async function readMirror(): Promise<PaymentMaint | undefined> {
   try {
-    // players can't read this setting directly (it is private), so ask the server
+    const { data, error } = await (supabase as any).from("site_settings").select("value").eq("key", "winzo_admin_games_config").maybeSingle();
+    if (error) return undefined;
+    const m = data?.value?.[PAYMENT_MAINT_MIRROR];
+    if (!m || typeof m !== "object") return undefined;
+    return norm(m);
+  } catch {
+    return undefined;
+  }
+}
+
+/** Reads the latest switch and caches it. Public copy first, then the server check. */
+export async function fetchPaymentMaint(): Promise<PaymentMaint> {
+  const mirror = await readMirror();
+  if (mirror) { cache(mirror); return mirror; }
+  try {
+    // players can't read the private setting directly, so ask the server
     const r = await getPaymentMaintLive();
-    if (r.ok) {
-      const v = norm(r);
-      localStorage.setItem(PAYMENT_MAINT_KEY, JSON.stringify(v));
-      window.dispatchEvent(new Event("winzo-payment-maint"));
-      return v;
-    }
+    if (r.ok) { const v = norm(r); cache(v); return v; }
   } catch {}
   return readPaymentMaint();
 }
 
-/** Current maintenance state. Checks the server on start, every 15 s, when the tab is shown again, and each time `recheck` changes (e.g. when a page opens). */
+/** Current maintenance state. Checks on start, every 15 s, when the tab is shown again, and each time `recheck` changes (e.g. when a page opens). */
 export function usePaymentMaint(recheck?: unknown): PaymentMaint {
   const [m, setM] = useState<PaymentMaint>(DEFAULT);
   useEffect(() => {
     const sync = () => setM(readPaymentMaint());
     sync();
-    const t = setInterval(fetchPaymentMaint, 15000);
-    const onShow = () => { if (document.visibilityState === "visible") fetchPaymentMaint(); };
+    const check = () => { fetchPaymentMaint().then(setM); };
+    const t = setInterval(check, 15000);
+    const onShow = () => { if (document.visibilityState === "visible") check(); };
+    const onStorage = (e: StorageEvent) => { if (!e.key || e.key === PAYMENT_MAINT_KEY) sync(); };
     window.addEventListener("winzo-payment-maint", sync);
+    window.addEventListener("storage", onStorage);
     document.addEventListener("visibilitychange", onShow);
     return () => {
       clearInterval(t);
       window.removeEventListener("winzo-payment-maint", sync);
+      window.removeEventListener("storage", onStorage);
       document.removeEventListener("visibilitychange", onShow);
     };
   }, []);
-  useEffect(() => { fetchPaymentMaint(); }, [recheck]);
+  useEffect(() => { fetchPaymentMaint().then(setM); }, [recheck]);
   return m;
 }
 
@@ -92,12 +117,17 @@ export function PaymentMaintenanceSettings() {
     setSaving(true);
     setNote("");
     const { adminSaveSetting } = await import("@/lib/server-wallet");
+    // 1) private setting (the database uses it to block deposits / withdrawals)
     const r = await adminSaveSetting(PAYMENT_MAINT_KEY, next);
+    if (!r.ok) { setSaving(false); setM(prev); setNote("Not saved: " + (r.message || r.error)); return; }
+    // 2) public copy every player's device reads
+    const { data } = await (supabase as any).from("site_settings").select("value").eq("key", "winzo_admin_games_config").maybeSingle();
+    const games = data?.value && typeof data.value === "object" && !Array.isArray(data.value) ? data.value : {};
+    const r2 = await adminSaveSetting("winzo_admin_games_config", { ...games, [PAYMENT_MAINT_MIRROR]: { enabled: on } });
     setSaving(false);
-    if (!r.ok) { setM(prev); setNote("Not saved: " + (r.message || r.error)); return; }
-    localStorage.setItem(PAYMENT_MAINT_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event("winzo-payment-maint"));
-    setNote(on ? "Maintenance is ON. Players see it within 15 seconds." : "Maintenance is OFF.");
+    cache(next);
+    if (!r2.ok) { setNote("Saved, but players may not see it yet: " + (r2.message || r2.error)); return; }
+    setNote(on ? "Maintenance is ON. Players see it within 15 seconds." : "Maintenance is OFF. Players see it within 15 seconds.");
   };
 
   return (

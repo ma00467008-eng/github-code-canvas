@@ -400,6 +400,15 @@ export async function fetchGameOverrides(): Promise<Record<string, GameOverride>
 export async function saveGameOverridesLive(next: Record<string, GameOverride>): Promise<string | null> {
   writeGameOverrides(next);
   try {
+    // keep system entries (like the deposit / withdraw maintenance copy) stored in the same row
+    try {
+      const { supabase } = await import("@/integrations/supabase/client");
+      const { data } = await (supabase as any).from("site_settings").select("value").eq("key", GAMES_CONFIG_KEY).maybeSingle();
+      const live = data?.value && typeof data.value === "object" && !Array.isArray(data.value) ? data.value : {};
+      const merged: Record<string, any> = { ...next };
+      Object.keys(live).forEach((k) => { if (k.startsWith("__")) merged[k] = live[k]; });
+      next = merged;
+    } catch {}
     const { adminSaveSetting } = await import("@/lib/server-wallet");
     const r = await adminSaveSetting(GAMES_CONFIG_KEY, next);
     if (!r.ok) return r.message || r.error || "Could not save to the server";
