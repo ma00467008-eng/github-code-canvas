@@ -28,6 +28,7 @@ import AccountMain from "@/components/AccountMain";
 import { PvPage, PvNav, PvBalance, PvIcon, PvEmpty, PvSmartPick, WalletMain, EarnMain, Arrow as PvArrow } from "@/components/PakvipWallet";
 import { PV_IMG } from "@/components/pakvip-assets";
 import { PV_AVATARS, CAPTCHA_SCENES } from "@/components/siteImages";
+import HomeLeaderboard from "@/components/HomeLeaderboard";
 import type { ServerPlayer } from "@/lib/server-wallet";
 import {
   Volume2,
@@ -4775,118 +4776,8 @@ export function WinzoApp() {
               </div>
             </section>
 
-            {/* Section 9: Winning Information (pakvip21 winner.vue) */}
-            <section
-              className="rounded-2xl p-3 space-y-2 shadow-[0_4px_14px_rgba(67,79,238,0.25)]"
-              style={{ background: "linear-gradient(180deg, #4183F8 0%, #434FEE 100%)" }}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-[#17B15E] animate-ping" />
-                  <h3 className="text-xs font-black uppercase tracking-wider text-white">
-                    Winning information
-                  </h3>
-                </div>
-                <span className="text-[10px] text-white/90 font-mono font-bold">● Live Broadcast</span>
-              </div>
-              <div className="space-y-1.5">
-                {LIVE_WINNERS.map((w, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center justify-between p-2 rounded-xl text-xs border transition"
-                    style={{ backgroundColor: "#EBF2FB", borderColor: "#C5D7FB" }}
-                  >
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black text-white border border-white/50 " style={{ background: idx === 0 ? "linear-gradient(180deg,#FFD54A,#F2A81D)" : idx === 1 ? "linear-gradient(180deg,#D9DEE8,#9AA3B5)" : idx === 2 ? "linear-gradient(180deg,#F3B07A,#C9733A)" : "linear-gradient(180deg,#4183F8,#434FEE)" }}>
-                        {idx + 1}
-                      </div>
-                      <div>
-                        <div className="font-mono text-[11px] text-[#04060A] font-semibold">{w.user}</div>
-                        <div className="text-[9px] text-[#70798B]">{w.game} • {w.time}</div>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-bold text-[#436DF4] font-mono">{w.amount}</div>
-                      <span className="text-[8px] font-semibold text-[#0F8A4C]">Paid to JazzCash/EP</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Section 10: Today's Earnings Chart (pakvip21 DailyProfitRank) */}
-            <section
-              className="rounded-2xl p-3.5 border space-y-3"
-              style={{ background: "linear-gradient(180deg, #DCE8FD 0%, #EBF2FB 60%)", borderColor: "#C5D7FB" }}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <Trophy className="w-4 h-4 text-[#436DF4]" />
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#04060A]">
-                    Today's Earnings Ranking
-                  </h3>
-                </div>
-                <span className="text-[10px] text-[#436DF4] font-mono font-bold">Daily Profit</span>
-              </div>
-
-              {/* 3D Authentic Top 3 Podium */}
-              <div className="grid grid-cols-3 gap-2 text-center pt-3 items-end">
-                {/* Rank 2 (Left, Silver) */}
-                <div className="p-2.5 rounded-xl border flex flex-col justify-end" style={{ background: "linear-gradient(180deg,#F1F4F9,#D9DEE8)", borderColor: "#C3CAD8" }}>
-                  <div className="relative mx-auto mb-1">
-                    <div className="w-9 h-9 rounded-full border-2 border-white text-white flex items-center justify-center font-black text-sm" style={{ background: "linear-gradient(180deg,#C9D0DC,#8E98AB)" }}>
-                      2
-                    </div>
-                  </div>
-                  <span className="text-[10px] text-[#04060A] font-bold truncate">92321***410</span>
-                  <span className="text-[9px] text-[#70798B]">Silver VIP</span>
-                  <span className="text-xs font-black text-[#436DF4] font-mono mt-1">Rs 1,740,200</span>
-                </div>
-
-                {/* Rank 1 (Center, Elevated, Gold) */}
-                <div className="p-3.5 rounded-xl border-2 border-[#F2B33D] flex flex-col justify-end shadow-[0_0_20px_rgba(242,179,61,0.4)] relative -top-2" style={{ background: "linear-gradient(180deg,#FFF6D8,#FFE08A)" }}>
-                  <Crown className="w-5 h-5 text-[#E39A12] mx-auto mb-0.5 animate-bounce" />
-                  <div className="relative mx-auto mb-1">
-                    <div className="w-10 h-10 rounded-full text-[#FFFFFF] flex items-center justify-center font-black text-base shadow-lg" style={{ background: "linear-gradient(180deg,#FFD54A,#F2A81D)" }}>
-                      1
-                    </div>
-                  </div>
-                  <span className="text-[11px] text-[#04060A] font-black truncate">92300***892</span>
-                  <span className="text-[9px] text-[#B86E00] font-bold">Crown Champion</span>
-                  <span className="text-sm font-black text-[#436DF4] font-mono mt-1">Rs 2,890,500</span>
-                </div>
-
-                {/* Rank 3 (Right, Bronze) */}
-                <div className="p-2.5 rounded-xl border flex flex-col justify-end" style={{ background: "linear-gradient(180deg,#FCEBDD,#F3C9A6)", borderColor: "#E6B48C" }}>
-                  <div className="relative mx-auto mb-1">
-                    <div className="w-9 h-9 rounded-full border-2 border-white text-white flex items-center justify-center font-black text-sm" style={{ background: "linear-gradient(180deg,#F3B07A,#C9733A)" }}>
-                      3
-                    </div>
-                  </div>
-                  <span className="text-[10px] text-[#04060A] font-bold truncate">92345***653</span>
-                  <span className="text-[9px] text-[#70798B]">Bronze VIP</span>
-                  <span className="text-xs font-black text-[#436DF4] font-mono mt-1">Rs 960,000</span>
-                </div>
-              </div>
-
-              {/* Ranks 4 to 7 Leaderboard List */}
-              <div className="space-y-1 pt-1 border-t border-[#C5D7FB]">
-                {[
-                  { rank: 4, user: "92314***901", profit: "Rs 680,400" },
-                  { rank: 5, user: "92333***219", profit: "Rs 520,000" },
-                  { rank: 6, user: "92308***544", profit: "Rs 445,100" },
-                  { rank: 7, user: "92318***872", profit: "Rs 389,000" },
-                ].map((item) => (
-                  <div key={item.rank} className="flex items-center justify-between p-2 rounded-lg bg-white/80 text-xs">
-                    <div className="flex items-center gap-2">
-                      <span className="w-4 text-center font-mono font-bold text-[#70798B]">{item.rank}</span>
-                      <span className="text-[#04060A] font-mono text-[11px]">{item.user}</span>
-                    </div>
-                    <span className="font-mono font-bold text-[#436DF4] text-xs">{item.profit}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
+            {/* Section 9 + 10: Earnings ranking (fixed top 5) + live recent winners */}
+            <HomeLeaderboard />
 
             {/* Section 11: PAKVIP Platform Info & Basic Tools */}
             <section
