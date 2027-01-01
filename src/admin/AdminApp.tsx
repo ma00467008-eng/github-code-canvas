@@ -251,7 +251,7 @@ interface GiftCode {
 
 const DEFAULT_GAMES: GameItem[] = [
   { id: "g1", name: "Aviator Crash", category: "Lottery", provider: "Spribe", icon: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300&auto=format&fit=crop&q=80", winRate: 97.0, isMaintenance: false, isHidden: false },
-  { id: "g2", name: "Win Go 1Min", category: "Lottery", provider: "NOVA PLAY Original", icon: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&auto=format&fit=crop&q=80", winRate: 98.2, isMaintenance: false, isHidden: false },
+  { id: "g2", name: "Win Go 1Min", category: "Lottery", provider: "NOVAPLAY Original", icon: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&auto=format&fit=crop&q=80", winRate: 98.2, isMaintenance: false, isHidden: false },
   { id: "g3", name: "Super Ace", category: "Slots", provider: "JILI", icon: "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=300&auto=format&fit=crop&q=80", winRate: 96.5, isMaintenance: false, isHidden: false },
   { id: "g4", name: "Fortune Gems", category: "Slots", provider: "JILI", icon: "https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=300&auto=format&fit=crop&q=80", winRate: 95.8, isMaintenance: false, isHidden: false },
   { id: "g5", name: "Mega Ace", category: "Slots", provider: "JILI", icon: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&auto=format&fit=crop&q=80", winRate: 96.2, isMaintenance: false, isHidden: false },
@@ -836,7 +836,7 @@ export default function AdminApp() {
         <div className="admin-brand">
           <div className="brand-icon">WP</div>
           <div>
-            <h2>NOVA PLAY</h2>
+            <h2>NOVAPLAY</h2>
             <span>OPERATOR CONSOLE</span>
           </div>
         </div>

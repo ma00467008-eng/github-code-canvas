@@ -25,6 +25,31 @@
   text-transform: uppercase;
 }
 
+/* Home header name, styled after the NOVAPLAY logo lettering. */
+@utility nova-logo-text {
+  font-family: "Orbitron", "NOVA Wordmark", "Arial", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+}
+@utility nova-logo-nova {
+  letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #8f7dff 0%, #5a3df0 45%, #2f63f5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 2px rgba(67, 79, 238, 0.3));
+}
+@utility nova-logo-play {
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  background: linear-gradient(90deg, #a13df5 0%, #6a45f2 50%, #2f7bf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*

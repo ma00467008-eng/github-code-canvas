@@ -219,14 +219,14 @@ const PROMO_BANNERS: {
 export const Route = createFileRoute("/$")({
   head: () => ({
     meta: [
-      { title: "NOVA PLAY - Pakistan's #1 Online Casino & Gaming Platform" },
+      { title: "NOVAPLAY - Pakistan's #1 Online Casino & Gaming Platform" },
       {
         name: "description",
-        content: "Official NOVA PLAY: Pakistan's #1 Online Casino, Live Win Go, Lottery, Aviator, JILI Slots, JazzCash & EasyPaisa 24/7 Fast Payouts.",
+        content: "Official NOVAPLAY: Pakistan's #1 Online Casino, Live Win Go, Lottery, Aviator, JILI Slots, JazzCash & EasyPaisa 24/7 Fast Payouts.",
       },
       {
         property: "og:title",
-        content: "NOVA PLAY - Pakistan's #1 Online Casino & Gaming Platform",
+        content: "NOVAPLAY - Pakistan's #1 Online Casino & Gaming Platform",
       },
       {
         property: "og:description",
@@ -1882,7 +1882,7 @@ function PageLoader() {
         <div className="relative w-20 h-20">
           <div className="absolute inset-0 rounded-full" style={{ background: "conic-gradient(from 0deg, #436DF4, #4183F8, #FFDE30, transparent 75%)", animation: "wzSpin 0.9s linear infinite" }} />
           <div className="absolute inset-[4px] rounded-full bg-[#EBF2FB] flex items-center justify-center">
-            <img src="/logo-92flash.png" alt="NOVA PLAY" className="w-14 h-14 object-contain" />
+            <img src="/logo-92flash.png" alt="NOVAPLAY" className="w-14 h-14 object-contain" />
           </div>
         </div>
         <div className="mt-4 flex items-center gap-1 text-[13px] font-black text-[#04060A] tracking-wide">
@@ -2504,7 +2504,7 @@ function AuthScreen({ onAuth, onBack, onMode, initialMode = "login" }: { onAuth:
             )}
             <div className="flex items-center gap-1.5">
               <img src="/logo-92flash.png" alt="" className="h-[34px] w-[34px] object-contain drop-shadow-[0_2px_3px_rgba(10,20,80,0.55)]" />
-              <span className="nova-wordmark text-[21px]" style={{ color: "#fff6dc", textShadow: "0 1px 0 #4183F8, 0 2px 4px rgba(90,50,10,.45)" }}>NOVA PLAY</span>
+              <span className="nova-wordmark text-[21px]" style={{ color: "#fff6dc", textShadow: "0 1px 0 #4183F8, 0 2px 4px rgba(90,50,10,.45)" }}>NOVAPLAY</span>
             </div>
           </div>
           <div className="px-[21px] pt-[18px] pb-[40px]">
@@ -2687,7 +2687,7 @@ function settleBet(id: string, won: boolean, win: number) {
 }
 function ensureSeeded() {
   if (readList<UserMsg>("winzo_msgs").length === 0) {
-    writeList<UserMsg>("winzo_msgs", [{ id: genId("M"), title: "Welcome to NOVA PLAY", content: "Your account is ready. Make your first deposit to get an exclusive first recharge bonus, and check My Top-up Coupons for extra rewards.", time: nowStamp(), read: false }]);
+    writeList<UserMsg>("winzo_msgs", [{ id: genId("M"), title: "Welcome to NOVAPLAY", content: "Your account is ready. Make your first deposit to get an exclusive first recharge bonus, and check My Top-up Coupons for extra rewards.", time: nowStamp(), read: false }]);
   }
   // no top-up coupons for now: start every account empty and clear any old demo coupons once
   if (!localStorage.getItem(`winzo_coupons_cleared_${curPhone()}`)) {
@@ -3005,17 +3005,17 @@ function GameStatsPage({ onClose }: { onClose: () => void }) {
 const SITE_INFO: { title: string; content: string; time: string }[] = [
   { title: "Fast JazzCash & Easypaisa payments", content: "JazzCash and Easypaisa deposit and withdrawal channels are running 24/7 with 0% fee.", time: "2026-12-01 10:00:00" },
   { title: "First recharge bonus", content: "Get an exclusive bonus on your first deposit.", time: "2026-11-28 12:00:00" },
-  { title: "Beware of fraud", content: "NOVA PLAY staff will never ask for your password or OTP. Only use the official deposit page for payments.", time: "2026-11-20 09:30:00" },
+  { title: "Beware of fraud", content: "NOVAPLAY staff will never ask for your password or OTP. Only use the official deposit page for payments.", time: "2026-11-20 09:30:00" },
 ];
 
 
-// ===== Beginner's Guide / About Us content (NOVA PLAY) =====
+// ===== Beginner's Guide / About Us content (NOVAPLAY) =====
 type DocBlock = string | { li: string; check?: boolean };
 type DocContent = { title: string; intro: DocBlock[]; sections: { h: string; b: DocBlock[] }[] };
 const GUIDE_DOC: DocContent = {
  "title": "Beginner's Guide",
  "intro": [
-  "Welcome to NOVA PLAY! This guide walks you through everything you need to start playing: creating your account, adding funds, playing games and withdrawing your winnings."
+  "Welcome to NOVAPLAY! This guide walks you through everything you need to start playing: creating your account, adding funds, playing games and withdrawing your winnings."
  ],
  "sections": [
   {
@@ -3146,10 +3146,10 @@ const GUIDE_DOC: DocContent = {
  ]
 };
 const CONFIDENTIALITY_DOC: DocContent = {
- "title": "NOVA PLAY Confidentiality Agreement",
+ "title": "NOVAPLAY Confidentiality Agreement",
  "intro": [
   "Last Updated: December 2026",
-  "NOVA PLAY respects your privacy. This Confidentiality Agreement explains what information we collect when you register with or use NOVA PLAY, how that information is used and protected, and the choices available to you. By creating an account or using the Service, you agree to the practices described below."
+  "NOVAPLAY respects your privacy. This Confidentiality Agreement explains what information we collect when you register with or use NOVAPLAY, how that information is used and protected, and the choices available to you. By creating an account or using the Service, you agree to the practices described below."
  ],
  "sections": [
   {
@@ -3197,7 +3197,7 @@ const CONFIDENTIALITY_DOC: DocContent = {
   {
    "h": "3. Confidentiality of Your Data",
    "b": [
-    "NOVA PLAY treats your personal and financial information as confidential. We do not sell your personal information.",
+    "NOVAPLAY treats your personal and financial information as confidential. We do not sell your personal information.",
     "Access to user data is limited to authorized personnel and service providers who need it to operate the Service and who are required to keep it confidential."
    ]
   },
@@ -3215,7 +3215,7 @@ const CONFIDENTIALITY_DOC: DocContent = {
      "li": "Where required by applicable law, regulation, court order or a lawful request from authorities."
     },
     {
-     "li": "To protect the rights, safety and security of NOVA PLAY, its users or the public."
+     "li": "To protect the rights, safety and security of NOVAPLAY, its users or the public."
     }
    ]
   },
@@ -3234,7 +3234,7 @@ const CONFIDENTIALITY_DOC: DocContent = {
      "li": "Do not share your password, verification codes or payment details with anyone."
     },
     {
-     "li": "NOVA PLAY staff will never ask for your password."
+     "li": "NOVAPLAY staff will never ask for your password."
     },
     {
      "li": "Log out of shared or public devices after use."
@@ -3265,13 +3265,13 @@ const CONFIDENTIALITY_DOC: DocContent = {
   {
    "h": "10. Changes to This Agreement",
    "b": [
-    "NOVA PLAY may update this Confidentiality Agreement from time to time. Updated versions will be made available through the Service. Continued use of the Service after an update becomes effective means you accept the revised Agreement, where permitted by applicable law."
+    "NOVAPLAY may update this Confidentiality Agreement from time to time. Updated versions will be made available through the Service. Continued use of the Service after an update becomes effective means you accept the revised Agreement, where permitted by applicable law."
    ]
   },
   {
    "h": "11. Acceptance",
    "b": [
-    "By continuing to use NOVA PLAY, you confirm that you:",
+    "By continuing to use NOVAPLAY, you confirm that you:",
     {
      "li": "Have read and understood this Confidentiality Agreement.",
      "check": true
@@ -3289,16 +3289,16 @@ const CONFIDENTIALITY_DOC: DocContent = {
  ]
 };
 const RISK_DOC: DocContent = {
- "title": "NOVA PLAY Risk Disclosure & Responsible Gaming Agreement",
+ "title": "NOVAPLAY Risk Disclosure & Responsible Gaming Agreement",
  "intro": [
   "Last Updated: December 2026",
-  "By accessing, registering with, or using NOVA PLAY, you acknowledge that you have read, understood, and accepted the risks and responsibilities described in this Agreement."
+  "By accessing, registering with, or using NOVAPLAY, you acknowledge that you have read, understood, and accepted the risks and responsibilities described in this Agreement."
  ],
  "sections": [
   {
    "h": "1. Entertainment and Risk Notice",
    "b": [
-    "NOVA PLAY services are intended for entertainment purposes only.",
+    "NOVAPLAY services are intended for entertainment purposes only.",
     "Gaming involves financial risk. Outcomes are uncertain, and there is no guarantee that you will win or recover any money that you deposit, wager, or lose.",
     "Past results do not guarantee future results. You should never participate with money that you cannot afford to lose."
    ]
@@ -3306,21 +3306,21 @@ const RISK_DOC: DocContent = {
   {
    "h": "2. Age and Eligibility",
    "b": [
-    "You may only use NOVA PLAY if you have reached the minimum legal age required for gaming activities in your jurisdiction.",
+    "You may only use NOVAPLAY if you have reached the minimum legal age required for gaming activities in your jurisdiction.",
     "By creating an account, you confirm that:",
     "You meet the applicable minimum-age requirement.",
     "You are legally permitted to use the Service in your jurisdiction.",
     "The information provided during registration is accurate and belongs to you.",
     "You are using the Service voluntarily and for personal entertainment.",
-    "NOVA PLAY reserves the right to request identity or age verification where appropriate."
+    "NOVAPLAY reserves the right to request identity or age verification where appropriate."
    ]
   },
   {
    "h": "3. User Responsibility",
    "b": [
-    "You are responsible for determining whether accessing or using NOVA PLAY is permitted under the laws and regulations applicable to you.",
+    "You are responsible for determining whether accessing or using NOVAPLAY is permitted under the laws and regulations applicable to you.",
     "You are also responsible for all gaming decisions made through your account, including deposits, wagers, bonuses, rewards and withdrawals.",
-    "NOVA PLAY does not guarantee profits or provide financial or investment advice."
+    "NOVAPLAY does not guarantee profits or provide financial or investment advice."
    ]
   },
   {
@@ -3361,21 +3361,21 @@ const RISK_DOC: DocContent = {
    "b": [
     "Deposits and withdrawals may be subject to account verification, transaction reviews, payment-provider requirements and applicable platform rules.",
     "Processing times may vary depending on the payment method, verification requirements, system conditions and other relevant factors.",
-    "Users must ensure that payment information submitted to NOVA PLAY is accurate and authorized for their use."
+    "Users must ensure that payment information submitted to NOVAPLAY is accurate and authorized for their use."
    ]
   },
   {
    "h": "8. Bonuses and Promotions",
    "b": [
     "Bonuses, rewards, cashback, VIP benefits and other promotions may have separate terms and conditions.",
-    "NOVA PLAY may review promotional activity where there are reasonable grounds to suspect abuse, duplicate accounts, fraudulent activity, manipulation or other violations of promotional rules.",
+    "NOVAPLAY may review promotional activity where there are reasonable grounds to suspect abuse, duplicate accounts, fraudulent activity, manipulation or other violations of promotional rules.",
     "Users should review the applicable promotion rules before participating."
    ]
   },
   {
    "h": "9. Technical Risks",
    "b": [
-    "Although NOVA PLAY takes reasonable measures to maintain the availability and security of its services, online services may occasionally be affected by technical problems beyond normal operational control.",
+    "Although NOVAPLAY takes reasonable measures to maintain the availability and security of its services, online services may occasionally be affected by technical problems beyond normal operational control.",
     "These may include internet interruptions, device problems, network delays, maintenance, payment-provider interruptions or other technical failures.",
     "Users are responsible for maintaining a suitable device and internet connection when accessing the Service."
    ]
@@ -3391,21 +3391,21 @@ const RISK_DOC: DocContent = {
   {
    "h": "11. Limitation of Responsibility",
    "b": [
-    "To the extent permitted by applicable law, NOVA PLAY is not responsible for losses resulting solely from a user's voluntary gaming decisions.",
+    "To the extent permitted by applicable law, NOVAPLAY is not responsible for losses resulting solely from a user's voluntary gaming decisions.",
     "Nothing in this Agreement excludes or limits any responsibility that cannot legally be excluded or limited."
    ]
   },
   {
    "h": "12. Changes to This Agreement",
    "b": [
-    "NOVA PLAY may update this Risk Disclosure & Responsible Gaming Agreement from time to time.",
+    "NOVAPLAY may update this Risk Disclosure & Responsible Gaming Agreement from time to time.",
     "Material changes should be communicated through the website or other appropriate channels. Continued use of the Service after an updated Agreement becomes effective constitutes acceptance of the revised terms, where permitted by applicable law."
    ]
   },
   {
    "h": "13. Acceptance",
    "b": [
-    "By continuing to use NOVA PLAY, you confirm that you:",
+    "By continuing to use NOVAPLAY, you confirm that you:",
     {
      "li": "Understand that gaming involves financial risk.",
      "check": true
@@ -3423,7 +3423,7 @@ const RISK_DOC: DocContent = {
      "check": true
     },
     {
-     "li": "Agree to use NOVA PLAY responsibly and in accordance with the applicable Terms and Conditions.",
+     "li": "Agree to use NOVAPLAY responsibly and in accordance with the applicable Terms and Conditions.",
      "check": true
     }
    ]
@@ -3483,7 +3483,7 @@ function AboutPage({ onClose }: { onClose: () => void }) {
           <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center" style={{ background: THEME.gradient }}>
             <Gamepad2 className="w-7 h-7 text-[#FFFFFF]" strokeWidth={2.4} />
           </div>
-          <h3 className="mt-2.5 text-[16px] font-black text-[#04060A]">NOVA PLAY</h3>
+          <h3 className="mt-2.5 text-[16px] font-black text-[#04060A]">NOVAPLAY</h3>
           <p className="mt-1 text-[11.5px] text-[#70798B]">Pakistan's gaming platform. Play responsibly.</p>
         </div>
         <div className="mt-3 rounded-2xl border overflow-hidden" style={{ backgroundColor: AC.card, borderColor: AC.border }}>
@@ -4515,14 +4515,12 @@ export function WinzoApp() {
         className="sticky top-0 z-40 h-14 px-3 flex items-center justify-between gap-2 shadow-[0_2px_12px_rgba(67,79,238,0.12)]"
         style={{ background: "#FFFFFF" }}
       >
-        {/* Left: NOVA PLAY logo */}
+        {/* Left: NOVAPLAY logo */}
         <div className="flex items-center min-w-0">
-          <img src="/logo-92flash.png" alt="NOVA PLAY" className="h-[46px] w-[46px] flex-shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(56,76,105,0.18)]" />
-          <span
-            className="nova-wordmark ml-1.5 whitespace-nowrap text-[19px]"
-            style={{ color: "#526A83", textShadow: "0 1px 0 rgba(255,255,255,.9)" }}
-          >
-            NOVA PLAY
+          <img src="/logo-mark.png" alt="NOVAPLAY" className="h-[44px] w-[44px] flex-shrink-0 object-contain drop-shadow-[0_2px_4px_rgba(91,52,230,0.28)]" />
+          <span className="nova-logo-text ml-1.5 flex flex-col items-center leading-none whitespace-nowrap" aria-label="NOVAPLAY">
+            <span className="nova-logo-nova text-[21px]">NOVA</span>
+            <span className="nova-logo-play mt-[3px] text-[10.5px]">PLAY</span>
           </span>
         </div>
 
@@ -4609,7 +4607,7 @@ export function WinzoApp() {
               <Volume2 className="w-4 h-4 text-[#436DF4] flex-shrink-0 [img:not([style*='display: none'])~&]:hidden" />
               <div className="flex-1 overflow-hidden whitespace-nowrap">
                 <div className="inline-block animate-[marquee_20s_linear_infinite] text-[#2F4A9A] text-[11px]">
-                  Welcome to NOVA PLAY Official Platform! Instant JazzCash & EasyPaisa deposits & withdrawals active 24/7 with zero fee. Download the NOVA PLAY app to claim Rs 500 bonus!
+                  Welcome to NOVAPLAY Official Platform! Instant JazzCash & EasyPaisa deposits & withdrawals active 24/7 with zero fee. Download the NOVAPLAY app to claim Rs 500 bonus!
                 </div>
               </div>
               <button
@@ -4705,7 +4703,7 @@ export function WinzoApp() {
             <section id="sec-original" className="space-y-2">
               <SectionHeader
                 title="Original"
-                subtitle="The games are independently developed by NOVA PLAY, fun, fair, and safe"
+                subtitle="The games are independently developed by NOVAPLAY, fun, fair, and safe"
               />
               <div className="grid grid-cols-3 gap-2">
                 {view(ORIGINAL_GAMES).map((game) => (
@@ -4896,7 +4894,7 @@ export function WinzoApp() {
             >
               <div className="flex items-center justify-between">
                 <h3 className="font-black text-[#04060A] uppercase tracking-wider text-[11px]">
-                  NOVA PLAY Official Platform Tools
+                  NOVAPLAY Official Platform Tools
                 </h3>
                 <span className="text-[9px] text-[#436DF4] font-bold">novaplay</span>
               </div>
@@ -4913,7 +4911,7 @@ export function WinzoApp() {
                   <Headphones className="w-4 h-4 mx-auto mb-1 text-[#17B15E]" />
                   <span className="text-[10px] font-bold">24/7 CS</span>
                 </div>
-                <div onClick={() => alert("NOVA PLAY v3.8.2 Official Pakistani Gaming Platform")} className="p-2 rounded-xl bg-[#F6F6F6] cursor-pointer hover:text-[#04060A] transition">
+                <div onClick={() => alert("NOVAPLAY v3.8.2 Official Pakistani Gaming Platform")} className="p-2 rounded-xl bg-[#F6F6F6] cursor-pointer hover:text-[#04060A] transition">
                   <HelpCircle className="w-4 h-4 mx-auto mb-1 text-[#70798B]" />
                   <span className="text-[10px] font-bold">About</span>
                 </div>
@@ -4926,7 +4924,7 @@ export function WinzoApp() {
                   <span className="font-bold text-[10px]">Certified Fair Play & 100% Guaranteed Payouts</span>
                 </div>
                 <p className="text-[9px] text-[#70798B] leading-tight">
-                  NOVA PLAY is officially licensed. Fast deposits and withdrawals via JazzCash, EasyPaisa, and Bank Transfer with 0% processing fee. 18+ Only.
+                  NOVAPLAY is officially licensed. Fast deposits and withdrawals via JazzCash, EasyPaisa, and Bank Transfer with 0% processing fee. 18+ Only.
                 </p>
               </div>
             </section>
