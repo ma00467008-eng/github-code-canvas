@@ -1579,7 +1579,7 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
     { text: <>Withdrawal time <b className="text-[#436DF4]">00:00 - 23:59</b></>, color: "#436DF4" },
     { text: <>Remaining withdrawals today <b className="text-[#434FEE]">{remainingToday}</b></>, color: "#434FEE" },
     { text: <>Withdrawal amount range <b className="text-[#2BD06D]">Rs {money(WITHDRAW_MIN)} - Rs {money(WITHDRAW_MAX)}</b></>, color: "#2BD06D" },
-    { text: <>After a successful request, funds usually arrive within <b className="text-[#3FA2FF]">5 minutes to 2 hours</b></>, color: "#3FA2FF" },
+    { text: <>After a successful request, funds usually arrive within <b className="text-[#3FA2FF]">24 hours</b></>, color: "#3FA2FF" },
     { text: <>Please confirm your beneficiary account details before withdrawing. If the details are wrong, the company is not responsible for the loss</>, color: "#A06BFF" },
     { text: <>If your beneficiary details are wrong, please contact customer service to change them</>, color: "#FF6FB5" },
   ];
@@ -1661,7 +1661,7 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
                     <p>Withdraw time <span>00:00-23:59</span></p>
                     <p>Inday Remaining Withdrawal Times <span>{remainingToday}</span></p>
                     <p>Withdrawal amount range <span>Rs{money(WITHDRAW_MIN)}-Rs{money(WITHDRAW_MAX)}</span></p>
-                    <p>After a successful request, funds usually arrive within <span>5 minutes to 2 hours</span></p>
+                    <p>After a successful request, funds usually arrive within <span>24 hours</span></p>
                     <p>Please confirm your beneficiary account details before withdrawing. If the details are wrong, the company is not responsible for the loss</p>
                     <p>If your beneficiary details are wrong, please contact customer service to change them</p>
                   </div>
@@ -1791,7 +1791,7 @@ function WithdrawFlow({ balance, uid, onClose, onWithdraw, onSubmitted, toast }:
                 </div>
               </div>
               <h3 className="mt-6 text-[19px] font-black text-[#04060A]">Withdrawal submitted</h3>
-              <p className="mt-2 text-[12.5px] text-[#768096] leading-relaxed">Your withdrawal is being processed. It usually takes 5 minutes to 2 hours.</p>
+              <p className="mt-2 text-[12.5px] text-[#768096] leading-relaxed">Your withdrawal is being processed. It usually takes up to 24 hours.</p>
               <div className="mt-5 w-full p-4 rounded-2xl border text-left space-y-2 text-[12px]" style={{ backgroundColor: C.card, borderColor: C.border }}>
                 <div className="flex justify-between items-center"><span className="text-[#768096]">Method</span><span className="flex items-center gap-1.5 text-[#04060A] font-bold"><MethodLogo id={pm.logo} size={18} />{pm.label}</span></div>
                 <div className="flex justify-between"><span className="text-[#768096]">Account</span><span className="text-[#04060A] font-mono">{mask(lastOrder.account)}</span></div>
@@ -3835,6 +3835,8 @@ export function WinzoApp() {
   };
   const openGameChecked = (g: GameItem) => {
     if (!user) { askLogin(); return; }
+    // Lottery games can be played without a deposit
+    if (LOTTERY_GAMES.some((x) => x.id === g.id)) { openRecharged(g); return; }
     if ((srvMe?.deposit_count ?? 0) === 0) {
       // the first deposit may have been approved since login: check the server once before blocking
       SW.refreshMe().then((r) => {
@@ -5332,17 +5334,16 @@ export function WinzoApp() {
       {rechargeNeeded && (
         <div className="fixed inset-0 z-[320] flex items-center justify-center bg-black/60 px-[30px]" onClick={() => setRechargeNeeded(false)}>
           <div className="w-full max-w-[320px] rounded-[14px] bg-[#FFFFFF] px-[20px] pt-[24px] pb-[18px] text-center" onClick={(e) => e.stopPropagation()}>
-            <div className="text-[#04060A] text-[17px] font-semibold">Recharge required</div>
-            <p className="mt-[10px] text-[#70798B] text-[14px] leading-[21px]">This game requires a recharge to enter. Please make your first deposit to play.</p>
+            <p className="text-[#04060A] text-[16px] font-semibold leading-[22px]">Game requires recharge to enter</p>
             <div className="mt-[20px] flex gap-[10px]">
-              <button onClick={() => setRechargeNeeded(false)} className="flex-1 h-[40px] rounded-full border border-[#436DF4] text-[#4183F8] text-[14px] font-semibold">Cancel</button>
               <button
                 onClick={() => { setRechargeNeeded(false); setShowDepositModal(true); }}
                 className="flex-1 h-[40px] rounded-full text-white text-[14px] font-semibold"
                 style={{ background: "linear-gradient(90deg,#436DF4 0%,#4183F8 100%)" }}
               >
-                Recharge
+                Deposit
               </button>
+              <button onClick={() => setRechargeNeeded(false)} className="flex-1 h-[40px] rounded-full border border-[#436DF4] text-[#4183F8] text-[14px] font-semibold">Cancel</button>
             </div>
           </div>
         </div>
