@@ -112,8 +112,17 @@ const DEFAULT_HOME_SLIDES = [
   "https://ossimg.pakvipacting.com/Pakvip/banner/Banner_20260823172133g2ho.png",
 ];
 // Receiving account + QR for a payment method, as set in Admin > Payment Methods
-function adminPayFor(id: DepositMethodId): AdminPayMethod | null {
-  const list = readAdmin<AdminPayMethod[]>("winzo_admin_payment_methods") || [];
+async function fetchAdminPaymentMethods(): Promise<AdminPayMethod[]> {
+  const { data, error } = await (supabase as any)
+    .from("site_settings")
+    .select("value")
+    .eq("key", "winzo_admin_payment_methods")
+    .maybeSingle();
+  if (error) throw error;
+  return Array.isArray(data?.value) ? (data.value as AdminPayMethod[]) : [];
+}
+
+function adminPayFor(id: DepositMethodId, list: AdminPayMethod[]): AdminPayMethod | null {
   const want = id === "easypaisa" ? "easypaisa" : id === "jazzcash" ? "jazzcash" : "";
   if (!want) return null;
   return list.find((m) => m.id === `pm_${want}` || m.name.toLowerCase().replace(/\s/g, "").includes(want)) || null;
@@ -709,6 +718,14 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
   const [usdtCustom, setUsdtCustom] = useState("10");
   const [rate, setRate] = useState<number | null>(null);
   const [rateAt, setRateAt] = useState("");
+  const [adminPaymentMethods, setAdminPaymentMethods] = useState<AdminPayMethod[] | null>(null);
+  useEffect(() => {
+    let active = true;
+    fetchAdminPaymentMethods()
+      .then((methods) => { if (active) setAdminPaymentMethods(methods); })
+      .catch(() => { if (active) setAdminPaymentMethods([]); });
+    return () => { active = false; };
+  }, []);
   const loadRate = async () => {
     const r = await fetchUsdtPkrRate();
     setRate(r);
@@ -758,7 +775,7 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
   }, [step, secondsLeft]);
 
   const baseM = DEPOSIT_METHODS.find((x) => x.id === method)!;
-  const adminPm = adminPayFor(method);
+  const adminPm = adminPayFor(method, adminPaymentMethods || []);
   const m = adminPm
     ? { ...baseM, receiveName: adminPm.accountTitle || baseM.receiveName, receiveAccount: adminPm.accountNumber || baseM.receiveAccount, qrImage: adminPm.qrCodeUrl || "" }
     : baseM;
@@ -803,49 +820,59 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
     }, ms);
   };
 
-  const submitAccount = () => {
+  const submitAccount = async () => {
     if (!/^03\d{9}$/.test(fromAccount.trim())) return toast(`Please enter your ${b.name} number, e.g. 03XXXXXXXXX`);
+    let methods = adminPaymentMethods;
+    if (!methods) {
+      try {
+        methods = await fetchAdminPaymentMethods();
+        setAdminPaymentMethods(methods);
+      } catch {
+        return toast("Couldn't load the real payment QR. Please try again.");
+      }
+    }
+    if (isWallet && !adminPayFor(method, methods)?.qrCodeUrl) {
+      return toast("The real payment QR isn't available right now. Please try again later.");
+    }
     setStep("qr");
   };
 
-  // Save the order's QR as a PNG (goes to Downloads / Gallery on phones)
+  // Save the exact configured QR image without redrawing or changing its format.
   const saveQr = async () => {
-    const name = `${b.name}-QR-${orderNo || "order"}.png`;
-    const download = (href: string) => {
+    if (!m.qrImage) return toast("The real payment QR isn't available for this method.");
+    const download = (href: string, name: string) => {
       const a = document.createElement("a");
-      a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      a.href = href;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     };
     try {
-      let blob: Blob;
-      if (m.qrImage) {
-        blob = await (await fetch(m.qrImage)).blob();
-      } else {
-        const svg = scrollRef.current?.querySelector("svg[data-qr]") as SVGSVGElement | null;
-        if (!svg) throw new Error("no qr");
-        const xml = new XMLSerializer().serializeToString(svg);
-        const img = new Image();
-        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml.includes("xmlns=") ? xml : xml.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'));
-        await new Promise((ok, bad) => { img.onload = ok; img.onerror = bad; });
-        const c = document.createElement("canvas");
-        c.width = 600; c.height = 600;
-        const ctx = c.getContext("2d")!;
-        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 600, 600);
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(img, 30, 30, 540, 540);
-        blob = await new Promise<Blob>((ok, bad) => c.toBlob((b2) => (b2 ? ok(b2) : bad(new Error("png"))), "image/png"));
-      }
-      const file = new File([blob], name, { type: "image/png" });
+      const response = await fetch(m.qrImage);
+      if (!response.ok) throw new Error("QR image could not be fetched");
+      const blob = await response.blob();
+      const contentType = blob.type || /^data:(image\/[^;,]+)/i.exec(m.qrImage)?.[1] || "";
+      if (!contentType.toLowerCase().startsWith("image/")) throw new Error("QR source is not an image");
+      const subtype = contentType.slice("image/".length).split("+")[0]?.toLowerCase() || "png";
+      const extension = subtype === "jpeg" ? "jpg" : subtype.replace(/[^a-z0-9]/g, "") || "png";
+      const name = `${b.name}-QR-${orderNo || "order"}.${extension}`;
+      const file = new File([blob], name, { type: contentType });
       const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
       if (nav.canShare?.({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
-        try { await navigator.share({ files: [file], title: name }); return; } catch {}
+        try {
+          toast("Choose Save Image or Photos in the share menu.");
+          await navigator.share({ files: [file], title: name });
+          return;
+        } catch {}
       }
       const url = URL.createObjectURL(blob);
-      download(url);
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-      toast("QR saved to your gallery");
+      download(url, name);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      toast("Exact QR image downloaded.");
     } catch {
       if (m.qrImage) window.open(m.qrImage, "_blank");
-      toast("Long-press the QR code to save it");
+      toast("Couldn't download the exact QR. Press and hold the image to save it.");
     }
   };
 
@@ -1213,15 +1240,15 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
                   {/* QR card */}
                   <div className="mt-3 rounded-[16px] border border-[#E4E8EE] p-3 flex gap-3">
                     <div className="w-[118px] h-[118px] flex-shrink-0 rounded-[12px] border border-[#E4E8EE] bg-white p-2">
-                      {m.qrImage ? <img src={m.qrImage} alt="Payment QR" className="w-full h-full object-contain" /> : <FakeQr seed={orderNo} tag />}
+                      {m.qrImage ? <img src={m.qrImage} alt="Payment QR" className="w-full h-full object-contain" /> : <div className="w-full h-full flex items-center justify-center text-center text-[11px] font-semibold text-[#667085]">Real payment QR unavailable</div>}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-[17px] font-black text-[#14202E]">Scan &amp; Pay</div>
-                      <div className="mt-1 text-[12.5px] text-[#667085]">Save QR, then scan in your wallet.</div>
-                      <button onClick={saveQr} className="mt-2.5 w-full h-[42px] rounded-[10px] text-white text-[14px] font-bold flex items-center justify-center gap-2 active:scale-[0.98]" style={{ background: "#183C56" }}>
+                      <div className="mt-1 text-[12.5px] text-[#667085]">{m.qrImage ? "Save this original QR, then scan it in your wallet." : "A real payment QR hasn't been set up for this method."}</div>
+                      <button disabled={!m.qrImage} onClick={saveQr} className={`mt-2.5 w-full h-[42px] rounded-[10px] text-white text-[14px] font-bold flex items-center justify-center gap-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50`} style={{ background: "#183C56" }}>
                         <Download className="w-4 h-4" /> Save QR
                       </button>
-                      <div className="mt-1.5 text-center text-[11px] text-[#98A2B3]">Long-press the QR code to save it</div>
+                      <div className="mt-1.5 text-center text-[11px] text-[#98A2B3]">On phones, choose Save Image or Photos when prompted.</div>
                     </div>
                   </div>
                   {/* app guide */}
@@ -1232,7 +1259,7 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
                   <div className="mt-2 grid grid-cols-3 gap-2">
                     {["Tap Scan", "Gallery icon", "Copy TID"].map((t, i) => (
                       <button key={t} onClick={() => setGuide((i + 1) as 1 | 2 | 3)} className="rounded-[12px] border border-[#E4E8EE] p-1.5 bg-white">
-                        <div className="h-[70px] rounded-[8px] overflow-hidden bg-[#F5F6F8] flex items-center justify-center"><GuideArt step={(i + 1) as 1 | 2 | 3} small qr={m.qrImage ? <img src={m.qrImage} alt="" className="w-full h-full object-contain" /> : <FakeQr seed={orderNo} />} /></div>
+                        <div className="h-[70px] rounded-[8px] overflow-hidden bg-[#F5F6F8] flex items-center justify-center"><GuideArt step={(i + 1) as 1 | 2 | 3} small qr={m.qrImage ? <img src={m.qrImage} alt="" className="w-full h-full object-contain" /> : <span className="text-[9px] text-center text-[#667085]">QR unavailable</span>} /></div>
                         <div className="mt-1.5 flex items-center justify-center gap-1 text-[11.5px] font-semibold text-[#344054]">
                           <span className="w-4 h-4 rounded-full bg-[#EEF1F4] text-[10px] flex items-center justify-center">{i + 1}</span>{t}
                         </div>
@@ -1262,7 +1289,7 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
                     <MethodLogo id={method} size={26} /><span className="text-[17px] font-black text-[#14202E]">{b.name}</span>
                   </div>
                   <div className="mt-3 h-[200px] rounded-[14px] border border-[#E4E8EE] bg-white overflow-hidden flex items-center justify-center">
-                    <GuideArt step={guide as 1 | 2 | 3} qr={m.qrImage ? <img src={m.qrImage} alt="" className="w-full h-full object-contain" /> : <FakeQr seed={orderNo} />} />
+                    <GuideArt step={guide as 1 | 2 | 3} qr={m.qrImage ? <img src={m.qrImage} alt="" className="w-full h-full object-contain" /> : <span className="text-sm text-center text-[#667085]">Real payment QR unavailable</span>} />
                   </div>
                   <div className="mt-2 text-center text-[11.5px] text-[#98A2B3]">
                     {guide === 1 ? "This order's QR · one payment only" : guide === 2 ? "Example screens only · scan this order's saved QR." : "Example receipt only · use your own payment's ID."}
@@ -1274,7 +1301,7 @@ function DepositFlow({ balance, onClose, onSubmitted, toast, onVoucher }: { bala
                     {guide === 1 ? `Save this order's QR to your gallery. Pay exactly PKR ${amount.toLocaleString()}.` : guide === 2 ? `Open ${b.name} → tap the bottom Scan icon → tap the gallery icon and pick the saved QR.` : "After paying, copy the full Transaction ID (TID) from your receipt."}
                   </p>
                   {guide === 1 && (
-                    <button onClick={saveQr} className="mt-2 mx-auto flex items-center gap-1.5 text-[12.5px] font-bold text-[#183C56]"><Download className="w-4 h-4" /> Save QR to gallery</button>
+                    <button disabled={!m.qrImage} onClick={saveQr} className="mt-2 mx-auto flex items-center gap-1.5 text-[12.5px] font-bold text-[#183C56] disabled:cursor-not-allowed disabled:opacity-50"><Download className="w-4 h-4" /> Save QR to gallery</button>
                   )}
                   <div className="mt-3 flex justify-center gap-1.5">
                     {[1, 2, 3].map((i) => <span key={i} className="h-[5px] rounded-full" style={{ width: 22, background: i === guide ? "#10894E" : "#E4E8EE" }} />)}
